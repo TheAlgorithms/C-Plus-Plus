@@ -28,7 +28,7 @@ namespace data_structures {
 	class Vector {
 	private:
 		/// Smart pointer to internal array
-		std::unique_ptr<T[]> massive = nullptr;
+		std::unique_ptr<T[]> massive = nullptr; // NOLINT(cppcoreguidelines-avoid-c-arrays, modernize-avoid-c-arrays)
 
 		/// Current number of elements
 		std::size_t size = 0;
@@ -41,7 +41,7 @@ namespace data_structures {
 			if (capacity == size) {
 				std::size_t new_capacity = (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
 
-				std::unique_ptr<T[]> new_massive(new T[new_capacity]);
+				std::unique_ptr<T[]> new_massive(new T[new_capacity]); // NOLINT(cppcoreguidelines-avoid-c-arrays, modernize-avoid-c-arrays)
 
 				for (std::size_t ind = 0; ind < size; ind++) {
 					new_massive[ind] = std::move(massive[ind]);
