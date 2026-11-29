@@ -41,7 +41,7 @@ namespace data_structures {
 			if (capacity == size) {
 				std::size_t new_capacity = (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
 
-				auto new_massive = std::make_unique<T[]>(new_capacity);
+				std::unique_ptr<T[]> new_massive(new T[new_capacity]);
 
 				for (std::size_t ind = 0; ind < size; ind++) {
 					new_massive[ind] = std::move(massive[ind]);
@@ -55,20 +55,20 @@ namespace data_structures {
 	public:
 		/// Base constructor
 		Vector() :
-			massive(std::make_unique<T[]>(DEFAULT_CAPACITY)),
+			massive(new T[DEFAULT_CAPACITY]),
 			capacity(DEFAULT_CAPACITY) {
 		}
 
 		/// Constructor with 1 parameter
 		explicit Vector(const std::size_t size) :
-			massive(std::make_unique<T[]>(size)),
+			massive(new T[size]),
 			size(size),
 			capacity(size) {
 		}
 
 		/// Copy constructor
 		Vector(const Vector& other) :
-			massive(std::make_unique<T[]>(other.capacity)),
+			massive(new T[other.capacity]),
 			size(other.size),
 			capacity(other.capacity) {
 
@@ -81,7 +81,7 @@ namespace data_structures {
 		Vector& operator=(const Vector& other) {
 			if (this == &other) return *this;
 
-			massive = std::make_unique<T[]>(other.capacity);
+			massive.reset(new T[other.capacity]);
 
 			for (std::size_t ind = 0; ind < other.size; ind++) {
 				massive[ind] = other.massive[ind];
@@ -177,15 +177,15 @@ namespace data_structures {
  * @returns void
  */
 static void test() {
-	data_structures::Vector<int> v1(1'000'000);
+	data_structures::Vector<int> v1(1000000);
 
-	assert(v1.get_capacity() == 1'000'000);
-	assert(v1.get_size() == 1'000'000);
+	assert(v1.get_capacity() == 1000000);
+	assert(v1.get_size() == 1000000);
 	assert(v1.empty() == false);
 
 	v1.clear();
 
-	assert(v1.get_capacity() == 1'000'000);
+	assert(v1.get_capacity() == 1000000);
 	assert(v1.get_size() == 0);
 	assert(v1.empty() == true);
 
@@ -207,14 +207,14 @@ static void test() {
 
 	data_structures::Vector<int> v2;
 
-	for (int ind = 0; ind < 10'000'000; ind++) {
+	for (int ind = 0; ind < 10000000; ind++) {
 		v1.push_back(ind / 10);
 		v2.push_back(ind / 10);
 	}
 
 	assert(v1.get_size() == v2.get_size());
 
-	for (int ind = 0; ind < 10'000'000; ind++) {
+	for (int ind = 0; ind < 10000000; ind++) {
 		assert(v1[ind] == v2[ind]);
 	}
 
