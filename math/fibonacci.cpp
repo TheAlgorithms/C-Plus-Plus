@@ -1,29 +1,23 @@
 /**
- * @file
- * @brief n-th [Fibonacci
- * number](https://en.wikipedia.org/wiki/Fibonacci_sequence).
- *
- * @details
- * Naive recursive implementation to calculate the n-th Fibonacci number.
- * \f[\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)\f]
- *
- * @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
- */
+* @file
+* @brief n-th [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence).
+* @details
+* Naive recursive implementation to calculate the n-th Fibonacci number.
+* \f[\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)\f]
+* @author [vonzo](https://github.com/vonzo)
+* @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
+*/
 
-#include <cstdint>
-#include <cassert>   /// for assert
-#include <iostream>  /// for IO operations
+#include <cassert> /// For assert
+#include <cstdint> /// For uint64_t
+#include <iostream> /// for IO operations
 
 /**
- * @namespace math
- * @brief Math algorithms
- */
+* @namespace math
+* @brief Math algorithms
+*/
 namespace math {
-/**
- * @namespace fibonacci
- * @brief Functions for Fibonacci sequence
- */
-namespace fibonacci {
+
 /**
  * @brief Function to compute the n-th Fibonacci number
  * @param n the index of the Fibonacci number
@@ -39,7 +33,6 @@ uint64_t fibonacci(uint64_t n) {
     // Add the preceding 2 values of the sequence to get next
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
-}  // namespace fibonacci
 }  // namespace math
 
 /**
@@ -47,13 +40,13 @@ uint64_t fibonacci(uint64_t n) {
  * @returns `void`
  */
 static void test() {
-    assert(math::fibonacci::fibonacci(0) == 0);
-    assert(math::fibonacci::fibonacci(1) == 1);
-    assert(math::fibonacci::fibonacci(2) == 1);
-    assert(math::fibonacci::fibonacci(3) == 2);
-    assert(math::fibonacci::fibonacci(4) == 3);
-    assert(math::fibonacci::fibonacci(15) == 610);
-    assert(math::fibonacci::fibonacci(20) == 6765);
+    assert(math::fibonacci(0) == 0);
+    assert(math::fibonacci(1) == 1);
+    assert(math::fibonacci(2) == 1);
+    assert(math::fibonacci(3) == 2);
+    assert(math::fibonacci(4) == 3);
+    assert(math::fibonacci(15) == 610);
+    assert(math::fibonacci(20) == 6765);
     std::cout << "All tests have passed successfully!\n";
 }
 
