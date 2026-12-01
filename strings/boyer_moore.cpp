@@ -49,7 +49,8 @@
 #include <string>    /// for std::string
 #include <vector>    /// for std::vector
 
-#define APLHABET_SIZE CHAR_MAX  ///< number of symbols in the alphabet we use
+#define APLHABET_SIZE \
+    (UCHAR_MAX + 1)  ///< number of symbols in the alphabet we use
 
 /**
  * @namespace
@@ -139,7 +140,7 @@ void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
     arg.resize(APLHABET_SIZE, str.length());
 
     for (size_t i = 0; i < str.length(); i++) {
-        arg[str[i]] = str.length() - i - 1;
+        arg[static_cast<unsigned char>(str[i])] = str.length() - i - 1;
     }
 }
 
@@ -180,8 +181,19 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
             index_storage.push_back(index_position - arg.pat.length() + 1);
             index_position += arg.good_suffix[0];
         } else {
-            index_position += std::max(arg.bad_char[str[index_string]],
-                                       arg.good_suffix[index_pattern + 1]);
+            // bad_char is measured from the end of the pattern, so subtract the
+            // part of the pattern that already matched to get the shift from
+            // the mismatch position. It can be zero or negative, then shift by
+            // at least one.
+            const int matched =
+                static_cast<int>(arg.pat.size()) - 1 - index_pattern;
+            const int bad_char_shift =
+                static_cast<int>(arg.bad_char[static_cast<unsigned char>(
+                    str[index_string])]) -
+                matched;
+            index_position +=
+                std::max(static_cast<size_t>(std::max(bad_char_shift, 1)),
+                         arg.good_suffix[index_pattern + 1]);
         }
     }
 
@@ -228,6 +240,20 @@ void and_test(const char* text) {
 }
 
 /**
+ * @brief Search a pattern and compare the result with the expected indexes
+ * @param text The text in which we search
+ * @param pattern The pattern to search for
+ * @param expected The expected indexes of the occurrences
+ * @returns void
+ */
+void check(const std::string& text, const std::string& pattern,
+           const std::vector<size_t>& expected) {
+    strings::boyer_moore::pattern pat;
+    strings::boyer_moore::init_pattern(pattern, pat);
+    assert(strings::boyer_moore::search(text, pat) == expected);
+}
+
+/**
  * @brief  A test case in which we search for every appearance of the word 'pat'
  * @param text The text in which we search for appearance of the word 'pat'
  * @returns void
@@ -258,6 +284,15 @@ static void tests() {
 
     and_test(text);
     pat_test(text);
+
+    // the bad character shift used to skip over some occurrences
+    check("aaabbaaba", "baa", {4});
+    check("aaabaabbab", "abb", {5});
+    check("bbbaaaaab", "aa", {3, 4, 5, 6});
+    check("abbaaa", "aa", {3, 4});
+    // characters above 127 must not index outside of the table
+    check("caf\xc3\xa9 au lait", "\xc3\xa9", {3});
+    check("abc", "d", {});
 
     std::cout << "All tests have successfully passed!\n";
 }
