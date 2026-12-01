@@ -136,24 +136,24 @@ static void test() {
     int_expected = 20;
     int_perimeter = math::square_perimeter(int_length);
 
-    std::cout << "perimeter OF A SQUARE (int)" << std::endl;
-    std::cout << "Input Length: " << int_length << std::endl;
-    std::cout << "Expected Output: " << int_expected << std::endl;
-    std::cout << "Output: " << int_perimeter << std::endl;
+    std::cout << "perimeter OF A SQUARE (int)" << '\n';
+    std::cout << "Input Length: " << int_length << '\n';
+    std::cout << "Expected Output: " << int_expected << '\n';
+    std::cout << "Output: " << int_perimeter << '\n';
     assert(int_perimeter == int_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 2nd test
     float_length = 2.5;
     float_expected = 10;
     float_perimeter = math::square_perimeter(float_length);
 
-    std::cout << "perimeter OF A SQUARE (float)" << std::endl;
-    std::cout << "Input Length: " << float_length << std::endl;
-    std::cout << "Expected Output: " << float_expected << std::endl;
-    std::cout << "Output: " << float_perimeter << std::endl;
+    std::cout << "perimeter OF A SQUARE (float)" << '\n';
+    std::cout << "Input Length: " << float_length << '\n';
+    std::cout << "Expected Output: " << float_expected << '\n';
+    std::cout << "Output: " << float_perimeter << '\n';
     assert(float_perimeter == float_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 3rd test
     int_length = 4;
@@ -161,13 +161,13 @@ static void test() {
     int_expected = 22;
     int_perimeter = math::rect_perimeter(int_length, int_width);
 
-    std::cout << "perimeter OF A RECTANGLE (int)" << std::endl;
-    std::cout << "Input Length: " << int_length << std::endl;
-    std::cout << "Input Width: " << int_width << std::endl;
-    std::cout << "Expected Output: " << int_expected << std::endl;
-    std::cout << "Output: " << int_perimeter << std::endl;
+    std::cout << "perimeter OF A RECTANGLE (int)" << '\n';
+    std::cout << "Input Length: " << int_length << '\n';
+    std::cout << "Input Width: " << int_width << '\n';
+    std::cout << "Expected Output: " << int_expected << '\n';
+    std::cout << "Output: " << int_perimeter << '\n';
     assert(int_perimeter == int_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 4th test
     double_length = 2.5;
@@ -175,13 +175,13 @@ static void test() {
     double_expected = 16.4;
     double_perimeter = math::rect_perimeter(double_length, double_width);
 
-    std::cout << "perimeter OF A RECTANGLE (double)" << std::endl;
-    std::cout << "Input Length: " << double_length << std::endl;
-    std::cout << "Input Width: " << double_width << std::endl;
-    std::cout << "Expected Output: " << double_expected << std::endl;
-    std::cout << "Output: " << double_perimeter << std::endl;
+    std::cout << "perimeter OF A RECTANGLE (double)" << '\n';
+    std::cout << "Input Length: " << double_length << '\n';
+    std::cout << "Input Width: " << double_width << '\n';
+    std::cout << "Expected Output: " << double_expected << '\n';
+    std::cout << "Output: " << double_perimeter << '\n';
     assert(double_perimeter == double_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 5th test
     int_base = 5;
@@ -191,13 +191,13 @@ static void test() {
     int_perimeter =
         math::triangle_perimeter(int_base, int_height, int_hypotenuse);
 
-    std::cout << "perimeter OF A TRIANGLE" << std::endl;
-    std::cout << "Input Base: " << int_base << std::endl;
-    std::cout << "Input Height: " << int_height << std::endl;
-    std::cout << "Expected Output: " << int_expected << std::endl;
-    std::cout << "Output: " << int_perimeter << std::endl;
+    std::cout << "perimeter OF A TRIANGLE" << '\n';
+    std::cout << "Input Base: " << int_base << '\n';
+    std::cout << "Input Height: " << int_height << '\n';
+    std::cout << "Expected Output: " << int_expected << '\n';
+    std::cout << "Output: " << int_perimeter << '\n';
     assert(int_perimeter == int_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 6th test
     double_radius = 6;
@@ -206,12 +206,12 @@ static void test() {
     // truncates after 14 decimal places
     double_perimeter = math::circle_perimeter(double_radius);
 
-    std::cout << "perimeter OF A CIRCLE" << std::endl;
-    std::cout << "Input Radius: " << double_radius << std::endl;
-    std::cout << "Expected Output: " << double_expected << std::endl;
-    std::cout << "Output: " << double_perimeter << std::endl;
+    std::cout << "perimeter OF A CIRCLE" << '\n';
+    std::cout << "Input Radius: " << double_radius << '\n';
+    std::cout << "Expected Output: " << double_expected << '\n';
+    std::cout << "Output: " << double_perimeter << '\n';
     assert(std::abs(double_perimeter - double_expected) < 1e-9);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 7th test
     int_base = 6;
@@ -219,25 +219,25 @@ static void test() {
     int_expected = 26;
     int_perimeter = math::parallelogram_perimeter(int_base, int_height);
 
-    std::cout << "perimeter OF A PARALLELOGRAM" << std::endl;
-    std::cout << "Input Base: " << int_base << std::endl;
-    std::cout << "Input Height: " << int_height << std::endl;
-    std::cout << "Expected Output: " << int_expected << std::endl;
-    std::cout << "Output: " << int_perimeter << std::endl;
+    std::cout << "perimeter OF A PARALLELOGRAM" << '\n';
+    std::cout << "Input Base: " << int_base << '\n';
+    std::cout << "Input Height: " << int_height << '\n';
+    std::cout << "Expected Output: " << int_expected << '\n';
+    std::cout << "Output: " << int_perimeter << '\n';
     assert(int_perimeter == int_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 8th test
     double_length = 5.5;
     double_expected = 66.0;
     double_perimeter = math::cube_surface_perimeter(double_length);
 
-    std::cout << "SURFACE perimeter OF A CUBE" << std::endl;
-    std::cout << "Input Length: " << double_length << std::endl;
-    std::cout << "Expected Output: " << double_expected << std::endl;
-    std::cout << "Output: " << double_perimeter << std::endl;
+    std::cout << "SURFACE perimeter OF A CUBE" << '\n';
+    std::cout << "Input Length: " << double_length << '\n';
+    std::cout << "Expected Output: " << double_expected << '\n';
+    std::cout << "Output: " << double_perimeter << '\n';
     assert(double_perimeter == double_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 9th test
     int_sides = 7;
@@ -245,13 +245,13 @@ static void test() {
     int_expected = 70;
     int_perimeter = math::n_polygon_surface_perimeter(int_sides, int_length);
 
-    std::cout << "SURFACE perimeter OF A N-POLYGON" << std::endl;
-    std::cout << "Input Sides: " << int_sides << std::endl;
-    std::cout << "Input Length: " << int_length << std::endl;
-    std::cout << "Expected Output: " << int_expected << std::endl;
-    std::cout << "Output: " << int_perimeter << std::endl;
+    std::cout << "SURFACE perimeter OF A N-POLYGON" << '\n';
+    std::cout << "Input Sides: " << int_sides << '\n';
+    std::cout << "Input Length: " << int_length << '\n';
+    std::cout << "Expected Output: " << int_expected << '\n';
+    std::cout << "Output: " << int_perimeter << '\n';
     assert(int_perimeter == int_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 
     // 10th test
     double_radius = 4.0;
@@ -260,15 +260,14 @@ static void test() {
     double_perimeter =
         math::cylinder_surface_perimeter(double_radius, double_height);
 
-    std::cout << "SURFACE perimeter OF A CYLINDER" << std::endl;
-    std::cout << "Input Radius: " << double_radius << std::endl;
-    std::cout << "Input Height: " << double_height << std::endl;
-    std::cout << "Expected Output: " << double_expected << std::endl;
-    std::cout << "Output: " << double_perimeter << std::endl;
+    std::cout << "SURFACE perimeter OF A CYLINDER" << '\n';
+    std::cout << "Input Radius: " << double_radius << '\n';
+    std::cout << "Input Height: " << double_height << '\n';
+    std::cout << "Expected Output: " << double_expected << '\n';
+    std::cout << "Output: " << double_perimeter << '\n';
     assert(double_perimeter == double_expected);
-    std::cout << "TEST PASSED" << std::endl << std::endl;
+    std::cout << "TEST PASSED" << '\n' << '\n';
 }
-
 /**
  * @brief Main function
  * @returns 0 on exit
