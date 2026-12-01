@@ -1,21 +1,22 @@
 /**
-* @file
-* @brief n-th [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_sequence).
-* @details
-* Naive recursive implementation to calculate the n-th Fibonacci number.
-* \f[\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)\f]
-* @author [vonzo](https://github.com/vonzo)
-* @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
-*/
+ * @file
+ * @brief n-th [Fibonacci
+ * number](https://en.wikipedia.org/wiki/Fibonacci_sequence).
+ * @details
+ * Naive recursive implementation to calculate the n-th Fibonacci number.
+ * \f[\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)\f]
+ * @author [vonzo](https://github.com/vonzo)
+ * @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
+ */
 
-#include <cassert> /// For assert
-#include <cstdint> /// For uint64_t
-#include <iostream> /// for IO operations
+#include <cassert>   /// For assert
+#include <cstdint>   /// For uint64_t
+#include <iostream>  /// for IO operations
 
 /**
-* @namespace math
-* @brief Math algorithms
-*/
+ * @namespace math
+ * @brief Math algorithms
+ */
 namespace math {
 
 /**
