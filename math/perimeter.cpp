@@ -9,7 +9,7 @@
  */
 #define _USE_MATH_DEFINES
 #include <cassert>   /// for assert
-#include <cmath>     /// for M_PI definition and pow() and abs()
+#include <cmath>     /// for M_PI, pow(), abs()
 #include <cstdint>   /// for uint16_t datatype
 #include <iostream>  /// for IO operations
 
