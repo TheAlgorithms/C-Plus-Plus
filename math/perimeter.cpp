@@ -2,22 +2,21 @@
  * @file
  * @brief Implementations for the
  * [perimeter](https://en.wikipedia.org/wiki/Perimeter) of various shapes
- * @details The  of a shape is the amount of 2D space it takes up.
+ * @details The perimeter of a shape is the total length of its boundary.
  * All shapes have a formula for their perimeter.
  * These implementations support multiple return types.
- *
- * @author [OGscorpion](https://github.com/OGscorpion)
+ * @author [OGScorpion](https://github.com/OGScorpion)
  */
 #define _USE_MATH_DEFINES
 #include <cassert>   /// for assert
-#include <cmath>     /// for M_PI definition and pow()
+#include <cmath>     /// for M_PI definition and pow() and abs()
 #include <cstdint>   /// for uint16_t datatype
 #include <iostream>  /// for IO operations
 
 /**
- * @namespace math
- * @brief Mathematical algorithms
- */
+* @namespace math
+* @brief Mathematical algorithms
+*/
 namespace math {
 /**
  * @brief perimeter of a [square](https://en.wikipedia.org/wiki/Square) (4 * l)
@@ -30,8 +29,7 @@ T square_perimeter(T length) {
 }
 
 /**
- * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle) (
- * 2(l + w) )
+ * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle) (2(l + w))
  * @param length is the length of the rectangle
  * @param width is the width of the rectangle
  * @returns perimeter of the rectangle
@@ -42,20 +40,19 @@ T rect_perimeter(T length, T width) {
 }
 
 /**
- * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle) (a +
- * b + c)
- * @param base is the length of the bottom side of the triangle
- * @param height is the length of the tallest point in the triangle
+ * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle) (a + b + c)
+ * @param a is the length of the first side of a triangle
+ * @param b is the length of the second side of a triangle
+ * @param c is the length of the third side of a triangle
  * @returns perimeter of the triangle
  */
 template <typename T>
-T triangle_perimeter(T base, T height, T hypotenuse) {
-    return base + height + hypotenuse;
+T triangle_perimeter(T a, T b, T c) {
+    return a + b + c;
 }
 
 /**
- * @brief perimeter of a
- * [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) (2 * pi * r)
+ * @brief perimeter of a [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) (2 * pi * r)
  * @param radius is the radius of the circle
  * @returns perimeter of the circle
  */
@@ -65,20 +62,18 @@ T circle_perimeter(T radius) {
 }
 
 /**
- * @brief perimeter of a
- * [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) 2(b + h)
- * @param base is the length of the bottom side of the parallelogram
- * @param height is the length of the tallest point in the parallelogram
+ * @brief perimeter of a [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) 2(a + b)
+ * @param a is the length of the base of the parallelogram
+ * @param b is the length of the side of the parallelogram
  * @returns perimeter of the parallelogram
  */
 template <typename T>
-T parallelogram_perimeter(T base, T height) {
-    return 2 * (base + height);
+T parallelogram_perimeter(T a, T b) {
+    return 2 * (a + b);
 }
 
 /**
- * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube) ( 12
- * * l)
+ * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube) (12 * l)
  * @param length is the length of the cube
  * @returns surface perimeter of the cube
  */
@@ -88,11 +83,9 @@ T cube_surface_perimeter(T length) {
 }
 
 /**
- * @brief surface perimeter of a
- * [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) ( n *
- * l)
- * @param length is the length of the polygon
+ * @brief surface perimeter of a regular [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) (n * l)
  * @param sides is the number of sides of the polygon
+ * @param length is the length of each side of the polygon
  * @returns surface perimeter of the polygon
  */
 template <typename T>
@@ -101,11 +94,10 @@ T n_polygon_surface_perimeter(T sides, T length) {
 }
 
 /**
- * @brief surface perimeter of a
- * [cylinder](https://en.wikipedia.org/wiki/Cylinder) (2 * radius + 2 * height)
+ * @brief perimeter of the axial cross-section (or 2D projection) of a [cylinder](https://en.wikipedia.org/wiki/Cylinder) (2 * radius + 2 * height)
  * @param radius is the radius of the cylinder
  * @param height is the height of the cylinder
- * @returns surface perimeter of the cylinder
+ * @returns perimeter of the cylinder's axial section
  */
 template <typename T>
 T cylinder_surface_perimeter(T radius, T height) {
@@ -192,9 +184,9 @@ static void test() {
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 5th test
-    int_base = 10;
-    int_height = 3;
-    int_hypotenuse = 5;
+    int_base = 5;
+    int_height = 6;
+    int_hypotenuse = 7;
     int_expected = 18;
     int_perimeter =
         math::triangle_perimeter(int_base, int_height, int_hypotenuse);
@@ -211,14 +203,14 @@ static void test() {
     double_radius = 6;
     double_expected =
         37.69911184307752;  // rounded down because the double datatype
-                            // truncates after 14 decimal places
+    // truncates after 14 decimal places
     double_perimeter = math::circle_perimeter(double_radius);
 
     std::cout << "perimeter OF A CIRCLE" << std::endl;
     std::cout << "Input Radius: " << double_radius << std::endl;
     std::cout << "Expected Output: " << double_expected << std::endl;
     std::cout << "Output: " << double_perimeter << std::endl;
-    assert(double_perimeter == double_expected);
+    assert(std::abs(double_perimeter - double_expected) < 1e-9);
     std::cout << "TEST PASSED" << std::endl << std::endl;
 
     // 7th test
@@ -285,3 +277,4 @@ int main() {
     test();  // run self-test implementations
     return 0;
 }
+
