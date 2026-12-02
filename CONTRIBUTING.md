@@ -329,10 +329,10 @@ clang-tidy --fix --quiet -p build subfolder/file_to_check.cpp --
 
 - Installation (only needs to be installed once.)
   - Mac (using home-brew): `brew install clang-format`
-  - Mac (using macports): `sudo port install clang +analyzer`
+  - Mac (using macports): `sudo port install clang-22 +analyzer`
   - Windows (MSYS2 64-bit): `pacman -S mingw-w64-x86_64-clang-tools-extra`
-  - Linux (Debian): `sudo apt-get install clang-format-10 clang-tidy-10`
-- Running (all platforms): `clang-format -i -style="file" my_file.cpp`
+  - Linux (Debian): `sudo apt-get install clang-format-22 clang-tidy-22`
+- Running (all platforms): `clang-format -i -style=".clang-format" my_file.cpp`
 
 #### GitHub Actions
 
