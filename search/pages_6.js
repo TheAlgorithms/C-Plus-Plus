@@ -22,14 +22,13 @@ var searchData=
   ['conduct_19',['Contributor Covenant Code of Conduct',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html',1,'']]],
   ['conquer_20',['Divide And Conquer',['../d5/d88/md__d_i_r_e_c_t_o_r_y.html#autotoc_md50',1,'']]],
   ['contributing_21',['Contributing',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md23',1,'']]],
-  ['contributing_22',['Before contributing',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md22',1,'']]],
-  ['contribution_20guidelines_23',['CONTRIBUTION GUIDELINES',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html',1,'']]],
-  ['contributions_24',['Contributions',['../index.html#autotoc_md106',1,'']]],
-  ['contributor_25',['Contributor',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md25',1,'']]],
-  ['contributor_20covenant_20code_20of_20conduct_26',['Contributor Covenant Code of Conduct',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html',1,'']]],
-  ['convention_27',['Code style convention',['../dc/d64/md__coding_guidelines.html',1,'']]],
-  ['conventions_28',['Code style conventions',['../dc/d64/md__coding_guidelines.html#autotoc_md20',1,'']]],
-  ['correction_29',['1. Correction',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html#autotoc_md11',1,'']]],
-  ['covenant_20code_20of_20conduct_30',['Contributor Covenant Code of Conduct',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html',1,'']]],
-  ['cpu_20scheduling_20algorithms_31',['Cpu Scheduling Algorithms',['../d5/d88/md__d_i_r_e_c_t_o_r_y.html#autotoc_md48',1,'']]]
+  ['contribution_20guidelines_22',['Contribution Guidelines',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html',1,'']]],
+  ['contributions_23',['Contributions',['../index.html#autotoc_md106',1,'']]],
+  ['contributor_24',['Contributor',['../d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md25',1,'']]],
+  ['contributor_20covenant_20code_20of_20conduct_25',['Contributor Covenant Code of Conduct',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html',1,'']]],
+  ['convention_26',['Code style convention',['../dc/d64/md__coding_guidelines.html',1,'']]],
+  ['conventions_27',['Code style conventions',['../dc/d64/md__coding_guidelines.html#autotoc_md20',1,'']]],
+  ['correction_28',['1. Correction',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html#autotoc_md11',1,'']]],
+  ['covenant_20code_20of_20conduct_29',['Contributor Covenant Code of Conduct',['../d3/dd7/md__c_o_d_e___o_f___c_o_n_d_u_c_t.html',1,'']]],
+  ['cpu_20scheduling_20algorithms_30',['Cpu Scheduling Algorithms',['../d5/d88/md__d_i_r_e_c_t_o_r_y.html#autotoc_md48',1,'']]]
 ];

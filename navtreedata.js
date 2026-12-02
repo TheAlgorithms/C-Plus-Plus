@@ -44,8 +44,8 @@ var NAVTREE =
       [ "User-interface", "dc/d64/md__coding_guidelines.html#autotoc_md18", null ],
       [ "Code style conventions", "dc/d64/md__coding_guidelines.html#autotoc_md20", null ]
     ] ],
-    [ "CONTRIBUTION GUIDELINES", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html", [
-      [ "Before contributing", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md22", null ],
+    [ "Contribution Guidelines", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html", [
+      [ "Introduction", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md22", null ],
       [ "Contributing", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md23", [
         [ "Maintainer/reviewer", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md24", null ],
         [ "Contributor", "d6/dcd/md__c_o_n_t_r_i_b_u_t_i_n_g.html#autotoc_md25", null ],
