@@ -43,14 +43,16 @@
  */
 
 #include <cassert>   /// for assert
-#include <climits>   /// for CHAR_MAX macro
+#include <cstdint>   /// for uint8_t
 #include <cstring>   /// for strlen
 #include <iostream>  /// for IO operations
+#include <limits>    /// for std::numeric_limits
 #include <string>    /// for std::string
 #include <vector>    /// for std::vector
 
-#define APLHABET_SIZE \
-    (UCHAR_MAX + 1)  ///< number of symbols in the alphabet we use
+#define APLHABET_SIZE                           \
+    (std::numeric_limits<std::uint8_t>::max() + \
+     1)  ///< number of symbols in the alphabet we use
 
 /**
  * @namespace
@@ -140,7 +142,7 @@ void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
     arg.resize(APLHABET_SIZE, str.length());
 
     for (size_t i = 0; i < str.length(); i++) {
-        arg[static_cast<unsigned char>(str[i])] = str.length() - i - 1;
+        arg[static_cast<std::uint8_t>(str[i])] = str.length() - i - 1;
     }
 }
 
@@ -188,7 +190,7 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
             const int matched =
                 static_cast<int>(arg.pat.size()) - 1 - index_pattern;
             const int bad_char_shift =
-                static_cast<int>(arg.bad_char[static_cast<unsigned char>(
+                static_cast<int>(arg.bad_char[static_cast<std::uint8_t>(
                     str[index_string])]) -
                 matched;
             index_position +=
@@ -290,8 +292,9 @@ static void tests() {
     check("aaabaabbab", "abb", {5});
     check("bbbaaaaab", "aa", {3, 4, 5, 6});
     check("abbaaa", "aa", {3, 4});
-    // characters above 127 must not index outside of the table
-    check("caf\xc3\xa9 au lait", "\xc3\xa9", {3});
+    // multi-byte UTF-8 characters must not index outside of the table,
+    // matches are reported as byte offsets
+    check("café au lait", "é", {3});
     check("abc", "d", {});
 
     std::cout << "All tests have successfully passed!\n";
