@@ -1,8 +1,9 @@
-# CONTRIBUTION GUIDELINES
+# Contribution Guidelines
 
-## Before contributing
+## Introduction
 
 Welcome to [TheAlgorithms/C-Plus-Plus](https://github.com/TheAlgorithms/C-Plus-Plus)! Before submitting pull requests, please make sure that you have **read the whole guidelines**. If you have any doubts about this contribution guide, please open [an issue](https://github.com/TheAlgorithms/C-Plus-Plus/issues/new/choose) or ask on our [Discord server](https://the-algorithms.com/discord/), and clearly state your concerns.
+We are happy to assist you in any way possible.
 
 ## Contributing
 
@@ -24,7 +25,7 @@ We welcome new implementations!
 
 You can add new algorithms or data structures that are **not present in the repository** or that can **improve** the old implementations (**documentation**, **improving test cases**, removing bugs, or in any other reasonable sense)
 
-**Issues** Please avoid opening issues asking to be "assigned” to a particular algorithm. This merely creates unnecessary noise for maintainers. Instead, please submit your implementation in a pull request, and it will be evaluated by project maintainers.
+**Issues** Please avoid opening issues asking to be "assigned" to a particular algorithm. This merely creates unnecessary noise for maintainers. Instead, please submit your implementation in a pull request, and it will be evaluated by project maintainers.
 
 ### Making Changes
 
@@ -32,7 +33,7 @@ You can add new algorithms or data structures that are **not present in the repo
 
 - Please use the directory structure of the repository.
 - Make sure the file extensions are `*.hpp`, `*.h` or `*.cpp`.
-- Don't use **`bits/stdc++.h`** because this is quite Linux-specific and slows down the compilation process.
+- Don't include **`bits/stdc++.h`** because this is quite Linux-specific and slows down the compilation process.
 - Organize your code using **`struct`**, **`class`**, and/or **`namespace`** keywords.
 - If an implementation of the algorithm already exists, please refer to the [file-name section below](#file-name-guidelines).
 - You can suggest reasonable changes to existing algorithms.
@@ -50,7 +51,7 @@ You can add new algorithms or data structures that are **not present in the repo
 - Do not update [`README.md`](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/README.md) along with other changes. First, create an issue and then link to that issue in your pull request to suggest specific changes required to [`README.md`](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/README.md).
 - The repository follows [Doxygen](https://www.doxygen.nl/manual/docblocks.html) standards and auto-generates the [repository website](https://thealgorithms.github.io/C-Plus-Plus). Please ensure the code is documented in this structure. A sample implementation is given below.
 
-#### Test
+#### Testing
 
 - Make sure to add examples and test cases in your `main()` function.
 - If you find an algorithm or document without tests, please feel free to create a pull request or issue describing suggested changes.
@@ -110,6 +111,7 @@ bool is_number_on_array(const std::vector<T> &arr, const int &number) {
 }
 
 /**
+ * @cond TEST
  * @brief Self-test implementations
  * @returns void
  */
@@ -123,6 +125,7 @@ static void tests() {
 
     std::cout << "All tests have successfully passed!\n";
 }
+/// @cond TEST
 
 /**
  * @brief Main function
@@ -190,6 +193,7 @@ bool func(int param1, T param2) {
 }  // namespace name
 
 /**
+ * @cond TEST
  * @brief Self-test implementations
  * @returns void
  */
@@ -202,6 +206,7 @@ static void test() {
     // this lets the user know that the tests have passed
     std::cout << "All tests have successfully passed!\n";
 }
+/// @endcond
 
 /**
  * @brief Main function
@@ -309,8 +314,7 @@ Common prefixes:
 
 #### Building Locally
 
-Before submitting a pull request,
- build the code locally or using the convenient [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-Ready--to--Code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/TheAlgorithms/C-Plus-Plus) service.
+Before submitting a pull request, build the code locally
 
 ```bash
 cmake -B build -S .
@@ -330,7 +334,7 @@ clang-tidy --fix --quiet -p build subfolder/file_to_check.cpp --
 
 - Installation (only needs to be installed once.)
   - Mac (using home-brew): `brew install clang-format`
-  - Mac (using macports): `sudo port install clang-10 +analyzer`
+  - Mac (using macports): `sudo port install clang +analyzer`
   - Windows (MSYS2 64-bit): `pacman -S mingw-w64-x86_64-clang-tools-extra`
   - Linux (Debian): `sudo apt-get install clang-format-10 clang-tidy-10`
 - Running (all platforms): `clang-format -i -style="file" my_file.cpp`
