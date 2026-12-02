@@ -3,7 +3,6 @@
 ## Introduction
 
 Welcome to [TheAlgorithms/C-Plus-Plus](https://github.com/TheAlgorithms/C-Plus-Plus)! Before submitting pull requests, please make sure that you have **read the whole guidelines**. If you have any doubts about this contribution guide, please open [an issue](https://github.com/TheAlgorithms/C-Plus-Plus/issues/new/choose) or ask on our [Discord server](https://the-algorithms.com/discord/), and clearly state your concerns.
-We are happy to assist you in any way possible.
 
 ## Contributing
 
@@ -51,7 +50,7 @@ You can add new algorithms or data structures that are **not present in the repo
 - Do not update [`README.md`](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/README.md) along with other changes. First, create an issue and then link to that issue in your pull request to suggest specific changes required to [`README.md`](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/README.md).
 - The repository follows [Doxygen](https://www.doxygen.nl/manual/docblocks.html) standards and auto-generates the [repository website](https://thealgorithms.github.io/C-Plus-Plus). Please ensure the code is documented in this structure. A sample implementation is given below.
 
-#### Testing
+#### Test
 
 - Make sure to add examples and test cases in your `main()` function.
 - If you find an algorithm or document without tests, please feel free to create a pull request or issue describing suggested changes.
@@ -111,7 +110,6 @@ bool is_number_on_array(const std::vector<T> &arr, const int &number) {
 }
 
 /**
- * @cond TEST
  * @brief Self-test implementations
  * @returns void
  */
@@ -125,7 +123,6 @@ static void tests() {
 
     std::cout << "All tests have successfully passed!\n";
 }
-/// @cond TEST
 
 /**
  * @brief Main function
@@ -193,7 +190,6 @@ bool func(int param1, T param2) {
 }  // namespace name
 
 /**
- * @cond TEST
  * @brief Self-test implementations
  * @returns void
  */
@@ -206,7 +202,6 @@ static void test() {
     // this lets the user know that the tests have passed
     std::cout << "All tests have successfully passed!\n";
 }
-/// @endcond
 
 /**
  * @brief Main function
