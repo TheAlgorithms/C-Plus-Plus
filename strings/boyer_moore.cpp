@@ -43,7 +43,6 @@
  */
 
 #include <cassert>   /// for assert
-#include <cstddef>   /// for std::size_t
 #include <cstdint>   /// for std::int32_t
 #include <cstring>   /// for strlen
 #include <iostream>  /// for IO operations
@@ -52,8 +51,7 @@
 #include <vector>    /// for std::vector
 
 /// number of symbols in the alphabet we use
-constexpr std::size_t ALPHABET_SIZE =
-    std::numeric_limits<unsigned char>::max() + 1;
+constexpr int ALPHABET_SIZE = std::numeric_limits<unsigned char>::max() + 1;
 
 /**
  * @namespace
