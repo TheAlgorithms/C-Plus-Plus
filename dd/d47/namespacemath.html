@@ -179,6 +179,10 @@ Functions</h2></td></tr>
 <tr class="memitem:a3277e65a8f380e7632791975bfba0efb" id="r_a3277e65a8f380e7632791975bfba0efb"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a3277e65a8f380e7632791975bfba0efb template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a3277e65a8f380e7632791975bfba0efb">hemi_sphere_surface_area</a> (T radius)</td></tr>
 <tr class="memdesc:a3277e65a8f380e7632791975bfba0efb"><td class="mdescLeft">&#160;</td><td class="mdescRight">surface area of a <a href="https://en.wikipedia.org/wiki/Surface_area" target="_blank">hemi-sphere</a> ( 3 * pi * r^2)  <br /></td></tr>
+<tr class="memitem:a9250a01cfbab55f2319f0bd0fa32c36e" id="r_a9250a01cfbab55f2319f0bd0fa32c36e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9250a01cfbab55f2319f0bd0fa32c36e">binExpo</a> (int a, int b)</td></tr>
+<tr class="memdesc:a9250a01cfbab55f2319f0bd0fa32c36e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursive function to calculate exponent in \(O(\log(n))\) using binary exponent.  <br /></td></tr>
+<tr class="memitem:a5a5599ea23bba862516aa96a962ade04" id="r_a5a5599ea23bba862516aa96a962ade04"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a5a5599ea23bba862516aa96a962ade04">binExpo_alt</a> (int a, int b)</td></tr>
+<tr class="memdesc:a5a5599ea23bba862516aa96a962ade04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterative function to calculate exponent in \(O(\log(n))\) using binary exponent.  <br /></td></tr>
 <tr class="memitem:af05567415a9ea36c254b54e3d5a2152a" id="r_af05567415a9ea36c254b54e3d5a2152a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af05567415a9ea36c254b54e3d5a2152a">sum_of_divisor</a> (int num)</td></tr>
 <tr class="memdesc:af05567415a9ea36c254b54e3d5a2152a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function to calculate the sum of all the proper divisor of an integer.  <br /></td></tr>
 <tr class="memitem:a8e6eede206201db0d1dbb618fa969bec" id="r_a8e6eede206201db0d1dbb618fa969bec"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8e6eede206201db0d1dbb618fa969bec">are_amicable</a> (int x, int y)</td></tr>
@@ -265,7 +269,6 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>for assert </p>
-<p>For IO operations.</p>
 <p>std::cout</p>
 <p>for IO implementations</p>
 <p>Evaluate recurrence relation using <a href="https://www.hackerearth.com/practice/notes/matrix-exponentiation-1/" target="_blank">matrix exponentiation</a>.</p>
@@ -273,6 +276,7 @@ Functions</h2></td></tr>
 <p>for mathematical functions</p>
 <p>Mathematical algorithms.</p>
 <p>for IO operations</p>
+<p>For IO operations.</p>
 <p>for M_PI definition and pow()</p>
 <p>for std::vector</p>
 <p>for IO operations</p>
@@ -280,6 +284,8 @@ Functions</h2></td></tr>
 <p>for assert for std::rand for IO operations</p>
 <p>Mathematical algorithms</p>
 <p>for assert for uint16_t datatype for IO operations</p>
+<p>Mathematical algorithms</p>
+<p>For assert</p>
 <p>Mathematical algorithms</p>
 <p>for assert for int32_t type for atoi</p>
 <p>Mathematical algorithms</p>
@@ -469,6 +475,95 @@ Algorithm</h3>
 <div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="#af05567415a9ea36c254b54e3d5a2152a">sum_of_divisor</a>(x) == y) &amp;&amp; (<a class="code hl_function" href="#af05567415a9ea36c254b54e3d5a2152a">sum_of_divisor</a>(y) == x);</div>
 <div class="line"><span class="lineno">   60</span>}</div>
 <div class="ttc" id="anamespacemath_html_af05567415a9ea36c254b54e3d5a2152a"><div class="ttname"><a href="#af05567415a9ea36c254b54e3d5a2152a">math::sum_of_divisor</a></div><div class="ttdeci">int sum_of_divisor(int num)</div><div class="ttdoc">Function to calculate the sum of all the proper divisor of an integer.</div><div class="ttdef"><b>Definition</b> <a href="../../d5/df6/check__amicable__pair_8cpp_source.html#l00031">check_amicable_pair.cpp:31</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a9250a01cfbab55f2319f0bd0fa32c36e" name="a9250a01cfbab55f2319f0bd0fa32c36e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9250a01cfbab55f2319f0bd0fa32c36e">&#9670;&#160;</a></span>binExpo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int math::binExpo </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recursive function to calculate exponent in \(O(\log(n))\) using binary exponent. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>base </td></tr>
+    <tr><td class="paramname">b</td><td>exponent </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\(a^b\) </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../de/dcf/binary__exponent_8cpp_source.html#l00039">39</a> of file <a class="el" href="../../de/dcf/binary__exponent_8cpp_source.html">binary_exponent.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   39</span>                          {</div>
+<div class="line"><span class="lineno">   40</span>    <span class="keywordflow">if</span> (b == 0) {</div>
+<div class="line"><span class="lineno">   41</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">   42</span>    }</div>
+<div class="line"><span class="lineno">   43</span>    <span class="keywordtype">int</span> res = <a class="code hl_function" href="#a9250a01cfbab55f2319f0bd0fa32c36e">binExpo</a>(a, b / 2);</div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">if</span> (b % 2) {</div>
+<div class="line"><span class="lineno">   45</span>        <span class="keywordflow">return</span> res * res * a;</div>
+<div class="line"><span class="lineno">   46</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   47</span>        <span class="keywordflow">return</span> res * res;</div>
+<div class="line"><span class="lineno">   48</span>    }</div>
+<div class="line"><span class="lineno">   49</span>}</div>
+<div class="ttc" id="anamespacemath_html_a9250a01cfbab55f2319f0bd0fa32c36e"><div class="ttname"><a href="#a9250a01cfbab55f2319f0bd0fa32c36e">math::binExpo</a></div><div class="ttdeci">int binExpo(int a, int b)</div><div class="ttdoc">Recursive function to calculate exponent in  using binary exponent.</div><div class="ttdef"><b>Definition</b> <a href="../../de/dcf/binary__exponent_8cpp_source.html#l00039">binary_exponent.cpp:39</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a5a5599ea23bba862516aa96a962ade04" name="a5a5599ea23bba862516aa96a962ade04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a5599ea23bba862516aa96a962ade04">&#9670;&#160;</a></span>binExpo_alt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int math::binExpo_alt </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Iterative function to calculate exponent in \(O(\log(n))\) using binary exponent. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>base </td></tr>
+    <tr><td class="paramname">b</td><td>exponent </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\(a^b\) </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../de/dcf/binary__exponent_8cpp_source.html#l00058">58</a> of file <a class="el" href="../../de/dcf/binary__exponent_8cpp_source.html">binary_exponent.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>                              {</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordtype">int</span> res = 1;</div>
+<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">while</span> (b &gt; 0) {</div>
+<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">if</span> (b % 2) {</div>
+<div class="line"><span class="lineno">   62</span>            res = res * a;</div>
+<div class="line"><span class="lineno">   63</span>        }</div>
+<div class="line"><span class="lineno">   64</span>        a = a * a;</div>
+<div class="line"><span class="lineno">   65</span>        b /= 2;</div>
+<div class="line"><span class="lineno">   66</span>    }</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><span class="lineno">   68</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -32,8 +32,8 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="92.12,-19.25 38.62,-19.25 38.62,0 92.12,0 92.12,-19.25"/>
-<text xml:space="preserve" text-anchor="middle" x="65.38" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">iostream</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="55.5,-19.25 7.25,-19.25 7.25,0 55.5,0 55.5,-19.25"/>
+<text xml:space="preserve" text-anchor="middle" x="31.38" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">cassert</text>
 </a>
 </g>
 </g>
@@ -41,8 +41,26 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M65.38,-55.08C65.38,-48.57 65.38,-39.42 65.38,-31.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="68.88,-31.12 65.38,-21.12 61.88,-31.12 68.88,-31.12"/>
+<path fill="none" stroke="#63b8ff" d="M59.76,-55.08C55.26,-48.03 48.79,-37.9 43.16,-29.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="46.26,-27.43 37.93,-20.88 40.36,-31.2 46.26,-27.43"/>
+</a>
+</g>
+</g>
+<!-- Node3 -->
+<g id="Node000003" class="node">
+<title>Node3</title>
+<g id="a_Node000003"><a xlink:title=" ">
+<polygon fill="#e0e0e0" stroke="#999999" points="127.12,-19.25 73.62,-19.25 73.62,0 127.12,0 127.12,-19.25"/>
+<text xml:space="preserve" text-anchor="middle" x="100.38" y="-5.75" font-family="Helvetica,sans-Serif" font-size="10.00">iostream</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node3 -->
+<g id="edge2_Node000001_Node000003" class="edge">
+<title>Node1&#45;&gt;Node3</title>
+<g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M71.15,-55.08C75.79,-48.03 82.45,-37.9 88.24,-29.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="91.07,-31.15 93.64,-20.87 85.22,-27.31 91.07,-31.15"/>
 </a>
 </g>
 </g>
