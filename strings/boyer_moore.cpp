@@ -43,16 +43,17 @@
  */
 
 #include <cassert>   /// for assert
-#include <cstdint>   /// for uint8_t
+#include <cstddef>   /// for std::size_t
+#include <cstdint>   /// for std::int32_t
 #include <cstring>   /// for strlen
 #include <iostream>  /// for IO operations
 #include <limits>    /// for std::numeric_limits
 #include <string>    /// for std::string
 #include <vector>    /// for std::vector
 
-#define APLHABET_SIZE                           \
-    (std::numeric_limits<std::uint8_t>::max() + \
-     1)  ///< number of symbols in the alphabet we use
+/// number of symbols in the alphabet we use
+constexpr std::size_t ALPHABET_SIZE =
+    std::numeric_limits<unsigned char>::max() + 1;
 
 /**
  * @namespace
@@ -139,10 +140,10 @@ void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
  * @returns void
  */
 void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
-    arg.resize(APLHABET_SIZE, str.length());
+    arg.resize(ALPHABET_SIZE, str.length());
 
     for (size_t i = 0; i < str.length(); i++) {
-        arg[static_cast<std::uint8_t>(str[i])] = str.length() - i - 1;
+        arg[static_cast<unsigned char>(str[i])] = str.length() - i - 1;
     }
 }
 
@@ -171,7 +172,8 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
 
     while (index_position < str.length()) {
         size_t index_string = index_position;
-        int index_pattern = static_cast<int>(arg.pat.size()) - 1;
+        std::int32_t index_pattern =
+            static_cast<std::int32_t>(arg.pat.size()) - 1;
 
         while (index_pattern >= 0 &&
                str[index_string] == arg.pat[index_pattern]) {
@@ -187,11 +189,12 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
             // part of the pattern that already matched to get the shift from
             // the mismatch position. It can be zero or negative, then shift by
             // at least one.
-            const int matched =
-                static_cast<int>(arg.pat.size()) - 1 - index_pattern;
-            const int bad_char_shift =
-                static_cast<int>(arg.bad_char[static_cast<std::uint8_t>(
-                    str[index_string])]) -
+            const std::int32_t matched =
+                static_cast<std::int32_t>(arg.pat.size()) - 1 - index_pattern;
+            const std::int32_t bad_char_shift =
+                static_cast<std::int32_t>(
+                    arg.bad_char[static_cast<unsigned char>(
+                        str[index_string])]) -
                 matched;
             index_position +=
                 std::max(static_cast<size_t>(std::max(bad_char_shift, 1)),
