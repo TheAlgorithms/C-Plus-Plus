@@ -1,24 +1,28 @@
 /**
  * @file
  * @brief Basic implementation of a dynamic array
- * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core methods.
+ * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core
+ * methods.
  * @details Vector implemented using smart pointers (`std::unique_ptr`),
  * automatically reallocating memory when the buffer reaches capacity == size.
  * Time complexity: random access \f$O(1)\f$, insertion at the end \f$O(1)\f$
- * amortized (\f$O(n)\f$ during reallocation), and removal from the end \f$O(1)\f$.
+ * amortized (\f$O(n)\f$ during reallocation), and removal from the end
+ * \f$O(1)\f$.
  * @author [VildanWW](https://github.com/VildanWW)
  */
-#include <iostream> /// For IO operation
-#include <initializer_list> /// For std::initializer_list
-#include <cassert> /// For assert
-#include <memory> /// For std::unique_ptr
-#include <cstddef> /// For std::size_t
-#include <utility> /// For std::move
-#include <string> /// For std::string
-#include <stdexcept> /// For std::out_of_range
+#include <cassert>           /// For assert
+#include <cstddef>           /// For std::size_t
+#include <initializer_list>  /// For std::initializer_list
+#include <iostream>          /// For IO operation
+#include <memory>            /// For std::unique_ptr
+#include <stdexcept>         /// For std::out_of_range
+#include <string>            /// For std::string
+#include <utility>           /// For std::move
 
-static constexpr std::size_t DEFAULT_CAPACITY = 1; ///< Default initial capacity of the vector
-static constexpr std::size_t DEFAULT_FACTOR = 2; ///< The value by which the size of the new vector is multiplied
+static constexpr std::size_t DEFAULT_CAPACITY =
+    1;  ///< Default initial capacity of the vector
+static constexpr std::size_t DEFAULT_FACTOR =
+    2;  ///< The value by which the size of the new vector is multiplied
 
 /**
  * @namespace data_structures
@@ -26,401 +30,428 @@ static constexpr std::size_t DEFAULT_FACTOR = 2; ///< The value by which the siz
  */
 namespace data_structures {
 /**
-* @brief Dynamic array class
-*/
-template<typename T>
+ * @brief Dynamic array class
+ */
+template <typename T>
 class Vector {
-private:
-	// NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-	std::unique_ptr<T[]> massive = nullptr; ///< Smart pointer to internal array
-		
-	std::size_t size = 0; ///< Current number of elements
+ private:
+    // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+    std::unique_ptr<T[]> massive =
+        nullptr;  ///< Smart pointer to internal array
 
-	std::size_t capacity = 0; ///< Current allocated capacity
+    std::size_t size = 0;  ///< Current number of elements
 
-	/**
-	 * @brief  Reallocates memory when load threshold is reached
-	 */
-	void reallocate() {
-		if (capacity == size) {
-			std::size_t new_capacity = (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
+    std::size_t capacity = 0;  ///< Current allocated capacity
 
-			std::unique_ptr<T[]> new_massive = std::make_unique<T[]>(new_capacity); // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+    /**
+     * @brief  Reallocates memory when load threshold is reached
+     */
+    void reallocate() {
+        if (capacity == size) {
+            std::size_t new_capacity =
+                (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
 
-			for (std::size_t ind = 0; ind < size; ind++) {
-				new_massive[ind] = std::move(massive[ind]);
-			}
+            std::unique_ptr<T[]> new_massive = std::make_unique<T[]>(
+                new_capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 
-			massive = std::move(new_massive);
+            for (std::size_t ind = 0; ind < size; ind++) {
+                new_massive[ind] = std::move(massive[ind]);
+            }
 
-			capacity = new_capacity;
-		}
-	}
-public:
-	/**
-	 * @brief Base constructor
-	 */
-	Vector() :
-		massive(std::make_unique<T[]>(DEFAULT_CAPACITY)), // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-		capacity(DEFAULT_CAPACITY) {
-	}
+            massive = std::move(new_massive);
 
-	/**
-	 * @brief Constructor
-	 * @param size initial size of massive
-	 */
-	explicit Vector(const std::size_t size) :
-		massive(std::make_unique<T[]>(size)), // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-		size(size),
-		capacity(size) {
-	}
+            capacity = new_capacity;
+        }
+    }
 
-	/**
-	 * @brief Constructor
-	 * @param init_list initial init_list of massive
-	 */
-	Vector(std::initializer_list<T> init_list) : 
-		massive(std::make_unique<T[]>(init_list.size())), // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-		size(init_list.size()),
-		capacity(init_list.size()) {
+ public:
+    /**
+     * @brief Base constructor
+     */
+    Vector()
+        : massive(std::make_unique<T[]>(
+              DEFAULT_CAPACITY)),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+          capacity(DEFAULT_CAPACITY) {}
 
-		std::size_t ind = 0;
-		for (const auto& element : init_list) {
-			massive[ind] = element;
-			ind++;
-		}
-	}
+    /**
+     * @brief Constructor
+     * @param size initial size of massive
+     */
+    explicit Vector(const std::size_t size)
+        : massive(std::make_unique<T[]>(
+              size)),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+          size(size),
+          capacity(size) {}
 
-	/**
-	 * @brief Copy constructor
-	 * @param other is the Vector object to copy from
-	 */
-	Vector(const Vector& other) :
-		massive(std::make_unique<T[]>(other.capacity)), // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-		size(other.size),
-		capacity(other.capacity) {
+    /**
+     * @brief Constructor
+     * @param init_list initial init_list of massive
+     */
+    Vector(std::initializer_list<T> init_list)
+        : massive(std::make_unique<T[]>(
+              init_list
+                  .size())),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+          size(init_list.size()),
+          capacity(init_list.size()) {
+        std::size_t ind = 0;
+        for (const auto& element : init_list) {
+            massive[ind] = element;
+            ind++;
+        }
+    }
 
-		for (std::size_t ind = 0; ind < size; ind++) {
-			massive[ind] = other.massive[ind];
-		}
-	}
+    /**
+     * @brief Copy constructor
+     * @param other is the Vector object to copy from
+     */
+    Vector(const Vector& other)
+        : massive(std::make_unique<T[]>(
+              other
+                  .capacity)),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+          size(other.size),
+          capacity(other.capacity) {
+        for (std::size_t ind = 0; ind < size; ind++) {
+            massive[ind] = other.massive[ind];
+        }
+    }
 
-	/**
-	 * @brief Copy assignment operator
-	 * @param other is the Vector object to copy from
-	 * @return the *this object
-	 */
-	Vector& operator=(const Vector& other) {
-		if (this == &other) return *this;
+    /**
+     * @brief Copy assignment operator
+     * @param other is the Vector object to copy from
+     * @return the *this object
+     */
+    Vector& operator=(const Vector& other) {
+        if (this == &other)
+            return *this;
 
-		massive = std::make_unique<T[]>(other.capacity); // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+        massive = std::make_unique<T[]>(
+            other
+                .capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 
-		for (std::size_t ind = 0; ind < other.size; ind++) {
-			massive[ind] = other.massive[ind];
-		}
+        for (std::size_t ind = 0; ind < other.size; ind++) {
+            massive[ind] = other.massive[ind];
+        }
 
-		size = other.size;
-		capacity = other.capacity;
+        size = other.size;
+        capacity = other.capacity;
 
-		return *this;
-	}
+        return *this;
+    }
 
-	/**
-	 * @brief Move constructor
-	 * @param other is the Vector object (rvalue) to move from 
-	 */
-	Vector(Vector&& other) noexcept :
-		massive(std::move(other.massive)),
-		size(other.size),
-		capacity(other.capacity) {
-		other.size = 0;
-		other.capacity = 0;
-	}
+    /**
+     * @brief Move constructor
+     * @param other is the Vector object (rvalue) to move from
+     */
+    Vector(Vector&& other) noexcept
+        : massive(std::move(other.massive)),
+          size(other.size),
+          capacity(other.capacity) {
+        other.size = 0;
+        other.capacity = 0;
+    }
 
-	/**
-	 * @brief Move assignment operator
-	 * @param other is the Vector object (rvalue) to move from
-	 * @return the *this object
-	 */
-	Vector& operator=(Vector&& other) noexcept {
-		if (this == &other) return *this;
+    /**
+     * @brief Move assignment operator
+     * @param other is the Vector object (rvalue) to move from
+     * @return the *this object
+     */
+    Vector& operator=(Vector&& other) noexcept {
+        if (this == &other)
+            return *this;
 
-		massive = std::move(other.massive);
-		size = other.size;
-		capacity = other.capacity;
+        massive = std::move(other.massive);
+        size = other.size;
+        capacity = other.capacity;
 
-		other.size = 0;
-		other.capacity = 0;
+        other.size = 0;
+        other.capacity = 0;
 
-		return *this;
-	}
+        return *this;
+    }
 
-	/**
-	 * @brief Default destructor
-	 */
-	~Vector() = default;
+    /**
+     * @brief Default destructor
+     */
+    ~Vector() = default;
 
-	/**
-	 * @brief Add element at the end of Vector
-	 * @param value element to add to the array
-	 */
-	void push_back(const T& value) {
-		reallocate();
+    /**
+     * @brief Add element at the end of Vector
+     * @param value element to add to the array
+     */
+    void push_back(const T& value) {
+        reallocate();
 
-		massive[size++] = value;
-	}
+        massive[size++] = value;
+    }
 
-	/**
-	 * @brief Add element at the end of Vector
-	 * @param value element to add to the array
-	 */
-	void push_back(T&& value) {
-		reallocate();
+    /**
+     * @brief Add element at the end of Vector
+     * @param value element to add to the array
+     */
+    void push_back(T&& value) {
+        reallocate();
 
-		massive[size++] = std::move(value);
-	}
+        massive[size++] = std::move(value);
+    }
 
-	/**
-	 * @brief Delete element at the end of Vector
-	 */
-	void pop_back() {
-		if (size == 0) return;
+    /**
+     * @brief Delete element at the end of Vector
+     */
+    void pop_back() {
+        if (size == 0)
+            return;
 
-		massive[--size] = T{};
-	}
+        massive[--size] = T{};
+    }
 
-	/**
-	 * @brief Clear massive in the Vector
-	 */
-	void clear() {
-		for (std::size_t ind = 0; ind < size; ind++) {
-			massive[ind] = T{};
-		}
+    /**
+     * @brief Clear massive in the Vector
+     */
+    void clear() {
+        for (std::size_t ind = 0; ind < size; ind++) {
+            massive[ind] = T{};
+        }
 
-		size = 0;
-	}
+        size = 0;
+    }
 
-	/**
-	 * @brief Check if Vector is empty
-	 * @return true if size equals 0, false otherwise
-	 */
-	[[nodiscard]] bool empty() const noexcept { return size == 0; }
+    /**
+     * @brief Check if Vector is empty
+     * @return true if size equals 0, false otherwise
+     */
+    [[nodiscard]] bool empty() const noexcept { return size == 0; }
 
-	/**
-	 * @brief Access element by index
-	 * @param ind is index for massive
-	 * @return value from massive
-	 */
-	T& operator[](const std::size_t ind) { return massive[ind]; }
+    /**
+     * @brief Access element by index
+     * @param ind is index for massive
+     * @return value from massive
+     */
+    T& operator[](const std::size_t ind) { return massive[ind]; }
 
-	/**
-	 * @brief Access element by index
-	 * @param ind is index for massive
-	 * @return value from massive
-	 */
-	const T& operator[](const std::size_t ind) const { return massive[ind]; }
-	
-	/**
-	 * @brief Access element by index
-	 * @param ind is index for massive
-	 * @return value from massive
-	 */
-	T& at(std::size_t ind) {
-		if (ind >= size) throw std::out_of_range("Index out of range");
+    /**
+     * @brief Access element by index
+     * @param ind is index for massive
+     * @return value from massive
+     */
+    const T& operator[](const std::size_t ind) const { return massive[ind]; }
 
-		return massive[ind];
-	}
+    /**
+     * @brief Access element by index
+     * @param ind is index for massive
+     * @return value from massive
+     */
+    T& at(std::size_t ind) {
+        if (ind >= size)
+            throw std::out_of_range("Index out of range");
 
-	/**
-	 * @brief Access element by index
-	 * @param ind is index for massive
-	 * @return value from massive
-	 */
-	const T& at(std::size_t ind) const {
-		if (ind >= size) throw std::out_of_range("Index out of range");
+        return massive[ind];
+    }
 
-		return massive[ind];
-	}
+    /**
+     * @brief Access element by index
+     * @param ind is index for massive
+     * @return value from massive
+     */
+    [[nodiscard]] const T& at(std::size_t ind) const {
+        if (ind >= size)
+            throw std::out_of_range("Index out of range");
 
-	/**
-	 * @brief Return current size
-	 * @return size is count elements in the massive
-	 */
-	[[nodiscard]] std::size_t get_size() const noexcept { return size; }
+        return massive[ind];
+    }
 
-	/**
-	 * @brief Return current capacity
-	 * @return capacity is capacity in the massive
-	 */
-	[[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
+    /**
+     * @brief Return current size
+     * @return size is count elements in the massive
+     */
+    [[nodiscard]] std::size_t get_size() const noexcept { return size; }
+
+    /**
+     * @brief Return current capacity
+     * @return capacity is capacity in the massive
+     */
+    [[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
 };
-} // namespace data_structures
+}  // namespace data_structures
 
 /**
  * @brief Self-test implementations
  * @returns void
  */
 static void test_int() {
-	data_structures::Vector<int> v1(1'000'000);
+    data_structures::Vector<int> v1(1'000'000);
 
-	assert(v1.get_capacity() == 1'000'000);
-	assert(v1.get_size() == 1'000'000);
-	assert(v1.empty() == false);
+    assert(v1.get_capacity() == 1'000'000);
+    assert(v1.get_size() == 1'000'000);
+    assert(v1.empty() == false);
 
-	v1.clear();
+    v1.clear();
 
-	assert(v1.get_capacity() == 1'000'000);
-	assert(v1.get_size() == 0);
-	assert(v1.empty() == true);
+    assert(v1.get_capacity() == 1'000'000);
+    assert(v1.get_size() == 0);
+    assert(v1.empty() == true);
 
-	v1.pop_back();
-	v1.pop_back();
+    v1.pop_back();
+    v1.pop_back();
 
-	v1.push_back(123);
-	v1.push_back(-123);
+    v1.push_back(123);
+    v1.push_back(-123);
 
-	assert(v1.get_size() == 2);
+    assert(v1.get_size() == 2);
 
-	v1.pop_back();
+    v1.pop_back();
 
-	assert(v1.get_size() == 1);
+    assert(v1.get_size() == 1);
 
-	v1.pop_back();
+    v1.pop_back();
 
-	assert(v1.get_size() == 0);
+    assert(v1.get_size() == 0);
 
-	data_structures::Vector<int> v2;
+    data_structures::Vector<int> v2;
 
-	for (int ind = 0; ind < 10'000'000; ind++) {
-		v1.push_back(ind / 10);
-		v2.push_back(ind / 10);
-	}
+    for (int ind = 0; ind < 10'000'000; ind++) {
+        v1.push_back(ind / 10);
+        v2.push_back(ind / 10);
+    }
 
-	assert(v1.get_size() == v2.get_size());
+    assert(v1.get_size() == v2.get_size());
 
-	for (int ind = 0; ind < 10'000'000; ind++) {
-		assert(v1[ind] == v2[ind]);
-	}
+    for (int ind = 0; ind < 10'000'000; ind++) {
+        assert(v1[ind] == v2[ind]);
+    }
 
-	v2.pop_back();
+    v2.pop_back();
 
-	v1 = v1 = v2;
+    v1 = v1 = v2;
 
-	v2[0] = v2[1] = v2[v2.get_size() - 1] = -999;
+    v2[0] = v2[1] = v2[v2.get_size() - 1] = -999;
 
-	assert(v1[0] != v2[0]);
-	assert(v1[1] != v2[1]);
-	assert(v1[v1.get_size() - 1] != v2[v2.get_size() - 1]);
+    assert(v1[0] != v2[0]);
+    assert(v1[1] != v2[1]);
+    assert(v1[v1.get_size() - 1] != v2[v2.get_size() - 1]);
 
-	data_structures::Vector<int> v_copy(v1);
-	assert(v_copy.get_size() == v1.get_size());
-	assert(v_copy[0] == v1[0]);
+    data_structures::Vector<int> v_copy(v1);
+    assert(v_copy.get_size() == v1.get_size());
+    assert(v_copy[0] == v1[0]);
 }
 
 /**
  * @brief Self-test implementations
  */
 static void test_string() {
-	data_structures::Vector<std::string> v3;
-	std::string str = "hello";
-	v3.push_back(str);
-	v3.push_back("world");
-	assert(v3.get_size() == 2);
-	assert(v3[0] == "hello");
-	assert(v3[1] == "world");
+    data_structures::Vector<std::string> v3;
+    std::string str = "hello";
+    v3.push_back(str);
+    v3.push_back("world");
+    assert(v3.get_size() == 2);
+    assert(v3[0] == "hello");
+    assert(v3[1] == "world");
 
-	data_structures::Vector<std::string> v4 = std::move(v3);
-	assert(v4.get_size() == 2);
-	assert(v4[0] == "hello");
-	assert(v4[1] == "world");
-	assert(v3.get_size() == 0);
-	assert(v3.get_capacity() == 0);
+    data_structures::Vector<std::string> v4 = std::move(v3);
+    assert(v4.get_size() == 2);
+    assert(v4[0] == "hello");
+    assert(v4[1] == "world");
+    assert(v3.get_size() == 0);
+    assert(v3.get_capacity() == 0);
 
-	data_structures::Vector<std::string> v5;
-	v5 = std::move(v4);
-	assert(v5.get_size() == 2);
-	assert(v5[0] == "hello");
-	assert(v5[1] == "world");
-	assert(v4.get_size() == 0);
-	assert(v4.get_capacity() == 0);
+    data_structures::Vector<std::string> v5;
+    v5 = std::move(v4);
+    assert(v5.get_size() == 2);
+    assert(v5[0] == "hello");
+    assert(v5[1] == "world");
+    assert(v4.get_size() == 0);
+    assert(v4.get_capacity() == 0);
 }
 
 /**
  * @brief Self-test implementations
  */
 static void test_point() {
-	struct Point {
-		double x = 0, y = 0, z = 0;
+    struct Point {
+        double x = 0, y = 0, z = 0;
 
-		Point() = default;
-		Point(double x, double y, double z) : x(x), y(y), z(z) {}
-	};
+        Point() = default;
+        Point(double x, double y, double z) : x(x), y(y), z(z) {}
+    };
 
-	data_structures::Vector<Point> v6(10);
+    data_structures::Vector<Point> v6(10);
 
-	Point p1(1, 2, 3);
-	Point p2(-10.0, 0, 23.3333);
-	v6.push_back(p1);
-	v6.push_back(p2);
+    Point p1(1, 2, 3);
+    Point p2(-10.0, 0, 23.3333);
+    v6.push_back(p1);
+    v6.push_back(p2);
 
-	assert(p1.x != v6[2].x && p1.y != v6[2].y && p1.z != v6[2].z);
-	assert(p1.x == v6[10].x && p1.y == v6[10].y && p1.z == v6[10].z);
-	assert(p2.x == v6[11].x && p2.y == v6[11].y && p2.z == v6[11].z);
+    assert(p1.x != v6[2].x && p1.y != v6[2].y && p1.z != v6[2].z);
+    assert(p1.x == v6[10].x && p1.y == v6[10].y && p1.z == v6[10].z);
+    assert(p2.x == v6[11].x && p2.y == v6[11].y && p2.z == v6[11].z);
 
-	v6.pop_back();
-	assert(v6.get_size() == 11);
-	v6.clear();
-	assert(v6.empty());
+    v6.pop_back();
+    assert(v6.get_size() == 11);
+    v6.clear();
+    assert(v6.empty());
 
-	Point p3(22, 33, 44);
-	Point p4(-111, 2424, 242424);
+    Point p3(22, 33, 44);
+    Point p4(-111, 2424, 242424);
 
-	data_structures::Vector<Point> v7{ p1, p2, p3, p4 };
-	data_structures::Vector<Point> v8({ p1, p2, p3 ,p4 });
-	data_structures::Vector<Point> v9{ { p1, p2, p3 ,p4 } };
-	data_structures::Vector<Point> v10 = { p1, p2, p3, p4 };
+    data_structures::Vector<Point> v7{p1, p2, p3, p4};
+    data_structures::Vector<Point> v8({p1, p2, p3, p4});
+    data_structures::Vector<Point> v9{{p1, p2, p3, p4}};
+    data_structures::Vector<Point> v10 = {p1, p2, p3, p4};
 
-	assert(v7.get_size() == 4);
-	assert(v7.get_size() == v8.get_size() && v8.get_size() == v9.get_size() && v9.get_size() == v10.get_size());
+    assert(v7.get_size() == 4);
+    assert(v7.get_size() == v8.get_size() && v8.get_size() == v9.get_size() &&
+           v9.get_size() == v10.get_size());
 
-	for (std::size_t ind = 0; ind < v7.get_size(); ind++) {
-		assert(v7[ind].x == v8[ind].x && v8[ind].x == v9[ind].x && v9[ind].x == v10[ind].x);
-		assert(v7[ind].y == v8[ind].y && v8[ind].y == v9[ind].y && v9[ind].y == v10[ind].y);
-		assert(v7[ind].z == v8[ind].z && v8[ind].z == v9[ind].z && v9[ind].z == v10[ind].z);
+    for (std::size_t ind = 0; ind < v7.get_size(); ind++) {
+        assert(v7[ind].x == v8[ind].x && v8[ind].x == v9[ind].x &&
+               v9[ind].x == v10[ind].x);
+        assert(v7[ind].y == v8[ind].y && v8[ind].y == v9[ind].y &&
+               v9[ind].y == v10[ind].y);
+        assert(v7[ind].z == v8[ind].z && v8[ind].z == v9[ind].z &&
+               v9[ind].z == v10[ind].z);
 
-		assert(v7.at(ind).x == v8.at(ind).x && v8.at(ind).x == v9.at(ind).x && v9.at(ind).x == v10.at(ind).x);
-		assert(v7.at(ind).y == v8.at(ind).y && v8.at(ind).y == v9.at(ind).y && v9.at(ind).y == v10.at(ind).y);
-		assert(v7.at(ind).z == v8.at(ind).z && v8.at(ind).z == v9.at(ind).z && v9.at(ind).z == v10.at(ind).z);
-	}
+        assert(v7.at(ind).x == v8.at(ind).x && v8.at(ind).x == v9.at(ind).x &&
+               v9.at(ind).x == v10.at(ind).x);
+        assert(v7.at(ind).y == v8.at(ind).y && v8.at(ind).y == v9.at(ind).y &&
+               v9.at(ind).y == v10.at(ind).y);
+        assert(v7.at(ind).z == v8.at(ind).z && v8.at(ind).z == v9.at(ind).z &&
+               v9.at(ind).z == v10.at(ind).z);
+    }
 
-	v7.pop_back();
-	v8.pop_back();
-	v9.pop_back();
-	v10.pop_back();
+    v7.pop_back();
+    v8.pop_back();
+    v9.pop_back();
+    v10.pop_back();
 
-	assert(v7.get_size() == 3);
-	assert(v7.get_size() == v8.get_size() && v8.get_size() == v9.get_size() && v9.get_size() == v10.get_size());
+    assert(v7.get_size() == 3);
+    assert(v7.get_size() == v8.get_size() && v8.get_size() == v9.get_size() &&
+           v9.get_size() == v10.get_size());
 
-	for (std::size_t ind = 0; ind < v7.get_size(); ind++) {
-		assert(v7[ind].x == v8[ind].x && v8[ind].x == v9[ind].x && v9[ind].x == v10[ind].x);
-		assert(v7[ind].y == v8[ind].y && v8[ind].y == v9[ind].y && v9[ind].y == v10[ind].y);
-		assert(v7[ind].z == v8[ind].z && v8[ind].z == v9[ind].z && v9[ind].z == v10[ind].z);
+    for (std::size_t ind = 0; ind < v7.get_size(); ind++) {
+        assert(v7[ind].x == v8[ind].x && v8[ind].x == v9[ind].x &&
+               v9[ind].x == v10[ind].x);
+        assert(v7[ind].y == v8[ind].y && v8[ind].y == v9[ind].y &&
+               v9[ind].y == v10[ind].y);
+        assert(v7[ind].z == v8[ind].z && v8[ind].z == v9[ind].z &&
+               v9[ind].z == v10[ind].z);
 
-		assert(v7.at(ind).x == v8.at(ind).x && v8.at(ind).x == v9.at(ind).x && v9.at(ind).x == v10.at(ind).x);
-		assert(v7.at(ind).y == v8.at(ind).y && v8.at(ind).y == v9.at(ind).y && v9.at(ind).y == v10.at(ind).y);
-		assert(v7.at(ind).z == v8.at(ind).z && v8.at(ind).z == v9.at(ind).z && v9.at(ind).z == v10.at(ind).z);
-	}
+        assert(v7.at(ind).x == v8.at(ind).x && v8.at(ind).x == v9.at(ind).x &&
+               v9.at(ind).x == v10.at(ind).x);
+        assert(v7.at(ind).y == v8.at(ind).y && v8.at(ind).y == v9.at(ind).y &&
+               v9.at(ind).y == v10.at(ind).y);
+        assert(v7.at(ind).z == v8.at(ind).z && v8.at(ind).z == v9.at(ind).z &&
+               v9.at(ind).z == v10.at(ind).z);
+    }
 }
 
 /**
  * @brief Self-test implementations
  */
 static void main_test() {
-	test_int();
-	test_string();
-	test_point();
+    test_int();
+    test_string();
+    test_point();
 
-	std::cout << "All tests have successfully passed!\n";
+    std::cout << "All tests have successfully passed!\n";
 }
 
 /**
@@ -428,6 +459,6 @@ static void main_test() {
  * @returns 0 on exit
  */
 int main() {
-	main_test(); // run self test implementation.
-	return 0;
+    main_test();  // run self test implementation.
+    return 0;
 }
