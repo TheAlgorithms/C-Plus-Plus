@@ -14,9 +14,9 @@
 #endif
 
 /// Prime modulus for hash functions
-constexpr int64_t PRIME = 1000000007;
+constexpr int PRIME = 1000000007;
 /// Base of the polynomial hash
-constexpr int64_t BASE = 256;
+constexpr int BASE = 256;
 
 namespace string_search {
 /**
