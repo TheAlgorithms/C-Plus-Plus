@@ -51,7 +51,8 @@
 #include <vector>    /// for std::vector
 
 /// number of symbols in the alphabet we use
-constexpr int ALPHABET_SIZE = std::numeric_limits<unsigned char>::max() + 1;
+constexpr std::int16_t ALPHABET_SIZE =
+    std::numeric_limits<unsigned char>::max() + 1;
 
 /**
  * @namespace
