@@ -6,6 +6,7 @@
  */
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 #include <iostream>
 #ifdef _MSC_VER
 #include <string>  // use this for MS Visucal C++
@@ -14,9 +15,9 @@
 #endif
 
 /// Prime modulus for hash functions
-constexpr int PRIME = 1000000007;
+constexpr uint32_t PRIME = 1000000007;
 /// Base of the polynomial hash
-constexpr int BASE = 256;
+constexpr uint32_t BASE = 256;
 
 namespace string_search {
 /**
@@ -126,6 +127,6 @@ int main(void) {
     assert(rabin_karp("a_" + pattern + "_b", pattern) == 2);
     assert(rabin_karp("a_" + pattern + "_b", pattern + "!") == -1);
     // bytes above 127 are negative when char is signed
-    assert(rabin_karp("caf\xc3\xa9 au lait", "\xc3\xa9 au") == 3);
+    assert(rabin_karp(u8"café au lait", u8"é au") == 3);
     return 0;
 }
