@@ -6,6 +6,7 @@
  */
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 #include <iostream>
 #ifdef _MSC_VER
 #include <string>  // use this for MS Visucal C++
@@ -13,7 +14,10 @@
 #include <cstring>
 #endif
 
-#define PRIME 5  ///< Prime modulus for hash functions
+/// Prime modulus for hash functions
+constexpr uint32_t PRIME = 1000000007;
+/// Base of the polynomial hash
+constexpr uint32_t BASE = 256;
 
 namespace string_search {
 /**
@@ -25,7 +29,7 @@ namespace string_search {
 int64_t create_hash(const std::string& s, int n) {
     int64_t result = 0;
     for (int i = 0; i < n; ++i) {
-        result += (int64_t)(s[i] * (int64_t)pow(PRIME, i));
+        result = (result * BASE + static_cast<unsigned char>(s[i])) % PRIME;
     }
     return result;
 }
@@ -36,15 +40,17 @@ int64_t create_hash(const std::string& s, int n) {
  * \param[in] old_index previous index of string
  * \param[in] new_index new index of string
  * \param[in] old_hash previous hash of substring
- * \param[in] patLength length of substring to hash
+ * \param[in] high_power BASE raised to (length of substring - 1), modulo PRIME
  * \returns new hash integer
  */
 int64_t recalculate_hash(const std::string& s, int old_index, int new_index,
-                         int64_t old_hash, int patLength) {
-    int64_t new_hash = old_hash - s[old_index];
-    new_hash /= PRIME;
-    new_hash += (int64_t)(s[new_index] * (int64_t)pow(PRIME, patLength - 1));
-    return new_hash;
+                         int64_t old_hash, int64_t high_power) {
+    int64_t new_hash =
+        (old_hash -
+         static_cast<unsigned char>(s[old_index]) * high_power % PRIME +
+         PRIME) %
+        PRIME;
+    return (new_hash * BASE + static_cast<unsigned char>(s[new_index])) % PRIME;
 }
 
 /**
@@ -81,9 +87,16 @@ bool check_if_equal(const std::string& str1, const std::string& str2,
  */
 
 int rabin_karp(const std::string& str, const std::string& pat) {
+    if (pat.size() > str.size()) {
+        return -1;
+    }
+    int64_t high_power = 1;
+    for (size_t i = 1; i < pat.size(); ++i) {
+        high_power = high_power * BASE % PRIME;
+    }
     int64_t pat_hash = create_hash(pat, pat.size());
     int64_t str_hash = create_hash(str, pat.size());
-    for (int i = 0; i <= str.size() - pat.size(); ++i) {
+    for (size_t i = 0; i <= str.size() - pat.size(); ++i) {
         if (pat_hash == str_hash &&
             check_if_equal(str, pat, i, i + pat.size() - 1, 0,
                            pat.size() - 1)) {
@@ -91,7 +104,7 @@ int rabin_karp(const std::string& str, const std::string& pat) {
         }
         if (i < str.size() - pat.size()) {
             str_hash =
-                recalculate_hash(str, i, i + pat.size(), str_hash, pat.size());
+                recalculate_hash(str, i, i + pat.size(), str_hash, high_power);
         }
     }
     return -1;  // return -1 if given pattern not found
@@ -107,5 +120,13 @@ int main(void) {
     assert(rabin_karp("helloWorld", "World") == 5);
     assert(rabin_karp("this_is_c++", "c++") == 8);
     assert(rabin_karp("happy_coding", "happy") == 0);
+    assert(rabin_karp("abc", "abcd") == -1);
+    assert(rabin_karp("", "a") == -1);
+    // patterns of about 24 characters or more used to overflow the hash
+    const std::string pattern = "the_quick_brown_fox_jumps_over_the_lazy_dog";
+    assert(rabin_karp("a_" + pattern + "_b", pattern) == 2);
+    assert(rabin_karp("a_" + pattern + "_b", pattern + "!") == -1);
+    // bytes above 127 are negative when char is signed
+    assert(rabin_karp(u8"café au lait", u8"é au") == 3);
     return 0;
 }
