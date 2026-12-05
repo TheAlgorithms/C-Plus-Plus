@@ -25,7 +25,7 @@
 namespace data_structures {
 
 /**
- * @namespace linked_list
+ * @namespace
  * @brief Functions for singly linked list algorithm
  */
 namespace linked_list {
