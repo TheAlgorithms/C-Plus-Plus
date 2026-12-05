@@ -17,29 +17,28 @@
  * @namespace math
  * @brief Math algorithms
  */
-namespace math {
+
 /**
  * @namespace fibonacci
  * @brief Functions for Fibonacci sequence
  */
-    namespace fibonacci {
-    /**
-     * @brief Function to compute the n-th Fibonacci number
-     * @param n the index of the Fibonacci number
-     * @returns n-th element of the Fibonacci's sequence
-     */
-        uint64_t fibonacci(uint64_t n) {
-            // If the input is 0 or 1 just return the same (Base Case)
-            // This will set the first 2 values of the sequence
-            if (n <= 1) {
-                return n;
-            }
+namespace math::fibonacci {
+/**
+ * @brief Function to compute the n-th Fibonacci number
+ * @param n the index of the Fibonacci number
+ * @returns n-th element of the Fibonacci's sequence
+ */
+uint64_t fibonacci(uint64_t n) {
+    // If the input is 0 or 1 just return the same (Base Case)
+    // This will set the first 2 values of the sequence
+    if (n <= 1) {
+        return n;
+    }
 
-            // Add the preceding 2 values of the sequence to get next
-            return fibonacci(n - 1) + fibonacci(n - 2);
-        }
-    } // namespace fibonacci
-}  // namespace math
+    // Add the preceding 2 values of the sequence to get next
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+}  // namespace math::fibonacci
 
 /**
  * @brief Self-test implementation
