@@ -11,7 +11,7 @@ Contributors guide: https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/CON
 
 <!-- Remove items that do not apply. For completed items, change [ ] to [x]. -->
 
-- [ ] Added description of change
+- [ ] Added description of change.
 - [ ] Added file name matches. [File name guidelines](https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/CONTRIBUTING.md#New-File-Name-guidelines)
 - [ ] Added tests and example, test must pass.
 - [ ] Added documentation so that the program is self-explanatory and educational. - [Doxygen guidelines](https://www.doxygen.nl/manual/docblocks.html)
