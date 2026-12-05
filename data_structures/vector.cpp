@@ -118,7 +118,7 @@ public:
 	 * @return Vector& reference to the newly copied vector
 	 */
 	Vector& operator=(const Vector& other) {
-		if (this == &other) return *this;
+		if (this == &other) { return *this; }
 		
 		if (other.capacity > 0) {
 			internal_array = std::make_unique<T[]>(other.capacity); // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
@@ -155,7 +155,7 @@ public:
 	 * @return the *this object
 	 */
 	Vector& operator=(Vector&& other) noexcept {
-		if (this == &other) return *this;
+		if (this == &other) { return *this; }
 
 		internal_array = std::move(other.internal_array);
 		size = other.size;
@@ -196,7 +196,7 @@ public:
 	 * @brief Delete element at the end of Vector
 	 */
 	void pop_back() {
-		if (size == 0) return;
+		if (size == 0) { return; }
 
 		internal_array[--size] = T{};
 	}
@@ -238,7 +238,7 @@ public:
 	 * @return value from internal_array
 	 */
 	T& at(std::size_t ind) {
-		if (ind >= size) throw std::out_of_range("Index out of range");
+		if (ind >= size) { throw std::out_of_range("Index out of range"); }
 
 		return internal_array[ind];
 	}
@@ -249,7 +249,7 @@ public:
 	 * @return value from internal_array
 	 */
 	const T& at(std::size_t ind) const {
-		if (ind >= size) throw std::out_of_range("Index out of range");
+		if (ind >= size) { throw std::out_of_range("Index out of range"); }
 
 		return internal_array[ind];
 	}
