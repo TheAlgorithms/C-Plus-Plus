@@ -1,3 +1,4 @@
+
 /**
  * @file
  * @brief Basic implementation of a dynamic array
@@ -20,282 +21,286 @@
 #include <utility>           /// For std::move
 
 static constexpr std::size_t DEFAULT_CAPACITY =
-    1;  ///< Default initial capacity of the vector
+1;  ///< Default initial capacity of the vector
 static constexpr std::size_t DEFAULT_FACTOR =
-    2;  ///< The value by which the size of the new vector is multiplied
+2;  ///< The value by which the size of the new vector is multiplied
 
 /**
  * @namespace data_structures
  * @brief Algorithms and Data Structures
  */
 namespace data_structures {
-/**
- * @class Vector
- * @brief Dynamic array implementation similar to std::vector
- * @tparam T The type of elements stored in the vector
- */
-template <typename T>
-class Vector {
- private:
-    // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-    std::unique_ptr<T[]> internal_array =
-        nullptr;  ///< Smart pointer to internal array
-
-    std::size_t size = 0;  ///< Current number of elements
-
-    std::size_t capacity = 0;  ///< Current allocated capacity
-
     /**
-     * @brief  Reallocates memory when load threshold is reached
+     * @class Vector
+     * @brief Dynamic array implementation similar to std::vector
+     * @tparam T The type of elements stored in the vector
      */
-    void reallocate() {
-        if (capacity != size) {
-            return;
+    template <typename T>
+    class Vector {
+    private:
+        // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+        std::unique_ptr<T[]> internal_array =
+            nullptr;  ///< Smart pointer to internal array
+
+        std::size_t size = 0;  ///< Current number of elements
+
+        std::size_t capacity = 0;  ///< Current allocated capacity
+
+        /**
+         * @brief  Reallocates memory when load threshold is reached
+         */
+        void reallocate() {
+            if (capacity != size) {
+                return;
+            }
+
+            std::size_t new_capacity =
+                (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
+
+            std::unique_ptr<T[]> new_internal_array = std::make_unique<T[]>(
+                new_capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+
+            for (std::size_t ind = 0; ind < size; ind++) {
+                new_internal_array[ind] = std::move(internal_array[ind]);
+            }
+
+            internal_array = std::move(new_internal_array);
+
+            capacity = new_capacity;
         }
 
-        std::size_t new_capacity =
-            (capacity == 0) ? DEFAULT_CAPACITY : capacity * DEFAULT_FACTOR;
-
-        std::unique_ptr<T[]> new_internal_array = std::make_unique<T[]>(
-            new_capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-
-        for (std::size_t ind = 0; ind < size; ind++) {
-            new_internal_array[ind] = std::move(internal_array[ind]);
+    public:
+        /**
+         * @brief Base constructor
+         */
+        Vector()
+            : internal_array(std::make_unique<T[]>(
+            DEFAULT_CAPACITY)),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+            capacity(DEFAULT_CAPACITY) {
         }
 
-        internal_array = std::move(new_internal_array);
+        /**
+         * @brief Constructor
+         * @param size initial size of internal_array
+         */
+        explicit Vector(const std::size_t size) : size(size), capacity(size) {
+            if (size == 0) {
+                return;
+            }
 
-        capacity = new_capacity;
-    }
-
- public:
-    /**
-     * @brief Base constructor
-     */
-    Vector()
-        : internal_array(std::make_unique<T[]>(
-              DEFAULT_CAPACITY)),  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-          capacity(DEFAULT_CAPACITY) {}
-
-    /**
-     * @brief Constructor
-     * @param size initial size of internal_array
-     */
-    explicit Vector(const std::size_t size) : size(size), capacity(size) {
-        if (size == 0) {
-            return;
+            internal_array = std::make_unique<T[]>(
+                size);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
         }
 
-        internal_array = std::make_unique<T[]>(
-            size);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-    }
+        /**
+         * @brief Constructor
+         * @param init_list list of elements of construct the vector with
+         */
+        Vector(std::initializer_list<T> init_list)
+            : size(init_list.size()), capacity(init_list.size()) {
+            if (init_list.size() == 0) {
+                return;
+            }
 
-    /**
-     * @brief Constructor
-     * @param init_list list of elements of construct the vector with
-     */
-    Vector(std::initializer_list<T> init_list)
-        : size(init_list.size()), capacity(init_list.size()) {
-        if (init_list.size() == 0) {
-            return;
+            internal_array = std::make_unique<T[]>(
+                init_list
+                    .size());  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+
+            std::size_t ind = 0;
+            for (const auto& element : init_list) {
+                internal_array[ind] = element;
+                ind++;
+            }
         }
 
-        internal_array = std::make_unique<T[]>(
-            init_list
-                .size());  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+        /**
+         * @brief Copy constructor
+         * @param other The Vector object to copy from
+         */
+        Vector(const Vector& other) : size(other.size), capacity(other.capacity) {
+            if (capacity == 0) {
+                return;
+            }
 
-        std::size_t ind = 0;
-        for (const auto& element : init_list) {
-            internal_array[ind] = element;
-            ind++;
-        }
-    }
-
-    /**
-     * @brief Copy constructor
-     * @param other The Vector object to copy from
-     */
-    Vector(const Vector& other) : size(other.size), capacity(other.capacity) {
-        if (capacity == 0) {
-            return;
-        }
-
-        internal_array = std::make_unique<T[]>(
-            other
-                .capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-        for (std::size_t ind = 0; ind < size; ind++) {
-            internal_array[ind] = other.internal_array[ind];
-        }
-    }
-
-    /**
-     * @brief Copy assignment operator
-     * @param other is the Vector object to copy from
-     * @return Vector& reference to the newly copied vector
-     */
-    Vector& operator=(const Vector& other) {
-        if (this == &other) {
-            return *this;
-        }
-
-        if (other.capacity > 0) {
             internal_array = std::make_unique<T[]>(
                 other
                     .capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-
-            for (std::size_t ind = 0; ind < other.size; ind++) {
+            for (std::size_t ind = 0; ind < size; ind++) {
                 internal_array[ind] = other.internal_array[ind];
             }
-        } else {
-            internal_array = nullptr;
         }
 
-        size = other.size;
-        capacity = other.capacity;
+        /**
+         * @brief Copy assignment operator
+         * @param other is the Vector object to copy from
+         * @return Vector& reference to the newly copied vector
+         */
+        Vector& operator=(const Vector& other) {
+            if (this == &other) {
+                return *this;
+            }
 
-        return *this;
-    }
+            if (other.capacity > 0) {
+                internal_array = std::make_unique<T[]>(
+                    other
+                        .capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 
-    /**
-     * @brief Move constructor
-     * @param other is the Vector object (rvalue) to move from
-     */
-    Vector(Vector&& other) noexcept
-        : internal_array(std::move(other.internal_array)),
-          size(other.size),
-          capacity(other.capacity) {
-        other.size = 0;
-        other.capacity = 0;
-    }
+                for (std::size_t ind = 0; ind < other.size; ind++) {
+                    internal_array[ind] = other.internal_array[ind];
+                }
+            }
+            else {
+                internal_array = nullptr;
+            }
 
-    /**
-     * @brief Move assignment operator
-     * @param other is the Vector object (rvalue) to move from
-     * @return the *this object
-     */
-    Vector& operator=(Vector&& other) noexcept {
-        if (this == &other) {
+            size = other.size;
+            capacity = other.capacity;
+
             return *this;
         }
 
-        internal_array = std::move(other.internal_array);
-        size = other.size;
-        capacity = other.capacity;
-
-        other.size = 0;
-        other.capacity = 0;
-
-        return *this;
-    }
-
-    /**
-     * @brief Default destructor
-     */
-    ~Vector() = default;
-
-    /**
-     * @brief Add element at the end of Vector
-     * @param value element to add to the array
-     */
-    void push_back(const T& value) {
-        reallocate();
-
-        internal_array[size++] = value;
-    }
-
-    /**
-     * @brief Add element at the end of Vector
-     * @param value element to add to the array
-     */
-    void push_back(T&& value) {
-        reallocate();
-
-        internal_array[size++] = std::move(value);
-    }
-
-    /**
-     * @brief Delete element at the end of Vector
-     */
-    void pop_back() {
-        if (size == 0) {
-            return;
+        /**
+         * @brief Move constructor
+         * @param other is the Vector object (rvalue) to move from
+         */
+        Vector(Vector&& other) noexcept
+            : internal_array(std::move(other.internal_array)),
+            size(other.size),
+            capacity(other.capacity) {
+            other.size = 0;
+            other.capacity = 0;
         }
 
-        internal_array[--size] = T{};
-    }
+        /**
+         * @brief Move assignment operator
+         * @param other is the Vector object (rvalue) to move from
+         * @return the *this object
+         */
+        Vector& operator=(Vector&& other) noexcept {
+            if (this == &other) {
+                return *this;
+            }
 
-    /**
-     * @brief Clear internal_array in the Vector
-     */
-    void clear() {
-        for (std::size_t ind = 0; ind < size; ind++) {
-            internal_array[ind] = T{};
+            internal_array = std::move(other.internal_array);
+            size = other.size;
+            capacity = other.capacity;
+
+            other.size = 0;
+            other.capacity = 0;
+
+            return *this;
         }
 
-        size = 0;
-    }
+        /**
+         * @brief Default destructor
+         */
+        ~Vector() = default;
 
-    /**
-     * @brief Check if Vector is empty
-     * @return true if size equals 0, false otherwise
-     */
-    [[nodiscard]] bool empty() const noexcept { return size == 0; }
+        /**
+         * @brief Add element at the end of Vector
+         * @param value element to add to the array
+         */
+        void push_back(const T& value) {
+            reallocate();
 
-    /**
-     * @brief Access element by index
-     * @param ind is index for internal_array
-     * @return value from internal_array
-     */
-    T& operator[](const std::size_t ind) { return internal_array[ind]; }
-
-    /**
-     * @brief Access element by index
-     * @param ind is index for internal_array
-     * @return value from internal_array
-     */
-    const T& operator[](const std::size_t ind) const {
-        return internal_array[ind];
-    }
-
-    /**
-     * @brief Access element by index
-     * @param ind is index for internal_array
-     * @return value from internal_array
-     */
-    T& at(std::size_t ind) {
-        if (ind >= size) {
-            throw std::out_of_range("Index out of range");
+            internal_array[size++] = value;
         }
 
-        return internal_array[ind];
-    }
+        /**
+         * @brief Add element at the end of Vector
+         * @param value element to add to the array
+         */
+        void push_back(T&& value) {
+            reallocate();
 
-    /**
-     * @brief Access element by index
-     * @param ind is index for internal_array
-     * @return value from internal_array
-     */
-    [[nodiscard]] const T& at(std::size_t ind) const {
-        if (ind >= size) {
-            throw std::out_of_range("Index out of range");
+            internal_array[size++] = std::move(value);
         }
 
-        return internal_array[ind];
-    }
+        /**
+         * @brief Delete element at the end of Vector
+         */
+        void pop_back() {
+            if (size == 0) {
+                return;
+            }
 
-    /**
-     * @brief Return current size
-     * @return size is count elements in the internal_array
-     */
-    [[nodiscard]] std::size_t get_size() const noexcept { return size; }
+            internal_array[--size] = T{};
+        }
 
-    /**
-     * @brief Return current capacity
-     * @return capacity is capacity in the internal_array
-     */
-    [[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
-};
+        /**
+         * @brief Clear internal_array in the Vector
+         */
+        void clear() {
+            for (std::size_t ind = 0; ind < size; ind++) {
+                internal_array[ind] = T{};
+            }
+
+            size = 0;
+        }
+
+        /**
+         * @brief Check if Vector is empty
+         * @return true if size equals 0, false otherwise
+         */
+        [[nodiscard]] bool empty() const noexcept { return size == 0; }
+
+        /**
+         * @brief Access element by index
+         * @param ind is index for internal_array
+         * @return value from internal_array
+         */
+        T& operator[](const std::size_t ind) { return internal_array[ind]; }
+
+        /**
+         * @brief Access element by index
+         * @param ind is index for internal_array
+         * @return value from internal_array
+         */
+        const T& operator[](const std::size_t ind) const {
+            return internal_array[ind];
+        }
+
+        /**
+         * @brief Access element by index
+         * @param ind is index for internal_array
+         * @return value from internal_array
+         */
+        T& at(std::size_t ind) {
+            if (ind >= size) {
+                throw std::out_of_range("Index out of range");
+            }
+
+            return internal_array[ind];
+        }
+
+        /**
+         * @brief Access element by index
+         * @param ind is index for internal_array
+         * @return value from internal_array
+         */
+        [[nodiscard]] const T& at(std::size_t ind) const {
+            if (ind >= size) {
+                throw std::out_of_range("Index out of range");
+            }
+
+            return internal_array[ind];
+        }
+
+        /**
+         * @brief Return current size
+         * @return size is count elements in the internal_array
+         */
+        [[nodiscard]] std::size_t get_size() const noexcept { return size; }
+
+        /**
+         * @brief Return current capacity
+         * @return capacity is capacity in the internal_array
+         */
+        [[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
+    };
 }  // namespace data_structures
+
+/// @cond TEST
 
 /**
  * @brief Self-test implementations
@@ -353,11 +358,11 @@ static void test_int() {
     assert(v1[1] != v2[1]);
     assert(v1[v1.get_size() - 1] != v2[v2.get_size() - 1]);
 
-    data_structures::Vector<int> v_copy{v1};
+    data_structures::Vector<int> v_copy{ v1 };
     assert(v_copy.get_size() == v1.get_size());
     assert(v_copy[0] == v1[0]);
 
-    data_structures::Vector<int> v6{300, 200, 100, 500};
+    data_structures::Vector<int> v6{ 300, 200, 100, 500 };
 
     data_structures::Vector<int> v7 =
         v6;  // NOLINT(performance-unnecessary-copy-initialization)
@@ -396,7 +401,7 @@ static void test_string() {
     assert(v4.get_size() == 0);
     assert(v4.get_capacity() == 0);
 
-    data_structures::Vector<std::string> v6{"hi", "word", "line", "go"};
+    data_structures::Vector<std::string> v6{ "hi", "word", "line", "go" };
 
     data_structures::Vector<std::string> v7 =
         v6;  // NOLINT(performance-unnecessary-copy-initialization)
@@ -413,13 +418,13 @@ static void test_string() {
  */
 static void test_point() {
     struct Point {
-        double x = 0, y = 0, z = 0;
+        double x = 0.0, y = 0.0, z = 0.0;
 
         Point() = default;
         Point(double x, double y, double z) : x(x), y(y), z(z) {}
     };
 
-    data_structures::Vector<Point> v6{10};
+    data_structures::Vector<Point> v6{ 10 };
 
     Point p1(1, 2, 3);
     Point p2(-10.0, 0, 23.3333);
@@ -438,10 +443,10 @@ static void test_point() {
     Point p3(22, 33, 44);
     Point p4(-111, 2424, 242424);
 
-    data_structures::Vector<Point> v7{p1, p2, p3, p4};
-    data_structures::Vector<Point> v8({p1, p2, p3, p4});
-    data_structures::Vector<Point> v9{{p1, p2, p3, p4}};
-    data_structures::Vector<Point> v10 = {p1, p2, p3, p4};
+    data_structures::Vector<Point> v7{ p1, p2, p3, p4 };
+    data_structures::Vector<Point> v8({ p1, p2, p3, p4 });
+    data_structures::Vector<Point> v9{ {p1, p2, p3, p4} };
+    data_structures::Vector<Point> v10 = { p1, p2, p3, p4 };
 
     assert(v7.get_size() == 4);
     assert(v7.get_size() == v8.get_size() && v8.get_size() == v9.get_size() &&
@@ -492,7 +497,7 @@ static void test_point() {
 /**
  * @brief Self-test implementations
  */
-static void general_test() {
+static void tests() {
     test_int();
     test_string();
     test_point();
@@ -505,6 +510,8 @@ static void general_test() {
  * @returns 0 on exit
  */
 int main() {
-    general_test();  // run self test implementation.
+    tests();  // run self test implementation.
     return 0;
 }
+
+/// @endcond
