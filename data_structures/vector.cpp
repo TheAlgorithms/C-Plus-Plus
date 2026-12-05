@@ -330,7 +330,7 @@ static void test_int() {
 
 	data_structures::Vector<int> v6{ 300, 200, 100, 500 };
 
-	data_structures::Vector<int> v7 = v6;
+	data_structures::Vector<int> v7 = v6; // NOLINT(performance-unnecessary-copy-initialization)
 
 	assert(v6.get_size() == v7.get_size());
 
@@ -368,7 +368,7 @@ static void test_string() {
 
 	data_structures::Vector<std::string> v6{ "hi", "word", "line", "go" };
 
-	data_structures::Vector<std::string> v7 = v6;
+	data_structures::Vector<std::string> v7 = v6; // NOLINT(performance-unnecessary-copy-initialization)
 
 	assert(v6.get_size() == v7.get_size());
 
