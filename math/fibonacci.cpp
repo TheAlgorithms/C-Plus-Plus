@@ -2,28 +2,27 @@
  * @file
  * @brief n-th [Fibonacci
  * number](https://en.wikipedia.org/wiki/Fibonacci_sequence).
- *
  * @details
  * Naive recursive implementation to calculate the n-th Fibonacci number.
  * \f[\text{fib}(n) = \text{fib}(n-1) + \text{fib}(n-2)\f]
- *
+ * @author [vonzo](https://github.com/vonzo)
  * @see fibonacci_large.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
-#include <cstdint>
-#include <cassert>   /// for assert
+#include <cassert>   /// For assert
+#include <cstdint>   /// For uint64_t
 #include <iostream>  /// for IO operations
 
 /**
  * @namespace math
  * @brief Math algorithms
  */
-namespace math {
+
 /**
  * @namespace fibonacci
  * @brief Functions for Fibonacci sequence
  */
-namespace fibonacci {
+namespace math::fibonacci {
 /**
  * @brief Function to compute the n-th Fibonacci number
  * @param n the index of the Fibonacci number
@@ -39,8 +38,7 @@ uint64_t fibonacci(uint64_t n) {
     // Add the preceding 2 values of the sequence to get next
     return fibonacci(n - 1) + fibonacci(n - 2);
 }
-}  // namespace fibonacci
-}  // namespace math
+}  // namespace math::fibonacci
 
 /**
  * @brief Self-test implementation
