@@ -492,7 +492,7 @@ static void test_point() {
 /**
  * @brief Self-test implementations
  */
-static void main_test() {
+static void general_test() {
     test_int();
     test_string();
     test_point();
@@ -505,6 +505,6 @@ static void main_test() {
  * @returns 0 on exit
  */
 int main() {
-    main_test();  // run self test implementation.
+    general_test();  // run self test implementation.
     return 0;
 }
