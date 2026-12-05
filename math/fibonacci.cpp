@@ -18,22 +18,27 @@
  * @brief Math algorithms
  */
 namespace math {
-
 /**
- * @brief Function to compute the n-th Fibonacci number
- * @param n the index of the Fibonacci number
- * @returns n-th element of the Fibonacci's sequence
+ * @namespace fibonacci
+ * @brief Functions for Fibonacci sequence
  */
-uint64_t fibonacci(uint64_t n) {
-    // If the input is 0 or 1 just return the same (Base Case)
-    // This will set the first 2 values of the sequence
-    if (n <= 1) {
-        return n;
-    }
+    namespace fibonacci {
+    /**
+     * @brief Function to compute the n-th Fibonacci number
+     * @param n the index of the Fibonacci number
+     * @returns n-th element of the Fibonacci's sequence
+     */
+        uint64_t fibonacci(uint64_t n) {
+            // If the input is 0 or 1 just return the same (Base Case)
+            // This will set the first 2 values of the sequence
+            if (n <= 1) {
+                return n;
+            }
 
-    // Add the preceding 2 values of the sequence to get next
-    return fibonacci(n - 1) + fibonacci(n - 2);
-}
+            // Add the preceding 2 values of the sequence to get next
+            return fibonacci(n - 1) + fibonacci(n - 2);
+        }
+    } // namespace fibonacci
 }  // namespace math
 
 /**
@@ -41,13 +46,13 @@ uint64_t fibonacci(uint64_t n) {
  * @returns `void`
  */
 static void test() {
-    assert(math::fibonacci(0) == 0);
-    assert(math::fibonacci(1) == 1);
-    assert(math::fibonacci(2) == 1);
-    assert(math::fibonacci(3) == 2);
-    assert(math::fibonacci(4) == 3);
-    assert(math::fibonacci(15) == 610);
-    assert(math::fibonacci(20) == 6765);
+    assert(math::fibonacci::fibonacci(0) == 0);
+    assert(math::fibonacci::fibonacci(1) == 1);
+    assert(math::fibonacci::fibonacci(2) == 1);
+    assert(math::fibonacci::fibonacci(3) == 2);
+    assert(math::fibonacci::fibonacci(4) == 3);
+    assert(math::fibonacci::fibonacci(15) == 610);
+    assert(math::fibonacci::fibonacci(20) == 6765);
     std::cout << "All tests have passed successfully!\n";
 }
 
