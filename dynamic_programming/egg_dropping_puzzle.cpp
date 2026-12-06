@@ -23,6 +23,7 @@
  */
 
 #include <algorithm>  /// for std::max
+#include <cassert>    /// for assert
 #include <climits>    /// for INT_MAX
 #include <cstdint>    /// for std::uint64_t
 #include <iostream>   /// for IO operations
@@ -92,12 +93,47 @@ int eggDrop(std::uint64_t n, std::uint64_t k) {
 }  // namespace egg_dropping_puzzle
 }  // namespace dynamic_programming
 
+/**
+ * @brief Self-test implementations
+ * @returns void
+ */
+static void test() {
+    using dynamic_programming::egg_dropping_puzzle::eggDrop;
+
+    // Known results: with 2 eggs, 8 drops cover at most 8+7+...+1 = 36 floors
+    assert(eggDrop(2, 36) == 8);
+
+    // Many eggs: the egg limit stops mattering and binary search is optimal,
+    // ceil(log2(1000 + 1)) = 10. Also exercises rows i >= 3 of the DP table.
+    assert(eggDrop(10, 1000) == 10);
+
+    // One egg: every drop must be affordable, so scan floor by floor (k drops)
+    assert(eggDrop(1, 10) == 10);
+
+    // One floor: a single drop decides it
+    assert(eggDrop(5, 1) == 1);
+
+    // No floors: nothing to find, so no drops (even with no eggs)
+    assert(eggDrop(4, 0) == 0);
+    assert(eggDrop(0, 0) == 0);
+
+    // No eggs but floors left: no strategy exists, so the input is invalid
+    bool thrown = false;
+    try {
+        eggDrop(0, 5);
+    } catch (const std::invalid_argument &) {
+        thrown = true;
+    }
+    assert(thrown);
+
+    std::cout << "All tests have successfully passed!\n";
+}
+
+/**
+ * @brief Main function
+ * @returns 0 on exit
+ */
 int main() {
-    int n, k;
-    std::cout << "Enter number of eggs and floors: ";
-    std::cin >> n >> k;
-    std::cout << "Minimum number of trials in worst case: "
-              << dynamic_programming::egg_dropping_puzzle::eggDrop(n, k)
-              << std::endl;
+    test();  // run self-test implementations
     return 0;
 }
