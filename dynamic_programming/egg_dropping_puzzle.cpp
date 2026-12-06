@@ -12,7 +12,7 @@
  * not (search the j - x floors above with i eggs). We pay for the worse
  * outcome and choose the best x:
  *
- * dp[i][j] = 1 + min_{1 <= x <= j} max(dp[i-1][x-1], dp[i][j-x]) .
+ * dp[i][j] = 1 + min_{1 <= x <= j} max(dp[i-1][x-1], dp[i][j-x])
  *
  * Base cases: dp[i][0] = 0, dp[i][1] = 1 and dp[1][j] = j (one egg forces a
  * floor-by-floor scan). k = 0 returns 0; n = 0 with k > 0 throws.
@@ -22,9 +22,8 @@
  * @author [Pushpendra Uikey](https://github.com/PushpendraUikey)
  */
 
-#include <algorithm>  /// for std::max
+#include <algorithm>  /// for std::max, std::min
 #include <cassert>    /// for assert
-#include <climits>    /// for INT_MAX
 #include <cstdint>    /// for std::uint64_t
 #include <iostream>   /// for IO operations
 #include <stdexcept>  /// for std::invalid_argument
@@ -49,7 +48,7 @@ namespace egg_dropping_puzzle {
  * @returns minimum number of trials that always finds the critical floor
  * @throws std::invalid_argument if n == 0 and k > 0
  */
-int eggDrop(std::uint64_t n, std::uint64_t k) {
+std::uint64_t eggDrop(std::uint64_t n, std::uint64_t k) {
     if (n == 0 && k > 0) {
         throw std::invalid_argument(
             "Number of eggs cannot be zero when number of floors is greater "
@@ -59,30 +58,33 @@ int eggDrop(std::uint64_t n, std::uint64_t k) {
         return 0;  // No floors, no trials needed
     }
 
-    std::vector<std::vector<int> > eggFloor(n + 1, std::vector<int>(k + 1));
+    // An optimal strategy never needs more than k drops (scan floor by floor),
+    // so it can never break more than k eggs. Extra eggs change nothing,
+    n = std::min(n, k);
 
-    int result;
+    std::vector<std::vector<std::uint64_t>> eggFloor(
+        n + 1, std::vector<std::uint64_t>(k + 1));
 
-    for (int i = 1; i <= n; i++) {
-        eggFloor[i][1] = 1;  // n eggs..1 Floor
-        eggFloor[i][0] = 0;  // n eggs..0 Floor
+    for (std::uint64_t i = 1; i <= n; i++) {
+        eggFloor[i][1] = 1;  // 1 floor: one drop decides it
+        eggFloor[i][0] = 0;  // 0 floors: nothing to find
     }
 
     // Only one egg available
-    for (int j = 1; j <= k; j++) {
+    for (std::uint64_t j = 1; j <= k; j++) {
         eggFloor[1][j] = j;
     }
 
-    for (int i = 2; i <= n; i++) {
-        for (int j = 2; j <= k; j++) {
-            eggFloor[i][j] = INT_MAX;
-            for (int x = 1; x <= j; x++) {
+    for (std::uint64_t i = 2; i <= n; i++) {
+        for (std::uint64_t j = 2; j <= k; j++) {
+            // Upper bound: a floor-by-floor scan always takes j drops
+            eggFloor[i][j] = j;
+            for (std::uint64_t x = 1; x <= j; x++) {
                 // 1+max(eggBreak[one less egg, lower floors],
                 //       eggDoesntBreak[same # of eggs, upper floors]);
-                result =
+                std::uint64_t result =
                     1 + std::max(eggFloor[i - 1][x - 1], eggFloor[i][j - x]);
-                if (result < eggFloor[i][j])
-                    eggFloor[i][j] = result;
+                eggFloor[i][j] = std::min(eggFloor[i][j], result);
             }
         }
     }
@@ -112,6 +114,12 @@ static void test() {
 
     // One floor: a single drop decides it
     assert(eggDrop(5, 1) == 1);
+
+    // More eggs than floors: answer is the binary-search bound
+    // ceil(log2(k + 1)), since t drops can tell apart at most 2^t outcomes.
+    // UINT64_MAX eggs also checks that n + 1 does not overflow.
+    assert(eggDrop(100, 10) == 4);
+    assert(eggDrop(UINT64_MAX, 5) == 3);
 
     // No floors: nothing to find, so no drops (even with no eggs)
     assert(eggDrop(4, 0) == 0);
