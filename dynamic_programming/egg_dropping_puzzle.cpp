@@ -2,13 +2,22 @@
  * in worst case with n eggs and k floors
  */
 
-#include <climits>
+#include <climits>  /// for INT_MAX
+#include <cstdint>  /// for std::uint64_t
 #include <iostream>
-#include <vector>
+#include <stdexcept>  /// for std::invalid_argument
+#include <vector>     /// for std::vector
 
-using namespace std;
+int eggDrop(std::uint64_t n, std::uint64_t k) {
+    if (n == 0 && k > 0) {
+        throw std::invalid_argument(
+            "Number of eggs cannot be zero when number of floors is greater "
+            "than zero.");
+    }
+    if (k == 0) {
+        return 0;  // No floors, no trials needed
+    }
 
-int eggDrop(int n, int k) {
     std::vector<std::vector<int> > eggFloor(n + 1, std::vector<int>(k + 1));
 
     int result;
@@ -29,7 +38,8 @@ int eggDrop(int n, int k) {
             for (int x = 1; x <= j; x++) {
                 // 1+max(eggBreak[one less egg, lower floors],
                 //       eggDoesntBreak[same # of eggs, upper floors]);
-                result = 1 + max(eggFloor[i - 1][x - 1], eggFloor[i][j - x]);
+                result =
+                    1 + std::max(eggFloor[i - 1][x - 1], eggFloor[i][j - x]);
                 if (result < eggFloor[i][j])
                     eggFloor[i][j] = result;
             }
@@ -41,8 +51,9 @@ int eggDrop(int n, int k) {
 
 int main() {
     int n, k;
-    cout << "Enter number of eggs and floors: ";
-    cin >> n >> k;
-    cout << "Minimum number of trials in worst case: " << eggDrop(n, k) << endl;
+    std::cout << "Enter number of eggs and floors: ";
+    std::cin >> n >> k;
+    std::cout << "Minimum number of trials in worst case: " << eggDrop(n, k)
+              << std::endl;
     return 0;
 }
