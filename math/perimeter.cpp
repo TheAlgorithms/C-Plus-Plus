@@ -9,17 +9,18 @@
  */
 #define _USE_MATH_DEFINES
 #include <cassert>   /// for assert
-#include <cmath>     /// for M_PI, pow(), abs()
+#include <cmath>     /// for M_PI definition and pow() and abs()
 #include <cstdint>   /// for uint16_t datatype
 #include <iostream>  /// for IO operations
 
 /**
- * @namespace math
- * @brief Mathematical algorithms
- */
+* @namespace math
+* @brief Mathematical algorithms
+*/
 namespace math {
 /**
- * @brief perimeter of a [square](https://en.wikipedia.org/wiki/Square) (4 * l)
+ * @brief perimeter of a [square](https://en.wikipedia.org/wiki/Square) \f$(4 * l)\f$
+ * @tparam T data type of the parameters
  * @param length is the length of the square
  * @returns perimeter of square
  */
@@ -29,8 +30,8 @@ T square_perimeter(T length) {
 }
 
 /**
- * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle)
- * (2(l + w))
+ * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle) \f$(2(l + w))\f$
+ * @tparam T data type of the parameters
  * @param length is the length of the rectangle
  * @param width is the width of the rectangle
  * @returns perimeter of the rectangle
@@ -41,21 +42,21 @@ T rect_perimeter(T length, T width) {
 }
 
 /**
- * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle) (a +
- * b + c)
- * @param a is the length of the first side of a triangle
- * @param b is the length of the second side of a triangle
- * @param c is the length of the third side of a triangle
+ * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle) \f$(side1 + side2 + side3)\f$
+ * @tparam T data type of the parameters 
+ * @param side1 is the length of the first side of a triangle
+ * @param side2 is the length of the second side of a triangle
+ * @param side3 is the length of the third side of a triangle
  * @returns perimeter of the triangle
  */
 template <typename T>
-T triangle_perimeter(T a, T b, T c) {
-    return a + b + c;
+T triangle_perimeter(T side1, T side2, T side3) {
+    return side1 + side2 + side3;
 }
 
 /**
- * @brief perimeter of a
- * [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) (2 * pi * r)
+ * @brief perimeter of a [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) \f$(2 * pi * r)\f$
+ * @tparam T data type of the parameters 
  * @param radius is the radius of the circle
  * @returns perimeter of the circle
  */
@@ -65,20 +66,20 @@ T circle_perimeter(T radius) {
 }
 
 /**
- * @brief perimeter of a
- * [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) 2(a + b)
- * @param a is the length of the base of the parallelogram
- * @param b is the length of the side of the parallelogram
+ * @brief perimeter of a [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) \f$(2(base + side))\f$
+ * @tparam T data type of the parameters
+ * @param base is the length of the base of the parallelogram
+ * @param side is the length of the side of the parallelogram
  * @returns perimeter of the parallelogram
  */
 template <typename T>
-T parallelogram_perimeter(T a, T b) {
-    return 2 * (a + b);
+T parallelogram_perimeter(T base, T side) {
+    return 2 * (base + side);
 }
 
 /**
- * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube) (12
- * * l)
+ * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube) \f$(12 * l)\f$
+ * @tparam T data type of the parameters
  * @param length is the length of the cube
  * @returns surface perimeter of the cube
  */
@@ -88,9 +89,8 @@ T cube_surface_perimeter(T length) {
 }
 
 /**
- * @brief surface perimeter of a regular
- * [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) (n *
- * l)
+ * @brief surface perimeter of a regular [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) \f$(n * l)\f$
+ * @tparam T data type of the parameters
  * @param sides is the number of sides of the polygon
  * @param length is the length of each side of the polygon
  * @returns surface perimeter of the polygon
@@ -101,8 +101,8 @@ T n_polygon_surface_perimeter(T sides, T length) {
 }
 
 /**
- * @brief perimeter of the axial cross-section (or 2D projection) of a
- * [cylinder](https://en.wikipedia.org/wiki/Cylinder) (2 * radius + 2 * height)
+ * @brief perimeter of the axial cross-section (or 2D projection) of a [cylinder](https://en.wikipedia.org/wiki/Cylinder) \f$(2 * radius + 2 * height)\f$
+ * @tparam T data type of the parameters
  * @param radius is the radius of the cylinder
  * @param height is the height of the cylinder
  * @returns perimeter of the cylinder's axial section
@@ -113,6 +113,7 @@ T cylinder_surface_perimeter(T radius, T height) {
 }
 }  // namespace math
 
+/// @cond TEST
 /**
  * @brief Self-test implementations
  * @returns void
@@ -284,3 +285,5 @@ int main() {
     test();  // run self-test implementations
     return 0;
 }
+
+/// @endcond
