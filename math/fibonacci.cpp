@@ -14,11 +14,6 @@
 #include <iostream>  /// for IO operations
 
 /**
- * @namespace math
- * @brief Math algorithms
- */
-
-/**
  * @namespace fibonacci
  * @brief Functions for Fibonacci sequence
  */
