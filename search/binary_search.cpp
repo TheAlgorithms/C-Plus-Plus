@@ -56,9 +56,12 @@ namespace binary_search {
  * @brief The main function which implements binary search
  * @param arr vector to be searched in
  * @param val value to be searched
- * @returns @param int index of val in vector arr
+ * @returns @param int index of val in vector arr, or -1 if not found
  *******************************************************************************/
-uint64_t binarySearch(std::vector<uint64_t> arr, uint64_t val) {
+int64_t binarySearch(const std::vector<uint64_t>& arr, uint64_t val) {
+    if (arr.empty()) {
+        return -1;  // empty array: value not found
+    }
     uint64_t low = 0;                // set the lowest point of the vector.
     uint64_t high = arr.size() - 1;  // set the highest point of the vector.
 
@@ -66,13 +69,16 @@ uint64_t binarySearch(std::vector<uint64_t> arr, uint64_t val) {
         uint64_t m = low + (high - low) / 2;  // set the pivot point
 
         if (val == arr[m]) {
-            return m;
+            return static_cast<int64_t>(m);
         } /****************************************************
            * if pivot point is the val, return it,
            * else check if val is greater or smaller than pivot value
            * and set the next pivot point accordingly.
            ****************************************************/
         else if (val < arr[m]) {
+            if (m == 0) {
+                return -1;  // cannot go lower
+            }
             high = m - 1;
         } else {
             low = m + 1;
@@ -92,55 +98,74 @@ uint64_t binarySearch(std::vector<uint64_t> arr, uint64_t val) {
 static void test1() {
     // testcase #1
     // array = [1,3,5,7,9,8,6,4,2] , Value = 4
-    // should return 3
-
-    std::vector<uint64_t> arr = {{1, 3, 5, 7, 9, 8, 6, 4, 2}};
+    std::vector<uint64_t> arr = {1, 3, 5, 7, 9, 8, 6, 4, 2};
     std::sort(arr.begin(), arr.end());
-    uint64_t expected_ans = 3;
-    uint64_t derived_ans = search::binary_search::binarySearch(arr, 4);
-    std::cout << "Test #1: ";
-    assert(derived_ans == expected_ans);
-    std::cout << "Passed!" << std::endl;
+    uint64_t val = 4;
+    int64_t index = binary_search::binarySearch(arr, val);
+    assert(index == 3);  // sorted: [1,2,3,4,5,6,7,8,9], 4 is at index 3
+
+    // testcase #2
+    // array = [1,3,5,7,9,8,6,4,2] , Value = 10
+    val = 10;
+    index = binary_search::binarySearch(arr, val);
+    assert(index == -1);  // 10 not in array
+
+    // testcase #3: empty array
+    std::vector<uint64_t> empty_arr;
+    index = binary_search::binarySearch(empty_arr, 1);
+    assert(index == -1);  // empty array: not found
+
+    std::cout << "Test 1 passed\n";
 }
 
 /*******************************************************************************
  * @brief Self-test implementation #2
  * @returns void
  *******************************************************************************/
-void test2() {
+static void test2() {
+    // testcase #1
+    // array = [1,2,3,4,5,6,7,8,9] , Value = 1
+    std::vector<uint64_t> arr = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    uint64_t val = 1;
+    int64_t index = binary_search::binarySearch(arr, val);
+    assert(index == 0);  // first element
+
     // testcase #2
-    // array = [1,23,25,4,2] , Value = 25
-    // should return 4
-    std::vector<uint64_t> arr = {{1, 23, 25, 4, 2}};
-    std::sort(arr.begin(), arr.end());
-    uint64_t expected_ans = 4;
-    uint64_t derived_ans = search::binary_search::binarySearch(arr, 25);
-    std::cout << "Test #2: ";
-    assert(derived_ans == expected_ans);
-    std::cout << "Passed!" << std::endl;
+    // array = [1,2,3,4,5,6,7,8,9] , Value = 9
+    val = 9;
+    index = binary_search::binarySearch(arr, val);
+    assert(index == 8);  // last element
+
+    // testcase #3
+    // array = [1,2,3,4,5,6,7,8,9] , Value = 5
+    val = 5;
+    index = binary_search::binarySearch(arr, val);
+    assert(index == 4);  // middle element
+
+    std::cout << "Test 2 passed\n";
 }
 
 /*******************************************************************************
  * @brief Self-test implementation #3
  * @returns void
  *******************************************************************************/
-void test3() {
-    // testcase #3
-    // array = [1,31,231,12,12,2,5,51,21,23,12,3] , Value = 5
-    // should return 8
-    std::vector<uint64_t> arr = {{1, 31, 231, 12, 2, 5, 51, 21, 23, 12, 3}};
-    std::sort(arr.begin(), arr.end());
-    uint64_t expected_ans = 8;
-    uint64_t derived_ans = search::binary_search::binarySearch(arr, 31);
-    std::cout << "Test #3: ";
-    assert(derived_ans == expected_ans);
-    std::cout << "Passed!" << std::endl;
+static void test3() {
+    // testcase #1
+    // array = [10,20,30,40,50] , Value = 30
+    std::vector<uint64_t> arr = {10, 20, 30, 40, 50};
+    uint64_t val = 30;
+    int64_t index = binary_search::binarySearch(arr, val);
+    assert(index == 2);
+
+    // testcase #2
+    // array = [10,20,30,40,50] , Value = 100
+    val = 100;
+    index = binary_search::binarySearch(arr, val);
+    assert(index == -1);
+
+    std::cout << "Test 3 passed\n";
 }
 
-/*******************************************************************************
- * @brief Main function
- * @returns 0 on exit
- *******************************************************************************/
 int main() {
     test1();  // run self-test implementation #1
     test2();  // run self-test implementation #2
