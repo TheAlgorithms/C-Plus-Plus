@@ -409,6 +409,14 @@ static void test_string() {
     for (int ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
+
+    try {
+		v7.at(-1000);
+		assert(false);
+	}
+	catch (const std::out_of_range& ex) {
+		std::cout << ex.what() << '\n';
+	}
 }
 
 /**
