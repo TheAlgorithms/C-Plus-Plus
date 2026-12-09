@@ -11,5 +11,6 @@ var searchData=
   ['golden_5fsearch_5fextrema_2ecpp_8',['golden_search_extrema.cpp',['../d6/d7a/golden__search__extrema_8cpp.html',1,'']]],
   ['gram_5fschmidt_2ecpp_9',['gram_schmidt.cpp',['../d5/d33/gram__schmidt_8cpp.html',1,'']]],
   ['graph_5fcoloring_2ecpp_10',['graph_coloring.cpp',['../d3/d40/graph__coloring_8cpp.html',1,'']]],
-  ['ground_5fto_5fground_5fprojectile_5fmotion_2ecpp_11',['ground_to_ground_projectile_motion.cpp',['../d9/d29/ground__to__ground__projectile__motion_8cpp.html',1,'']]]
+  ['gray_5fcode_2ecpp_11',['gray_code.cpp',['../d4/d8b/gray__code_8cpp.html',1,'']]],
+  ['ground_5fto_5fground_5fprojectile_5fmotion_2ecpp_12',['ground_to_ground_projectile_motion.cpp',['../d9/d29/ground__to__ground__projectile__motion_8cpp.html',1,'']]]
 ];

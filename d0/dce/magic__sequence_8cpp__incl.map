@@ -1,0 +1,15 @@
+<map id="backtracking/magic_sequence.cpp" name="backtracking/magic_sequence.cpp">
+<area shape="rect" id="Node000001" title="Magic sequence implementation" alt="" coords="199,5,334,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,80,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,49,92,91,90,86,210,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="104,94,168,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,46,170,88,168,83,231,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,94,264,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="259,45,242,82,239,78,255,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="287,94,326,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="278,44,296,81,291,79,275,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="350,94,418,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="296,44,356,85,350,85,295,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="442,94,499,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="318,44,430,89,425,89,317,49"/>
+</map>

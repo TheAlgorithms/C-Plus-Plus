@@ -1,0 +1,11 @@
+<map id="bit_manipulation/gray_code.cpp" name="bit_manipulation/gray_code.cpp">
+<area shape="rect" id="Node000001" title="Program to generate n&#45;bit Gray code." alt="" coords="88,5,232,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,59,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,48,66,88,63,83,127,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="82,94,147,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="151,45,131,82,127,78,147,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="171,94,242,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="173,44,194,81,189,80,170,49"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="266,94,323,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="194,44,263,85,258,86,193,49"/>
+</map>

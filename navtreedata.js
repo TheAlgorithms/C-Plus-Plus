@@ -136,19 +136,19 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"d1/d83/classuint256__t.html#af2193ff0d0e93143fb71f4847df16028",
-"d3/d09/node_8hpp_source.html",
-"d4/d90/classdata__structures_1_1_skip_list.html",
-"d5/d95/structdata__structures_1_1treap_1_1_treap.html#a3081969b2714a8101f7df28b1ce5ed2c",
-"d6/dae/classothers_1_1lru__cache_1_1_l_r_u_cache.html#a5f33913e7ddfbb38062362e7bd859154",
-"d8/d2e/classothers_1_1_cache_1_1_l_r_u_cache.html#ab211a4be58491bf11834cae88a0c44f7",
-"d8/dfd/structoperations__on__datastructures_1_1reverse__binary__tree_1_1_node.html#ab13a4dd92d54c11eca86edde3ef32256",
-"da/d15/class_memorised_factorial.html",
-"db/d5b/structdata__structures_1_1stack__using__queue_1_1_stack.html#abdd461689df4983a3ad3b05d853cf5eb",
-"dc/d53/classtests_1_1_circular_linked_list.html#aa704319924f97fedfb41caf193a00888",
-"dd/d47/namespacemath.html#ab3b920cc56442abd92279ba23b50f4dc",
-"de/dc3/fibonacci__sum_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4",
-"dir_e3380d2178455503f266746fb14246a5.html"
+"d1/d83/classuint256__t.html#af0a6e09fcf1cbf234ed32df6d7265a0b",
+"d3/d06/ode__semi__implicit__euler_8cpp.html#af3adf7b092a87868917ee5fb4255192b",
+"d4/d8d/jarvis__algorithm_8cpp_source.html",
+"d5/d91/namespacesorting.html#af2c5b92cbfe73f63f6074c61b0a45331",
+"d6/dab/namespacetree__234.html",
+"d8/d2e/classothers_1_1_cache_1_1_l_r_u_cache.html#a448121f391a71f4cf88c3cb6c4cf3100",
+"d8/df2/classadaline.html#aa23d60262f917f35836ef4b1c1d9f7d3",
+"da/d02/classunordered__set_1_1const__iterator.html",
+"db/d3f/wave__sort_8cpp.html",
+"dc/d53/classtests_1_1_circular_linked_list.html#a424b17ddc672b25fe0bd9dc8612fba21",
+"dd/d47/namespacemath.html#a8d8e81a7cd59644b311ef9adb268f5f0",
+"de/dab/ncr__modulo__p_8cpp_source.html",
+"dir_53e6fa9553ac22a5646d2a2b2d7b97a1.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

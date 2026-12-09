@@ -195,12 +195,12 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00016">16</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   16</span>             {</div>
-<div class="line"><span class="lineno">   17</span>        <span class="keywordflow">while</span> (front) {</div>
-<div class="line"><span class="lineno">   18</span>            dequeue();</div>
-<div class="line"><span class="lineno">   19</span>        }</div>
-<div class="line"><span class="lineno">   20</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00021">21</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   21</span>             {</div>
+<div class="line"><span class="lineno">   22</span>        <span class="keywordflow">while</span> (front) {</div>
+<div class="line"><span class="lineno">   23</span>            dequeue();</div>
+<div class="line"><span class="lineno">   24</span>        }</div>
+<div class="line"><span class="lineno">   25</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -228,14 +228,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00023">23</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   23</span>                             {</div>
-<div class="line"><span class="lineno">   24</span>        <span class="keyword">auto</span>* nn = <span class="keyword">new</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>;</div>
-<div class="line"><span class="lineno">   25</span>        nn-&gt;data = val;</div>
-<div class="line"><span class="lineno">   26</span>        nn-&gt;next = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">   27</span>        front = nn;</div>
-<div class="line"><span class="lineno">   28</span>        rear = nn;</div>
-<div class="line"><span class="lineno">   29</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00028">28</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   28</span>                             {</div>
+<div class="line"><span class="lineno">   29</span>        <span class="keyword">auto</span>* nn = <span class="keyword">new</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>;</div>
+<div class="line"><span class="lineno">   30</span>        nn-&gt;data = val;</div>
+<div class="line"><span class="lineno">   31</span>        nn-&gt;next = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">   32</span>        front = nn;</div>
+<div class="line"><span class="lineno">   33</span>        rear = nn;</div>
+<div class="line"><span class="lineno">   34</span>    }</div>
 <div class="ttc" id="aavltree_8cpp_html_a05bf1c2d152621eb19b4d507f540e7ae"><div class="ttname"><a href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a></div><div class="ttdeci">struct node { int data; int height; struct node *left; struct node *right;} node</div><div class="ttdoc">for std::queue</div><div class="ttdef"><b>Definition</b> <a href="../../d8/dee/avltree_8cpp_source.html#l00013">avltree.cpp:13</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -263,21 +263,21 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00043">43</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   43</span>                   {</div>
-<div class="line"><span class="lineno">   44</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><span class="lineno">   45</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   46</span>        }</div>
-<div class="line"><span class="lineno">   47</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* <span class="keyword">const</span> n = front;</div>
-<div class="line"><span class="lineno">   48</span>        <span class="keywordflow">if</span> (front == rear) {</div>
-<div class="line"><span class="lineno">   49</span>            front = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">   50</span>            rear = <span class="keyword">nullptr</span>;</div>
-<div class="line"><span class="lineno">   51</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   52</span>            front = front-&gt;next;</div>
-<div class="line"><span class="lineno">   53</span>            rear-&gt;next = front;</div>
-<div class="line"><span class="lineno">   54</span>        }</div>
-<div class="line"><span class="lineno">   55</span>        <span class="keyword">delete</span> n;</div>
-<div class="line"><span class="lineno">   56</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00048">48</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>                   {</div>
+<div class="line"><span class="lineno">   49</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">   50</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   51</span>        }</div>
+<div class="line"><span class="lineno">   52</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* <span class="keyword">const</span> n = front;</div>
+<div class="line"><span class="lineno">   53</span>        <span class="keywordflow">if</span> (front == rear) {</div>
+<div class="line"><span class="lineno">   54</span>            front = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">   55</span>            rear = <span class="keyword">nullptr</span>;</div>
+<div class="line"><span class="lineno">   56</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   57</span>            front = front-&gt;next;</div>
+<div class="line"><span class="lineno">   58</span>            rear-&gt;next = front;</div>
+<div class="line"><span class="lineno">   59</span>        }</div>
+<div class="line"><span class="lineno">   60</span>        <span class="keyword">delete</span> n;</div>
+<div class="line"><span class="lineno">   61</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -304,18 +304,18 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00032">32</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   32</span>                          {</div>
-<div class="line"><span class="lineno">   33</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span> || rear == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><span class="lineno">   34</span>            createNode(val);</div>
-<div class="line"><span class="lineno">   35</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   36</span>            <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* nn = <span class="keyword">new</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>;</div>
-<div class="line"><span class="lineno">   37</span>            nn-&gt;data = val;</div>
-<div class="line"><span class="lineno">   38</span>            rear-&gt;next = nn;</div>
-<div class="line"><span class="lineno">   39</span>            nn-&gt;next = front;</div>
-<div class="line"><span class="lineno">   40</span>            rear = nn;</div>
-<div class="line"><span class="lineno">   41</span>        }</div>
-<div class="line"><span class="lineno">   42</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00037">37</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   37</span>                          {</div>
+<div class="line"><span class="lineno">   38</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span> || rear == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">   39</span>            createNode(val);</div>
+<div class="line"><span class="lineno">   40</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   41</span>            <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* nn = <span class="keyword">new</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>;</div>
+<div class="line"><span class="lineno">   42</span>            nn-&gt;data = val;</div>
+<div class="line"><span class="lineno">   43</span>            rear-&gt;next = nn;</div>
+<div class="line"><span class="lineno">   44</span>            nn-&gt;next = front;</div>
+<div class="line"><span class="lineno">   45</span>            rear = nn;</div>
+<div class="line"><span class="lineno">   46</span>        }</div>
+<div class="line"><span class="lineno">   47</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -342,18 +342,18 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00057">57</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   57</span>                    {</div>
-<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><span class="lineno">   59</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><span class="lineno">   60</span>        }</div>
-<div class="line"><span class="lineno">   61</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* ptr = front;</div>
-<div class="line"><span class="lineno">   62</span>        <span class="keywordflow">do</span> {</div>
-<div class="line"><span class="lineno">   63</span>            std::cout &lt;&lt; ptr-&gt;data &lt;&lt; <span class="charliteral">&#39; &#39;</span>;</div>
-<div class="line"><span class="lineno">   64</span>            ptr = ptr-&gt;next;</div>
-<div class="line"><span class="lineno">   65</span>        } <span class="keywordflow">while</span> (ptr != front);</div>
-<div class="line"><span class="lineno">   66</span>        std::cout &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line"><span class="lineno">   67</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00062">62</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   62</span>                    {</div>
+<div class="line"><span class="lineno">   63</span>        <span class="keywordflow">if</span> (front == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><span class="lineno">   64</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><span class="lineno">   65</span>        }</div>
+<div class="line"><span class="lineno">   66</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="../../d8/dee/avltree_8cpp.html#a05bf1c2d152621eb19b4d507f540e7ae">node</a>* ptr = front;</div>
+<div class="line"><span class="lineno">   67</span>        <span class="keywordflow">do</span> {</div>
+<div class="line"><span class="lineno">   68</span>            std::cout &lt;&lt; ptr-&gt;data &lt;&lt; <span class="charliteral">&#39; &#39;</span>;</div>
+<div class="line"><span class="lineno">   69</span>            ptr = ptr-&gt;next;</div>
+<div class="line"><span class="lineno">   70</span>        } <span class="keywordflow">while</span> (ptr != front);</div>
+<div class="line"><span class="lineno">   71</span>        std::cout &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">   72</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -394,7 +394,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00008">8</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00013">13</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
 
 </div>
 </div>
@@ -434,7 +434,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00009">9</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html#l00014">14</a> of file <a class="el" href="../../d9/dfd/circular__queue__using__linked__list_8cpp_source.html">circular_queue_using_linked_list.cpp</a>.</p>
 
 </div>
 </div>

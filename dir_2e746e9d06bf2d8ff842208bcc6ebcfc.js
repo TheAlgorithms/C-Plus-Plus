@@ -6,7 +6,7 @@ var dir_2e746e9d06bf2d8ff842208bcc6ebcfc =
     [ "binary_search_tree2.cpp", "df/d42/binary__search__tree2_8cpp.html", "df/d42/binary__search__tree2_8cpp" ],
     [ "binaryheap.cpp", "de/dc3/binaryheap_8cpp.html", "de/dc3/binaryheap_8cpp" ],
     [ "bloom_filter.cpp", "d9/dab/bloom__filter_8cpp.html", "d9/dab/bloom__filter_8cpp" ],
-    [ "circular_queue_using_linked_list.cpp", "d9/dfd/circular__queue__using__linked__list_8cpp_source.html", null ],
+    [ "circular_queue_using_linked_list.cpp", "d9/dfd/circular__queue__using__linked__list_8cpp.html", "d9/dfd/circular__queue__using__linked__list_8cpp" ],
     [ "disjoint_set.cpp", "de/d23/disjoint__set_8cpp.html", "de/d23/disjoint__set_8cpp" ],
     [ "doubly_linked_list.cpp", "d7/d85/doubly__linked__list_8cpp_source.html", null ],
     [ "dsu_path_compression.cpp", "d3/dae/dsu__path__compression_8cpp.html", "d3/dae/dsu__path__compression_8cpp" ],

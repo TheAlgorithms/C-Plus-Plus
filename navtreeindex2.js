@@ -1,5 +1,8 @@
 var NAVTREEINDEX2 =
 {
+"d3/d06/ode__semi__implicit__euler_8cpp.html#af3adf7b092a87868917ee5fb4255192b":[10,0,15,17,0],
+"d3/d06/ode__semi__implicit__euler_8cpp_source.html":[10,0,15,17],
+"d3/d09/node_8hpp.html":[10,0,4,15],
 "d3/d09/node_8hpp_source.html":[10,0,4,15],
 "d3/d17/namespaceutil__functions.html":[8,0,136],
 "d3/d19/sparse__matrix_8cpp.html":[10,0,17,22],
@@ -240,14 +243,11 @@ var NAVTREEINDEX2 =
 "d4/d83/sum__of__digits_8cpp_source.html":[10,0,14,58],
 "d4/d86/large__number_8h.html":[10,0,14,31],
 "d4/d86/large__number_8h_source.html":[10,0,14,31],
+"d4/d8b/gray__code_8cpp.html":[10,0,1,5],
+"d4/d8b/gray__code_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,1,5,2],
+"d4/d8b/gray__code_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,1,5,1],
 "d4/d8b/gray__code_8cpp_source.html":[10,0,1,5],
 "d4/d8d/jarvis__algorithm_8cpp.html":[10,0,8,2],
 "d4/d8d/jarvis__algorithm_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,8,2,3],
-"d4/d8d/jarvis__algorithm_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,8,2,2],
-"d4/d8d/jarvis__algorithm_8cpp_source.html":[10,0,8,2],
-"d4/d8f/travelling__salesman__using__bit__manipulation_8cpp.html":[10,0,1,10],
-"d4/d8f/travelling__salesman__using__bit__manipulation_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,1,10,1],
-"d4/d8f/travelling__salesman__using__bit__manipulation_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,1,10,0],
-"d4/d8f/travelling__salesman__using__bit__manipulation_8cpp_source.html":[10,0,1,10],
-"d4/d90/classdata__structures_1_1_skip_list.html":[8,0,22,5]
+"d4/d8d/jarvis__algorithm_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,8,2,2]
 };
