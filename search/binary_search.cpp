@@ -29,8 +29,8 @@
  * Worst-case time complexity	O(log n)
  * Best-case time complexity	O(1)
  * Average time complexity	    O(log n)
- * space complexity  O(1)
- * Worst-case space complexity  O(1)
+ * space complexity  \f$O(1)\f$
+ * Worst-case space complexity  \f$O(1)\f$
  *
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  * @author Unknown author
