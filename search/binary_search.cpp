@@ -4,7 +4,8 @@
  * algorithm](https://en.wikipedia.org/wiki/Binary_search_algorithm)
  * @details
  * Binary search is a search algorithm that finds the position of a target value
- * within a sorted array.Just like looking for a word in a dictionary, in binary search we compare the target value to the middle
+ * within a sorted array. Just like looking for a word in a dictionary, in
+ * binary search we compare the target value to the middle
  * element of the array. If they are not equal, then the half in which the target
  * cannot lie is eliminated and the search continues on the remaining half,
  * again taking the middle element to compare to the target value, and repeating
@@ -23,13 +24,13 @@
  *
  * ### Complexities
  *
- * //n is the number of element in the array.
+ * //n is the number of elements in the array.
  *
  * Worst-case time complexity	O(log n)
  * Best-case time complexity	O(1)
  * Average time complexity	    O(log n)
- * space complexity  0(1)
- * Worst-case space complexity  0(1)
+ * space complexity  O(1)
+ * Worst-case space complexity  O(1)
  *
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  * @author Unknown author
@@ -48,7 +49,7 @@ namespace search {
 
 /******************************************************************************
  * @namespace binary_search
- * @brief Binary search searching algorihm
+ * @brief Binary search searching algorithm
  *******************************************************************************/
 namespace binary_search {
 
