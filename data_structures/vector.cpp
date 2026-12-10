@@ -22,7 +22,7 @@
 constexpr std::size_t DEFAULT_CAPACITY =
     1;  ///< Initial capacity of the vector
 constexpr std::size_t DEFAULT_FACTOR =
-    2;  ///< The value by which the size of the new vector is multiplied
+    2;  ///< The growth factor of the vector, i.e the size of the vector is doubled every reallocation if value is 2. 
 
 /**
  * @namespace data_structures
