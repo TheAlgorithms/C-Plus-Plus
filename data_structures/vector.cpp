@@ -70,7 +70,7 @@ class Vector {
 
  public:
     /**
-     * @brief Base constructor
+     * @brief Creates an empty vector with @code DEFAULT_CAPACITY
      */
     Vector()
         : internal_array(std::make_unique<T[]>(
