@@ -37,7 +37,7 @@ namespace data_structures {
 template <typename T>
 class Vector {
  private:
-    // NOLINTNEXTLINE(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
+    // NOLINTBEGIN(*-avoid-c-arrays)
     std::unique_ptr<T[]> internal_array =
         nullptr;  ///< Smart pointer to internal array
 
