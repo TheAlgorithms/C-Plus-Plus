@@ -238,7 +238,8 @@ class Vector {
 
     /**
      * @brief Check if Vector is empty
-     * @return true if size equals 0, false otherwise
+     * @returns true if vector is empty (size is 0)
+     * @returns false if vector is not empty (size > 0)
      */
     [[nodiscard]] bool empty() const noexcept { return size == 0; }
 
