@@ -142,7 +142,7 @@ class Vector {
             internal_array = std::make_unique<T[]>(
                 other
                     .capacity);  // NOLINT(cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
-
+// NOLINTEND(*-avoid-c-arrays)
             for (std::size_t ind = 0; ind < other.size; ind++) {
                 internal_array[ind] = other.internal_array[ind];
             }
