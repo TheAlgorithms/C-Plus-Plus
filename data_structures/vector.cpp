@@ -79,7 +79,7 @@ class Vector {
 
     /**
      * @brief Constructor
-     * @param size initial size of internal_array
+     * @param size initial capacity of the vector.
      */
     explicit Vector(const std::size_t size) : size(size), capacity(size) {
         if (size == 0) {
