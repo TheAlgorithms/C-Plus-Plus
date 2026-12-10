@@ -225,7 +225,7 @@ class Vector {
     }
 
     /**
-     * @brief Clear internal_array in the Vector
+      * @brief remove all elements from the vector
      */
     void clear() {
         for (std::size_t ind = 0; ind < size; ind++) {
