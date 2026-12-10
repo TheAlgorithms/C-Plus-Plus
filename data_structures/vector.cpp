@@ -20,7 +20,7 @@
 #include <utility>           /// For std::move
 
 constexpr std::size_t DEFAULT_CAPACITY =
-    1;  ///< Default initial capacity of the vector
+    1;  ///< Initial capacity of the vector
 constexpr std::size_t DEFAULT_FACTOR =
     2;  ///< The value by which the size of the new vector is multiplied
 
