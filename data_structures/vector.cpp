@@ -12,7 +12,6 @@
  */
 #include <cassert>           /// For assert
 #include <cstddef>           /// For std::size_t
-#include <exception>         /// For std::exception
 #include <initializer_list>  /// For std::initializer_list
 #include <iostream>          /// For IO operation
 #include <memory>            /// For std::unique_ptr
