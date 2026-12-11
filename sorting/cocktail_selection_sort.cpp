@@ -26,11 +26,14 @@ void CocktailSelectionSort(std::vector<int> *vec, int low, int high) {
                 minimumindex = i;
             }
         }
-        if (low != maximumindex || high != minimumindex) {
+
+        // Jika minimum berada di posisi high dan maximum di posisi low,
+        // swap langsung akan saling menimpa. Tangani kasus ini terlebih dahulu.
+        if (minimumindex == high && maximumindex == low) {
+            std::swap((*vec)[low], (*vec)[high]);
+        } else {
             std::swap((*vec)[low], (*vec)[minimumindex]);
             std::swap((*vec)[high], (*vec)[maximumindex]);
-        } else {
-            std::swap((*vec)[low], (*vec)[high]);
         }
 
         low++;
@@ -59,11 +62,12 @@ void CocktailSelectionSort_v2(std::vector<int> *vec, int low, int high) {
             minimumindex = i;
         }
     }
-    if (low != maximumindex || high != minimumindex) {
+
+    if (minimumindex == high && maximumindex == low) {
+        std::swap((*vec)[low], (*vec)[high]);
+    } else {
         std::swap((*vec)[low], (*vec)[minimumindex]);
         std::swap((*vec)[high], (*vec)[maximumindex]);
-    } else {
-        std::swap((*vec)[low], (*vec)[high]);
     }
 
     CocktailSelectionSort(vec, low + 1, high - 1);
