@@ -155,6 +155,7 @@ Include dependency graph for double_factorial.cpp:</div>
 Functions</h2></td></tr>
 <tr class="memitem:a0a3c417360400093891a9ccddaa4be26" id="r_a0a3c417360400093891a9ccddaa4be26"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a0a3c417360400093891a9ccddaa4be26">double_factorial_iterative</a> (uint64_t n)</td></tr>
 <tr class="memitem:a68ba20fed2ce427f6469c7689437829d" id="r_a68ba20fed2ce427f6469c7689437829d"><td class="memItemLeft">uint64_t&#160;</td><td class="memItemRight"><a class="el" href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a> (uint64_t n)</td></tr>
+<tr class="memdesc:a68ba20fed2ce427f6469c7689437829d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute double factorial using the recursive method.  <br /></td></tr>
 <tr class="memitem:abbbcebf3a2d0c67f4c3cfb5511a97981" id="r_abbbcebf3a2d0c67f4c3cfb5511a97981"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abbbcebf3a2d0c67f4c3cfb5511a97981">test</a> (uint64_t n, uint64_t expected)</td></tr>
 <tr class="memitem:a88ec9ad42717780d6caaff9d3d6977f9" id="r_a88ec9ad42717780d6caaff9d3d6977f9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a88ec9ad42717780d6caaff9d3d6977f9">tests</a> ()</td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
@@ -180,18 +181,24 @@ It is also called as semifactorial of a number and is denoted by \(n!!\) </p>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Compute double factorial using iterative method </p>
+<p>Compute double factorial using iterative method </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>the number whose double factorial is calculated. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the calculated double factorial. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00018">18</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   18</span>                                                {</div>
-<div class="line"><span class="lineno">   19</span>    uint64_t res = 1;</div>
-<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">for</span> (uint64_t i = n;; i -= 2) {</div>
-<div class="line"><span class="lineno">   21</span>        <span class="keywordflow">if</span> (i == 0 || i == 1)</div>
-<div class="line"><span class="lineno">   22</span>            <span class="keywordflow">return</span> res;</div>
-<div class="line"><span class="lineno">   23</span>        res *= i;</div>
-<div class="line"><span class="lineno">   24</span>    }</div>
-<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">return</span> res;</div>
-<div class="line"><span class="lineno">   26</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00020">20</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   20</span>                                                {</div>
+<div class="line"><span class="lineno">   21</span>    uint64_t res = 1;</div>
+<div class="line"><span class="lineno">   22</span>    <span class="keywordflow">for</span> (uint64_t i = n;; i -= 2) {</div>
+<div class="line"><span class="lineno">   23</span>        <span class="keywordflow">if</span> (i == 0 || i == 1)</div>
+<div class="line"><span class="lineno">   24</span>            <span class="keywordflow">return</span> res;</div>
+<div class="line"><span class="lineno">   25</span>        res *= i;</div>
+<div class="line"><span class="lineno">   26</span>    }</div>
+<div class="line"><span class="lineno">   27</span>    <span class="keywordflow">return</span> res;</div>
+<div class="line"><span class="lineno">   28</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -209,16 +216,24 @@ It is also called as semifactorial of a number and is denoted by \(n!!\) </p>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Compute double factorial using resursive method. <br  />
-Recursion can be costly for large numbers. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00031">31</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   31</span>                                                {</div>
-<div class="line"><span class="lineno">   32</span>    <span class="keywordflow">if</span> (n &lt;= 1)</div>
-<div class="line"><span class="lineno">   33</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">return</span> n * <a class="code hl_function" href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a>(n - 2);</div>
-<div class="line"><span class="lineno">   35</span>}</div>
-<div class="ttc" id="adouble__factorial_8cpp_html_a68ba20fed2ce427f6469c7689437829d"><div class="ttname"><a href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a></div><div class="ttdeci">uint64_t double_factorial_recursive(uint64_t n)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d89/double__factorial_8cpp_source.html#l00031">double_factorial.cpp:31</a></div></div>
+<p>Compute double factorial using the recursive method. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>The number whose double factorial is calculated. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The calculated double factorial.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Recursion can be costly for large numbers. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00037">37</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   37</span>                                                {</div>
+<div class="line"><span class="lineno">   38</span>    <span class="keywordflow">if</span> (n &lt;= 1)</div>
+<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">   40</span>    <span class="keywordflow">return</span> n * <a class="code hl_function" href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a>(n - 2);</div>
+<div class="line"><span class="lineno">   41</span>}</div>
+<div class="ttc" id="adouble__factorial_8cpp_html_a68ba20fed2ce427f6469c7689437829d"><div class="ttname"><a href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a></div><div class="ttdeci">uint64_t double_factorial_recursive(uint64_t n)</div><div class="ttdoc">Compute double factorial using the recursive method.</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d89/double__factorial_8cpp_source.html#l00037">double_factorial.cpp:37</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -238,11 +253,11 @@ Recursion can be costly for large numbers. </p>
 </div><div class="memdoc">
 <p>Main function </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00068">68</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   68</span>           {</div>
-<div class="line"><span class="lineno">   69</span>    <a class="code hl_namespace" href="../../d9/df4/namespacetests.html">tests</a>();</div>
-<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">   71</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00074">74</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   74</span>           {</div>
+<div class="line"><span class="lineno">   75</span>    <a class="code hl_namespace" href="../../d9/df4/namespacetests.html">tests</a>();</div>
+<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">   77</span>}</div>
 <div class="ttc" id="anamespacetests_html"><div class="ttname"><a href="../../d9/df4/namespacetests.html">tests</a></div><div class="ttdoc">Testcases to check Union of Two Arrays.</div></div>
 </div><!-- fragment -->
 </div>
@@ -273,12 +288,12 @@ Recursion can be costly for large numbers. </p>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00043">43</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   43</span>                                         {</div>
-<div class="line"><span class="lineno">   44</span>    assert(<a class="code hl_function" href="#a0a3c417360400093891a9ccddaa4be26">double_factorial_iterative</a>(n) == expected);</div>
-<div class="line"><span class="lineno">   45</span>    assert(<a class="code hl_function" href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a>(n) == expected);</div>
-<div class="line"><span class="lineno">   46</span>}</div>
-<div class="ttc" id="adouble__factorial_8cpp_html_a0a3c417360400093891a9ccddaa4be26"><div class="ttname"><a href="#a0a3c417360400093891a9ccddaa4be26">double_factorial_iterative</a></div><div class="ttdeci">uint64_t double_factorial_iterative(uint64_t n)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d89/double__factorial_8cpp_source.html#l00018">double_factorial.cpp:18</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00049">49</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   49</span>                                         {</div>
+<div class="line"><span class="lineno">   50</span>    assert(<a class="code hl_function" href="#a0a3c417360400093891a9ccddaa4be26">double_factorial_iterative</a>(n) == expected);</div>
+<div class="line"><span class="lineno">   51</span>    assert(<a class="code hl_function" href="#a68ba20fed2ce427f6469c7689437829d">double_factorial_recursive</a>(n) == expected);</div>
+<div class="line"><span class="lineno">   52</span>}</div>
+<div class="ttc" id="adouble__factorial_8cpp_html_a0a3c417360400093891a9ccddaa4be26"><div class="ttname"><a href="#a0a3c417360400093891a9ccddaa4be26">double_factorial_iterative</a></div><div class="ttdeci">uint64_t double_factorial_iterative(uint64_t n)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d89/double__factorial_8cpp_source.html#l00020">double_factorial.cpp:20</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -298,20 +313,20 @@ Recursion can be costly for large numbers. </p>
 </div><div class="memdoc">
 <p>Test implementations </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00051">51</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   51</span>             {</div>
-<div class="line"><span class="lineno">   52</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 1:\t n=5\t...&quot;</span>;</div>
-<div class="line"><span class="lineno">   53</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(5, 15);</div>
-<div class="line"><span class="lineno">   54</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 2:\t n=15\t...&quot;</span>;</div>
-<div class="line"><span class="lineno">   57</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(15, 2027025);</div>
-<div class="line"><span class="lineno">   58</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   59</span> </div>
-<div class="line"><span class="lineno">   60</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 3:\t n=0\t...&quot;</span>;</div>
-<div class="line"><span class="lineno">   61</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(0, 1);</div>
-<div class="line"><span class="lineno">   62</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   63</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html#l00057">57</a> of file <a class="el" href="../../d7/d89/double__factorial_8cpp_source.html">double_factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   57</span>             {</div>
+<div class="line"><span class="lineno">   58</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 1:\t n=5\t...&quot;</span>;</div>
+<div class="line"><span class="lineno">   59</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(5, 15);</div>
+<div class="line"><span class="lineno">   60</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   61</span> </div>
+<div class="line"><span class="lineno">   62</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 2:\t n=15\t...&quot;</span>;</div>
+<div class="line"><span class="lineno">   63</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(15, 2027025);</div>
+<div class="line"><span class="lineno">   64</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Test 3:\t n=0\t...&quot;</span>;</div>
+<div class="line"><span class="lineno">   67</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>(0, 1);</div>
+<div class="line"><span class="lineno">   68</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;passed\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   69</span>}</div>
 <div class="ttc" id="acaesar__cipher_8cpp_html_ae1a3968e7947464bee7714f6d43b7002"><div class="ttname"><a href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a></div><div class="ttdeci">void test()</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d2c/caesar__cipher_8cpp_source.html#l00100">caesar_cipher.cpp:100</a></div></div>
 </div><!-- fragment -->
 </div>
