@@ -1,5 +1,9 @@
 var NAVTREEINDEX8 =
 {
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a0a26aa9ad3d73707370d9fe83707aca4":[9,0,10,0,1,5],
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a47b9bc9815a2e7123ac1dc13e5377301":[9,0,10,0,1,2],
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a48284e156fdd48fd0c41008c7e48f201":[9,0,10,0,1,4],
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#abaff2ea6d309e1133fd95bbd1e39946e":[9,0,10,0,1,3],
 "da/d02/classunordered__set_1_1const__iterator.html":[9,0,70,1],
 "da/d0d/longest__common__string_8cpp.html":[10,0,6,14],
 "da/d0d/longest__common__string_8cpp.html#a23ab67b0d9600697695fc8679462d8fe":[10,0,6,14,6],
@@ -245,9 +249,5 @@ var NAVTREEINDEX8 =
 "db/d27/n__bonacci_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,14,42,0],
 "db/d27/n__bonacci_8cpp_source.html":[10,0,14,42],
 "db/d3c/tower__of__hanoi_8cpp.html":[10,0,17,25],
-"db/d3c/tower__of__hanoi_8cpp.html#a746d9a3984bba88fd6dd91978f6931ed":[10,0,17,25,3],
-"db/d3c/tower__of__hanoi_8cpp.html#ab037f72a5eac476535a6cfbbcb965417":[10,0,17,25,4],
-"db/d3c/tower__of__hanoi_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,17,25,1],
-"db/d3c/tower__of__hanoi_8cpp.html#af4cfc41e546f1f8d25f01e0804e8b61d":[10,0,17,25,2],
-"db/d3c/tower__of__hanoi_8cpp_source.html":[10,0,17,25]
+"db/d3c/tower__of__hanoi_8cpp.html#a746d9a3984bba88fd6dd91978f6931ed":[10,0,17,25,3]
 };

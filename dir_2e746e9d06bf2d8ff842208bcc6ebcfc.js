@@ -39,5 +39,6 @@ var dir_2e746e9d06bf2d8ff842208bcc6ebcfc =
     [ "tree_234.cpp", "db/dbc/tree__234_8cpp.html", "db/dbc/tree__234_8cpp" ],
     [ "trie_modern.cpp", "dc/d93/trie__modern_8cpp.html", "dc/d93/trie__modern_8cpp" ],
     [ "trie_tree.cpp", "d7/d83/trie__tree_8cpp.html", "d7/d83/trie__tree_8cpp" ],
-    [ "trie_using_hashmap.cpp", "d5/d8a/trie__using__hashmap_8cpp.html", "d5/d8a/trie__using__hashmap_8cpp" ]
+    [ "trie_using_hashmap.cpp", "d5/d8a/trie__using__hashmap_8cpp.html", "d5/d8a/trie__using__hashmap_8cpp" ],
+    [ "vector.cpp", "d4/d1b/vector_8cpp.html", "d4/d1b/vector_8cpp" ]
 ];

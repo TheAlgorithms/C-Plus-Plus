@@ -1,5 +1,9 @@
 var NAVTREEINDEX4 =
 {
+"d5/d91/namespacesorting.html#aa3677f87b5b4756bc77e9e34c5f27935":[8,0,115,1],
+"d5/d91/namespacesorting.html#aac8f44b28b4aa96444383030b28f8b34":[8,0,115,11],
+"d5/d91/namespacesorting.html#ae3a775d99dbbb94c130a973df0cfddcf":[8,0,115,16],
+"d5/d91/namespacesorting.html#ae97f4dd815654c4682f564afd718e824":[8,0,115,8],
 "d5/d91/namespacesorting.html#af2c5b92cbfe73f63f6074c61b0a45331":[8,0,115,17],
 "d5/d91/namespacesorting.html#affc6ee160142cd017f8c4b213437d0fd":[8,0,115,15],
 "d5/d95/structdata__structures_1_1treap_1_1_treap.html":[8,0,22,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX4 =
 "d6/d8d/namespacemorse.html":[8,0,81],
 "d6/d9d/large__factorial_8cpp.html":[10,0,14,30],
 "d6/d9d/large__factorial_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97":[10,0,14,30,0],
-"d6/d9d/large__factorial_8cpp.html#a3f93b60e229b6683e24c4754a7106ee8":[10,0,14,30,1],
-"d6/d9d/large__factorial_8cpp.html#a76aae4778fbe89a3d59fd61fbc050cfa":[10,0,14,30,2],
-"d6/d9d/large__factorial_8cpp_source.html":[10,0,14,30],
-"d6/da2/namespacevigenere.html":[8,0,139],
-"d6/da9/odd__even__sort_8cpp_source.html":[10,0,23,22]
+"d6/d9d/large__factorial_8cpp.html#a3f93b60e229b6683e24c4754a7106ee8":[10,0,14,30,1]
 };

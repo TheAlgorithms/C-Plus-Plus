@@ -1,0 +1,19 @@
+<map id="data_structures/vector.cpp" name="data_structures/vector.cpp">
+<area shape="rect" id="Node000001" title="Basic implementation of a dynamic array (Vector) with core methods." alt="" coords="296,5,472,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,70,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="316,34,85,81,84,76,316,29"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="93,79,158,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="342,33,173,80,172,75,338,30"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="181,79,278,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="361,31,270,75,269,70,355,32"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="302,79,373,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="379,30,355,68,352,64,374,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="397,79,465,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="393,29,417,67,412,65,391,34"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="489,79,567,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="409,29,493,72,488,72,408,34"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="591,79,644,105"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="424,29,579,78,574,78,423,34"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="669,79,721,105"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="446,29,656,78,651,79,445,34"/>
+</map>
