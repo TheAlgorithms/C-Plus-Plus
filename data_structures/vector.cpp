@@ -3,11 +3,84 @@
  * @brief Basic implementation of a dynamic array
  * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core
  * methods.
- * @details Vector implemented using smart pointers (`std::unique_ptr`),
- * automatically reallocating memory when the buffer reaches capacity == size.
- * Time complexity: random access \f$O(1)\f$, insertion at the end \f$O(1)\f$
- * amortized (\f$O(n)\f$ during reallocation), and removal from the end
- * \f$O(1)\f$.
+ * @details
+ * Vector implemented using smart pointers (`std::unique_ptr`),
+ * automatically reallocating memory when the buffer reaches \f$capacity =
+ * size\f$.
+ * see [Dynamic Array](https://en.wikipedia.org/wiki/Dynamic_array) for info.
+ *
+ * ### Time Complexity
+ *
+ * | Operation        	| Time Complexity 	|
+ * |------------------	|-----------------	|
+ * | Random Access    	| \f$ O(1)\f$     	|
+ * | Push (amortized) 	| \f$ O(1)\f$     	|
+ * | Reallocation     	| \f$ O(n)\f$     	|
+ * | Pop              	| \f$O(1)\f$      	|
+ *
+ * #### Reallocation
+ * Reallocation occurs once size becomes equal to capacity
+
+ * consider the following example;
+ * ```cpp
+ * data_structures::Vector<int> v1 = {1, 2};
+ * ```
+ * ##### diagram
+ * @dot
+ * digraph {
+ *      internal_array -> memory:f0
+ *      memory [
+ *          shape="record",
+ *          label="<f0> 1 | 2",
+ *          color=aqua,
+ *          fillcolor=lightblue,
+ *          style=filled
+ *      ];
+ * }
+ * @enddot
+ *
+ * When a new element is inserted into the vector
+ * ```cpp
+ * v1.push_back(3);
+ * ```
+ * this calls data_structures::Vector::reallocate().
+ *
+ * When reallocate is called, The memory is allocated with the
+ * size with the given formula.
+ *
+ * \f[
+ * \text{new_capacity} = \text{capacity} \times
+ * \text{DEFAULT_FACTOR}
+ * \f]
+ *
+ * see #DEFAULT_FACTOR and data_structures::Vector::capacity
+ *
+ * substituting our values,
+ *  \f[ \text{new_capacity} =  2 \times 2 = 4 \f]
+ * ##### diagram
+ * @dot
+ * digraph {
+ *      internal_array -> memory:f0
+ *      memory [
+ *          shape="record",
+ *          label="<f0> 1 | 2 | 3 | ",
+ *          color=aqua,
+ *          fillcolor=lightblue,
+ *          style=filled
+ *      ];
+ * }
+ * @enddot
+ *
+ * The old internal array values are moved to the new memory location
+ * and the old allocated memory is freed.
+ * In our case we got memory for another integer for free,
+ * This way the time complexity for allocating memory is amortized (spread out)
+ * in the course of allocating elements, decreasing the overall time required
+ * to insert an element. See
+ * [Amortized Analysis](https://en.wikipedia.org/wiki/Amortized_analysis)
+ * for more information
+ *
+ * @see list_array.cpp for an implementation using statically allocated array
  * @author [VildanWW](https://github.com/VildanWW)
  */
 #include <cassert>           // For assert
