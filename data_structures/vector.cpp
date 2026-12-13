@@ -10,14 +10,14 @@
  * \f$O(1)\f$.
  * @author [VildanWW](https://github.com/VildanWW)
  */
-#include <cassert>           /// For assert
-#include <cstddef>           /// For std::size_t
-#include <initializer_list>  /// For std::initializer_list
-#include <iostream>          /// For IO operation
-#include <memory>            /// For std::unique_ptr
-#include <stdexcept>         /// For std::out_of_range
-#include <string>            /// For std::string
-#include <utility>           /// For std::move
+#include <cassert>           // For assert
+#include <cstddef>           // For std::size_t
+#include <initializer_list>  // For std::initializer_list
+#include <iostream>          // For IO operation
+#include <memory>            // For std::unique_ptr
+#include <stdexcept>         // For std::out_of_range
+#include <string>            // For std::string
+#include <utility>           // For std::move
 
 constexpr std::size_t DEFAULT_CAPACITY = 1;  ///< Initial capacity of the vector
 constexpr std::size_t DEFAULT_FACTOR =
