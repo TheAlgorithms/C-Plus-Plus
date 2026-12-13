@@ -12,6 +12,7 @@
  * * Space Complexity : O(1) (without the array)
  */
 
+#include <cassert>
 #include <iostream>
 
 /**
@@ -47,7 +48,7 @@ void get_input() {}
  */
 int it_ternary_search(int left, int right, int A[], int target) {
     while (1) {
-        if (left < right) {
+        if (left <= right) {
             if (right - left < absolutePrecision) {
                 for (int i = left; i <= right; i++)
                     if (A[i] == target)
@@ -56,8 +57,8 @@ int it_ternary_search(int left, int right, int A[], int target) {
                 return -1;
             }
 
-            int oneThird = (left + right) / 3 + 1;
-            int twoThird = (left + right) * 2 / 3 + 1;
+            int oneThird = left + (right - left) / 3;
+            int twoThird = right - (right - left) / 3;
 
             if (A[oneThird] == target)
                 return oneThird;
@@ -88,7 +89,7 @@ int it_ternary_search(int left, int right, int A[], int target) {
  * \returns -1 if target value not found
  */
 int rec_ternary_search(int left, int right, int A[], int target) {
-    if (left < right) {
+    if (left <= right) {
         if (right - left < absolutePrecision) {
             for (int i = left; i <= right; i++)
                 if (A[i] == target)
@@ -97,8 +98,8 @@ int rec_ternary_search(int left, int right, int A[], int target) {
             return -1;
         }
 
-        int oneThird = (left + right) / 3 + 1;
-        int twoThird = (left + right) * 2 / 3 + 1;
+        int oneThird = left + (right - left) / 3;
+        int twoThird = right - (right - left) / 3;
 
         if (A[oneThird] == target)
             return oneThird;
@@ -134,6 +135,12 @@ void ternary_search(int N, int A[], int target) {
 int main() {
     int N = 21;
     int A[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 10};
+    for (auto search : {it_ternary_search, rec_ternary_search}) {
+        assert(search(20, 20, A, 10) == 20);
+        assert(search(20, 19, A, 10) == -1);
+        assert(search(10, 20, A, 4) == 19);
+        assert(search(10, 20, A, 9) == -1);
+    }
     get_input();
     ternary_search(N, A, _target);
     return 0;
