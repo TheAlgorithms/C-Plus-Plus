@@ -1,4 +1,5 @@
 /**
+ * @file
  * @brief Program to generate n-bit [Gray 
  * code](https://en.wikipedia.org/wiki/Gray_code)
  * 
