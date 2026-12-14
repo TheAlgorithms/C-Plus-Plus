@@ -1,10 +1,11 @@
 #include <algorithm>
+#include <array>
 #include <iostream>
 
 void librarySort(int *index, int n) {
     int lib_size, index_pos,
-        *gaps,        // gaps
-        *library[2];  // libraries
+        *gaps;                     // gaps
+    std::array<int *, 2> library;  // libraries
 
     bool target_lib, *numbered;
 
@@ -20,10 +21,11 @@ void librarySort(int *index, int n) {
 
     while (index_pos < n) {
         // binary search
-        int insert = std::distance(
-            library[target_lib],
-            std::lower_bound(library[target_lib],
-                             library[target_lib] + lib_size, index[index_pos]));
+        int insert = static_cast<int>(
+            std::distance(library[target_lib],
+                          std::lower_bound(library[target_lib],
+                                           library[target_lib] + lib_size,
+                                           index[index_pos])));
 
         // if there is no gap to insert a new index ...
 
@@ -78,13 +80,13 @@ void librarySort(int *index, int n) {
 
 int main() {
     // ---example--
-    int index_ex[] = {-6, 5, 9, 1, 9, 1, 0, 1, -8, 4, -12};
-    int n_ex = sizeof(index_ex) / sizeof(index_ex[0]);
+    std::array<int, 11> index_ex = {-6, 5, 9, 1, 9, 1, 0, 1, -8, 4, -12};
+    int n_ex = static_cast<int>(index_ex.size());
 
-    librarySort(index_ex, n_ex);
-    std::cout << "sorted array :" << std::endl;
+    librarySort(index_ex.data(), n_ex);
+    std::cout << "sorted array :\n";
     for (int i = 0; i < n_ex; i++) std::cout << index_ex[i] << " ";
-    std::cout << std::endl;
+    std::cout << "\n";
 
     /* --output--
     sorted array :
