@@ -1,41 +1,37 @@
 #include <algorithm>
 #include <array>
 #include <iostream>
+#include <vector>
 
 void librarySort(int *index, int n) {
-    int lib_size, index_pos,
-        *gaps;                     // gaps
-    std::array<int *, 2> library;  // libraries
+    int lib_size = 1, index_pos = 1;
+    bool target_lib = false;
 
-    bool target_lib, *numbered;
+    std::vector<int> gaps(n + 1);
+    std::vector<bool> numbered(n + 1, false);
+    std::array<std::vector<int>, 2> library = {std::vector<int>(n),
+                                               std::vector<int>(n)};
 
-    for (int i = 0; i < 2; i++) library[i] = new int[n];
-
-    gaps = new int[n + 1];
-    numbered = new bool[n + 1]();
-
-    lib_size = 1;
-    index_pos = 1;
-    target_lib = 0;
     library[target_lib][0] = index[0];
 
     while (index_pos < n) {
         // binary search
-        int insert = static_cast<int>(
-            std::distance(library[target_lib],
-                          std::lower_bound(library[target_lib],
-                                           library[target_lib] + lib_size,
-                                           index[index_pos])));
+        auto insert = static_cast<int>(std::distance(
+            library[target_lib].begin(),
+            std::lower_bound(library[target_lib].begin(),
+                             library[target_lib].begin() + lib_size,
+                             index[index_pos])));
 
         // if there is no gap to insert a new index ...
 
-        if (numbered[insert] == true) {
-            int prov_size = 0, next_target_lib = !target_lib;
+        if (numbered[insert]) {
+            int prov_size = 0;
+            bool next_target_lib = !target_lib;
 
             // update library and clear gaps
 
             for (int i = 0; i <= n; i++) {
-                if (numbered[i] == true) {
+                if (numbered[i]) {
                     library[next_target_lib][prov_size] = gaps[i];
                     prov_size++;
                     numbered[i] = false;
@@ -59,22 +55,17 @@ void librarySort(int *index, int n) {
 
     int index_pos_for_output = 0;
     for (int i = 0; index_pos_for_output < n; i++) {
-        if (numbered[i] == true) {
-            // std::cout << gaps[i] << std::endl;
+        if (numbered[i]) {
+            // std::cout << gaps[i] << '\n';
             index[index_pos_for_output] = gaps[i];
             index_pos_for_output++;
         }
 
         if (i < lib_size) {
-            // std::cout << library[target_lib][i] << std::endl;
+            // std::cout << library[target_lib][i] << '\n';
             index[index_pos_for_output] = library[target_lib][i];
             index_pos_for_output++;
         }
-    }
-    delete[] numbered;
-    delete[] gaps;
-    for (int i = 0; i < 2; ++i) {
-        delete[] library[i];
     }
 }
 
