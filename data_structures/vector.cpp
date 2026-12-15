@@ -143,7 +143,7 @@ class Vector {
 
  public:
     /**
-     * @brief Creates an empty vector with @code DEFAULT_CAPACITY
+     * @brief Creates an empty vector with `DEFAULT_CAPACITY`
      */
     Vector()
         : internal_array(std::make_unique<T[]>(DEFAULT_CAPACITY)),
