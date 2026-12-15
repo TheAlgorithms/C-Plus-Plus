@@ -37,8 +37,8 @@ namespace sparse_table {
 template <typename T>
 std::vector<T> computeLogs(const std::vector<T>& A) {
     int n = A.size();
-    std::vector<T> logs(n+1); // Changing the size of the vector to avoid heap buffer overflow
-    if(n>=1) logs[1] = 0;
+    std::vector<T> logs(n + 1); // Changing the size of the vector to avoid heap buffer overflow
+    if(n >= 1) { logs[1] = 0; }
     // Also including the index n
     for (int i = 2; i <= n; i++) {
         logs[i] = logs[i / 2] + 1;
