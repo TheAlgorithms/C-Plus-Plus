@@ -13,5 +13,5 @@ jobs:
         uses: realstealthninja/label-when-approved@main
         with:
           approvals: 1
-          secret: ${{ secrets.GITHUB_TOKEN }}
+          secret: ${{ github.token }}
           label: "approved"
