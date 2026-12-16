@@ -14,12 +14,13 @@
 #include <iostream>  /// for IO operations
 
 /**
-* @namespace math
-* @brief Mathematical algorithms
-*/
+ * @namespace math
+ * @brief Mathematical algorithms
+ */
 namespace math {
 /**
- * @brief perimeter of a [square](https://en.wikipedia.org/wiki/Square) \f$(4 * l)\f$
+ * @brief perimeter of a [square](https://en.wikipedia.org/wiki/Square) \f$(4 *
+ * l)\f$
  * @tparam T data type of the parameters
  * @param length is the length of the square
  * @returns perimeter of square
@@ -30,7 +31,8 @@ T square_perimeter(T length) {
 }
 
 /**
- * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle) \f$(2(l + w))\f$
+ * @brief perimeter of a [rectangle](https://en.wikipedia.org/wiki/Rectangle)
+ * \f$(2(l + w))\f$
  * @tparam T data type of the parameters
  * @param length is the length of the rectangle
  * @param width is the width of the rectangle
@@ -42,8 +44,9 @@ T rect_perimeter(T length, T width) {
 }
 
 /**
- * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle) \f$(side1 + side2 + side3)\f$
- * @tparam T data type of the parameters 
+ * @brief perimeter of a [triangle](https://en.wikipedia.org/wiki/Triangle)
+ * \f$(side1 + side2 + side3)\f$
+ * @tparam T data type of the parameters
  * @param side1 is the length of the first side of a triangle
  * @param side2 is the length of the second side of a triangle
  * @param side3 is the length of the third side of a triangle
@@ -55,8 +58,10 @@ T triangle_perimeter(T side1, T side2, T side3) {
 }
 
 /**
- * @brief perimeter of a [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) \f$(2 * pi * r)\f$
- * @tparam T data type of the parameters 
+ * @brief perimeter of a
+ * [circle](https://en.wikipedia.org/wiki/perimeter_of_a_circle) \f$(2 * pi *
+ * r)\f$
+ * @tparam T data type of the parameters
  * @param radius is the radius of the circle
  * @returns perimeter of the circle
  */
@@ -66,7 +71,9 @@ T circle_perimeter(T radius) {
 }
 
 /**
- * @brief perimeter of a [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) \f$(2(base + side))\f$
+ * @brief perimeter of a
+ * [parallelogram](https://en.wikipedia.org/wiki/Parallelogram) \f$(2(base +
+ * side))\f$
  * @tparam T data type of the parameters
  * @param base is the length of the base of the parallelogram
  * @param side is the length of the side of the parallelogram
@@ -78,7 +85,8 @@ T parallelogram_perimeter(T base, T side) {
 }
 
 /**
- * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube) \f$(12 * l)\f$
+ * @brief surface perimeter of a [cube](https://en.wikipedia.org/wiki/Cube)
+ * \f$(12 * l)\f$
  * @tparam T data type of the parameters
  * @param length is the length of the cube
  * @returns surface perimeter of the cube
@@ -89,7 +97,9 @@ T cube_surface_perimeter(T length) {
 }
 
 /**
- * @brief surface perimeter of a regular [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) \f$(n * l)\f$
+ * @brief surface perimeter of a regular
+ * [n-polygon](https://www.cuemath.com/measurement/perimeter-of-polygon/) \f$(n
+ * * l)\f$
  * @tparam T data type of the parameters
  * @param sides is the number of sides of the polygon
  * @param length is the length of each side of the polygon
@@ -101,7 +111,9 @@ T n_polygon_surface_perimeter(T sides, T length) {
 }
 
 /**
- * @brief perimeter of the axial cross-section (or 2D projection) of a [cylinder](https://en.wikipedia.org/wiki/Cylinder) \f$(2 * radius + 2 * height)\f$
+ * @brief perimeter of the axial cross-section (or 2D projection) of a
+ * [cylinder](https://en.wikipedia.org/wiki/Cylinder) \f$(2 * radius + 2 *
+ * height)\f$
  * @tparam T data type of the parameters
  * @param radius is the radius of the cylinder
  * @param height is the height of the cylinder
