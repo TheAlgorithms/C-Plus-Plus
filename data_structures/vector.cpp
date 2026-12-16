@@ -346,7 +346,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    const T& at(const std::size_t ind) const {
+    [[nodiscard]] const T& at(const std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
