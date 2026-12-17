@@ -25,7 +25,7 @@
 #include <cassert>
 #include <cstddef>
 #include <iostream>
-#include <vector>
+#include <utility>
 
 /**
  * \addtogroup sorting Sorting Algorithm
