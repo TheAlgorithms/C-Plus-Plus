@@ -26,6 +26,7 @@
 #include <cstddef>
 #include <iostream>
 #include <utility>
+#include <vector>
 
 /**
  * \addtogroup sorting Sorting Algorithm
@@ -41,23 +42,27 @@ namespace heap_sort {
  * \brief The heapify procedure restores the max-heap property iteratively
  * by successively sifting downward.
  *
- * \tparam T Type of elements in the array
- * \param arr Pointer to the array to be heapified
+ * \tparam T Type of elements in the vector
+ * \param arr Pointer to the vector to be heapified
  * \param n Size of the heap
  * \param i Index of the element to sift down
  */
 template <typename T>
-void heapify(T *arr, std::size_t n, std::size_t i) {
+void heapify(std::vector<T> *arr, std::size_t n, std::size_t i) {
+    if (arr == nullptr || n > arr->size()) {
+        return;
+    }
+
     while (true) {
         std::size_t largest = i;
         std::size_t left = 2 * i + 1;
         std::size_t right = 2 * i + 2;
 
-        if (left < n && arr[left] > arr[largest]) {
+        if (left < n && (*arr)[left] > (*arr)[largest]) {
             largest = left;
         }
 
-        if (right < n && arr[right] > arr[largest]) {
+        if (right < n && (*arr)[right] > (*arr)[largest]) {
             largest = right;
         }
 
@@ -65,23 +70,24 @@ void heapify(T *arr, std::size_t n, std::size_t i) {
             break;
         }
 
-        std::swap(arr[i], arr[largest]);
+        std::swap((*arr)[i], (*arr)[largest]);
         i = largest;
     }
 }
 
 /**
- * \brief Sorts an array using the heap sort algorithm.
+ * \brief Sorts a vector using the heap sort algorithm.
  *
- * \tparam T Type of elements in the array
- * \param arr Pointer to the array to be sorted
- * \param n Size of array
+ * \tparam T Type of elements in the vector
+ * \param arr Pointer to the vector to be sorted
  */
 template <typename T>
-void heapSort(T *arr, std::size_t n) {
-    if (n <= 1) {
+void heapSort(std::vector<T> *arr) {
+    if (arr == nullptr || arr->size() <= 1) {
         return;
     }
+
+    std::size_t n = arr->size();
 
     // Build max heap from the last non-leaf node down to 0
     for (std::size_t i = n / 2; i > 0; --i) {
@@ -90,7 +96,7 @@ void heapSort(T *arr, std::size_t n) {
 
     // Extract elements from heap one by one
     for (std::size_t i = n - 1; i > 0; --i) {
-        std::swap(arr[0], arr[i]);
+        std::swap((*arr)[0], (*arr)[i]);
         heapify(arr, i, 0);
     }
 }
@@ -103,39 +109,41 @@ void heapSort(T *arr, std::size_t n) {
  * \brief Test cases to test the heap sort algorithm
  */
 static void test() {
-    std::cout << "Test 1: Integer array\n";
-    int arr[] = {-10, 78, -1, -6, 7, 4, 94, 5, 99, 0};
-    std::size_t sz = sizeof(arr) / sizeof(arr[0]);
-    sorting::heap_sort::heapSort(arr, sz);
-    assert(std::is_sorted(arr, arr + sz));
+    std::cout << "Test 1: Integer vector\n";
+    std::vector<int> arr = {-10, 78, -1, -6, 7, 4, 94, 5, 99, 0};
+    sorting::heap_sort::heapSort(&arr);
+    assert(std::is_sorted(arr.begin(), arr.end()));
     std::cout << "Test 1 Passed\n========================\n";
 
-    std::cout << "Test 2: Double precision array\n";
-    double arr2[] = {4.5, -3.6, 7.6, 0.0, 12.9};
-    sz = sizeof(arr2) / sizeof(arr2[0]);
-    sorting::heap_sort::heapSort(arr2, sz);
-    assert(std::is_sorted(arr2, arr2 + sz));
+    std::cout << "Test 2: Double precision vector\n";
+    std::vector<double> arr2 = {4.5, -3.6, 7.6, 0.0, 12.9};
+    sorting::heap_sort::heapSort(&arr2);
+    assert(std::is_sorted(arr2.begin(), arr2.end()));
     std::cout << "Test 2 Passed\n========================\n";
 
-    std::cout << "Test 3: Single element array\n";
-    int arr3[] = {42};
-    sorting::heap_sort::heapSort(arr3, 1);
-    assert(std::is_sorted(arr3, arr3 + 1));
+    std::cout << "Test 3: Single element vector\n";
+    std::vector<int> arr3 = {42};
+    sorting::heap_sort::heapSort(&arr3);
+    assert(std::is_sorted(arr3.begin(), arr3.end()));
     std::cout << "Test 3 Passed\n========================\n";
 
-    std::cout << "Test 4: Already sorted array\n";
-    int arr4[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-    sz = sizeof(arr4) / sizeof(arr4[0]);
-    sorting::heap_sort::heapSort(arr4, sz);
-    assert(std::is_sorted(arr4, arr4 + sz));
+    std::cout << "Test 4: Already sorted vector\n";
+    std::vector<int> arr4 = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    sorting::heap_sort::heapSort(&arr4);
+    assert(std::is_sorted(arr4.begin(), arr4.end()));
     std::cout << "Test 4 Passed\n========================\n";
 
-    std::cout << "Test 5: Reverse sorted array\n";
-    int arr5[] = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
-    sz = sizeof(arr5) / sizeof(arr5[0]);
-    sorting::heap_sort::heapSort(arr5, sz);
-    assert(std::is_sorted(arr5, arr5 + sz));
+    std::cout << "Test 5: Reverse sorted vector\n";
+    std::vector<int> arr5 = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1};
+    sorting::heap_sort::heapSort(&arr5);
+    assert(std::is_sorted(arr5.begin(), arr5.end()));
     std::cout << "Test 5 Passed\n========================\n";
+
+    std::cout << "Test 6: Empty vector\n";
+    std::vector<int> arr6 = {};
+    sorting::heap_sort::heapSort(&arr6);
+    assert(std::is_sorted(arr6.begin(), arr6.end()));
+    std::cout << "Test 6 Passed\n========================\n";
 }
 
 /** Main function */
