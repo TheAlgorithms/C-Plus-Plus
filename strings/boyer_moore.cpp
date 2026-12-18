@@ -43,13 +43,16 @@
  */
 
 #include <cassert>   /// for assert
-#include <climits>   /// for CHAR_MAX macro
+#include <cstdint>   /// for std::int32_t
 #include <cstring>   /// for strlen
 #include <iostream>  /// for IO operations
+#include <limits>    /// for std::numeric_limits
 #include <string>    /// for std::string
 #include <vector>    /// for std::vector
 
-#define APLHABET_SIZE CHAR_MAX  ///< number of symbols in the alphabet we use
+/// number of symbols in the alphabet we use
+constexpr std::int16_t ALPHABET_SIZE =
+    std::numeric_limits<unsigned char>::max() + 1;
 
 /**
  * @namespace
@@ -136,10 +139,10 @@ void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
  * @returns void
  */
 void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
-    arg.resize(APLHABET_SIZE, str.length());
+    arg.resize(ALPHABET_SIZE, str.length());
 
     for (size_t i = 0; i < str.length(); i++) {
-        arg[str[i]] = str.length() - i - 1;
+        arg[static_cast<unsigned char>(str[i])] = str.length() - i - 1;
     }
 }
 
@@ -168,7 +171,8 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
 
     while (index_position < str.length()) {
         size_t index_string = index_position;
-        int index_pattern = static_cast<int>(arg.pat.size()) - 1;
+        std::int32_t index_pattern =
+            static_cast<std::int32_t>(arg.pat.size()) - 1;
 
         while (index_pattern >= 0 &&
                str[index_string] == arg.pat[index_pattern]) {
@@ -180,8 +184,20 @@ std::vector<size_t> search(const std::string& str, const pattern& arg) {
             index_storage.push_back(index_position - arg.pat.length() + 1);
             index_position += arg.good_suffix[0];
         } else {
-            index_position += std::max(arg.bad_char[str[index_string]],
-                                       arg.good_suffix[index_pattern + 1]);
+            // bad_char is measured from the end of the pattern, so subtract the
+            // part of the pattern that already matched to get the shift from
+            // the mismatch position. It can be zero or negative, then shift by
+            // at least one.
+            const std::int32_t matched =
+                static_cast<std::int32_t>(arg.pat.size()) - 1 - index_pattern;
+            const std::int32_t bad_char_shift =
+                static_cast<std::int32_t>(
+                    arg.bad_char[static_cast<unsigned char>(
+                        str[index_string])]) -
+                matched;
+            index_position +=
+                std::max(static_cast<size_t>(std::max(bad_char_shift, 1)),
+                         arg.good_suffix[index_pattern + 1]);
         }
     }
 
@@ -228,6 +244,20 @@ void and_test(const char* text) {
 }
 
 /**
+ * @brief Search a pattern and compare the result with the expected indexes
+ * @param text The text in which we search
+ * @param pattern The pattern to search for
+ * @param expected The expected indexes of the occurrences
+ * @returns void
+ */
+void check(const std::string& text, const std::string& pattern,
+           const std::vector<size_t>& expected) {
+    strings::boyer_moore::pattern pat;
+    strings::boyer_moore::init_pattern(pattern, pat);
+    assert(strings::boyer_moore::search(text, pat) == expected);
+}
+
+/**
  * @brief  A test case in which we search for every appearance of the word 'pat'
  * @param text The text in which we search for appearance of the word 'pat'
  * @returns void
@@ -258,6 +288,16 @@ static void tests() {
 
     and_test(text);
     pat_test(text);
+
+    // the bad character shift used to skip over some occurrences
+    check("aaabbaaba", "baa", {4});
+    check("aaabaabbab", "abb", {5});
+    check("bbbaaaaab", "aa", {3, 4, 5, 6});
+    check("abbaaa", "aa", {3, 4});
+    // multi-byte UTF-8 characters must not index outside of the table,
+    // matches are reported as byte offsets
+    check("café au lait", "é", {3});
+    check("abc", "d", {});
 
     std::cout << "All tests have successfully passed!\n";
 }
