@@ -8,17 +8,25 @@
 #include <iostream>
 
 /** jump search implementation
+ * @param arr sorted array to search in
+ * @param x value to search for
+ * @param n number of elements in arr
+ * @return index of x if found, otherwise -1
  */
 int jumpSearch(int arr[], int x, int n) {
+    if (n <= 0) {
+        return -1;  // empty array: not found
+    }
+
     // Finding block size to be jumped
-    int step = std::sqrt(n);
+    int step = static_cast<int>(std::sqrt(n));
 
     // Finding the block where element is
     // present (if it is present)
     int prev = 0;
     while (arr[std::min(step, n) - 1] < x) {
         prev = step;
-        step += std::sqrt(n);
+        step += static_cast<int>(std::sqrt(n));
         if (prev >= n)
             return -1;
     }
