@@ -317,7 +317,9 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    T& operator[](const std::size_t ind) noexcept { return internal_array[ind]; }
+    T& operator[](const std::size_t ind) noexcept {
+        return internal_array[ind];
+    }
 
     /**
      * @brief Access element by index
@@ -346,7 +348,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    const T& at(std::size_t ind) const {
+    [[nodiscard]] const T& at(std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -382,11 +384,11 @@ class Vector {
      * @brief Reference to the first element
      * @return reference to the first element
      */
-    const T& front() const {
+    [[nodiscard]] const T& front() const {
         if (size == 0) {
             throw std::out_of_range("Vector is empty!");
         }
-        
+
         return internal_array[0];
     }
 
@@ -394,15 +396,13 @@ class Vector {
      * @brief Pointer of internal_array
      * @return pointer of internal_array
      */
-    T* data() noexcept { 
-        return internal_array.get();
-    }
+    T* data() noexcept { return internal_array.get(); }
 
     /**
      * @brief Pointer of internal_array
      * @return Pointer of internal_array
      */
-    const T* data() const noexcept { 
+    [[nodiscard]] const T* data() const noexcept {
         return internal_array.get();
     }
 };
@@ -416,7 +416,7 @@ class Vector {
  */
 static void test_int() {
     data_structures::Vector<int> v1(1'000'000);
-    
+
     assert(v1.get_capacity() == 1'000'000);
     assert(v1.get_size() == 1'000'000);
     assert(v1.empty() == false);
@@ -487,26 +487,25 @@ static void test_int() {
 
     try {
         v7.front();
-    }
-    catch (const std::out_of_range& ex) {
+    } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
 
     v7.push_back(1'000'000);
     assert(v7.front() == 1'000'000);
-    
+
     assert(v7.data() != nullptr);
-    
+
     v7.clear();
-    
+
     assert(v7.data() != nullptr);
-    
+
     v6 = std::move(v7);
-    
+
     assert(v7.data() == nullptr);
-    
+
     v7.push_back(-111);
-    
+
     assert(v7.data() != nullptr);
 }
 
