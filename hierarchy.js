@@ -139,6 +139,7 @@ var hierarchy =
     [ "uint128_t", "db/d9a/classuint128__t.html", null ],
     [ "uint256_t", "d1/d83/classuint256__t.html", null ],
     [ "unordered_set&lt; K &gt;", "d3/d6d/classunordered__set.html", null ],
+    [ "data_structures::Vector&lt; T &gt;", "df/d44/classdata__structures_1_1_vector.html", null ],
     [ "vector&lt; T &gt;", "d7/dfc/classvector.html", null ],
     [ "probability::windowed_median::WindowedMedian", "df/d34/classprobability_1_1windowed__median_1_1_windowed_median.html", null ]
 ];

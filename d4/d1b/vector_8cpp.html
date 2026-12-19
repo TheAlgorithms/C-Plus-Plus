@@ -156,6 +156,11 @@ Include dependency graph for vector.cpp:</div>
 </div>
 <p><a href="../../d4/d1b/vector_8cpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:data_5Fstructures_3A_3AVector_3C_20T_20_3E" id="r_data_5Fstructures_3A_3AVector_3C_20T_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector&lt; T &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dynamic array implementation similar to std::vector.  <a href="../../df/d44/classdata__structures_1_1_vector.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:data_5Fstructures" id="r_data_5Fstructures"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="../../d5/d3c/namespacedata__structures.html">data_structures</a></td></tr>
@@ -165,7 +170,8 @@ Namespaces</h2></td></tr>
 Variables</h2></td></tr>
 <tr class="memitem:af263388708ed87c0d764853094b9887e" id="r_af263388708ed87c0d764853094b9887e"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#af263388708ed87c0d764853094b9887e">DEFAULT_CAPACITY</a> = 1</td></tr>
 <tr class="memdesc:af263388708ed87c0d764853094b9887e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initial capacity of the vector.  <br /></td></tr>
-<tr class="memitem:aed418b8492ae0d048021b99b2926a876" id="r_aed418b8492ae0d048021b99b2926a876"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#aed418b8492ae0d048021b99b2926a876">DEFAULT_FACTOR</a></td></tr>
+<tr class="memitem:aed418b8492ae0d048021b99b2926a876" id="r_aed418b8492ae0d048021b99b2926a876"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#aed418b8492ae0d048021b99b2926a876">DEFAULT_FACTOR</a> = 2</td></tr>
+<tr class="memdesc:aed418b8492ae0d048021b99b2926a876"><td class="mdescLeft">&#160;</td><td class="mdescRight">The growth factor of the vector.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Basic implementation of a dynamic array (<a href="https://en.cppreference.com/cpp/container/vector" target="_blank">Vector</a>) with core methods. </p>
@@ -188,20 +194,22 @@ Time Complexity</h3>
 <h4 class="doxsection"><a class="anchor" id="autotoc_md46"></a>
 Reallocation</h4>
 <p>Reallocation occurs once size becomes equal to capacity</p>
-<p>consider the following example; </p><div class="fragment"><div class="line">data_structures::Vector&lt;int&gt; v1 = {1, 2};</div>
+<p>consider the following example; </p><div class="fragment"><div class="line"><a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector&lt;int&gt;</a> v1 = {1, 2};</div>
+<div class="ttc" id="aclassdata__structures_1_1_vector_html"><div class="ttname"><a href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a></div><div class="ttdoc">Dynamic array implementation similar to std::vector.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d1b/vector_8cpp_source.html#l00116">vector.cpp:116</a></div></div>
 </div><!-- fragment --> <h5 class="doxsection"><a class="anchor" id="autotoc_md47"></a>
 diagram</h5>
 <div class="dotgraph">
 <iframe scrolling="no" loading="lazy" frameborder="0" src="../../dot_inline_dotgraph_b0082306dc443f2eee1b11800ed9a983.svg" width="178" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<p>When a new element is inserted into the vector </p><div class="fragment"><div class="line">v1.push_back(3);</div>
-</div><!-- fragment --><p> this calls data_structures::Vector::reallocate().</p>
+<p>When a new element is inserted into the vector </p><div class="fragment"><div class="line">v1.<a class="code hl_function" href="../../df/d44/classdata__structures_1_1_vector.html#aad20be62b9774597c225ed0fd2dd3a91">push_back</a>(3);</div>
+<div class="ttc" id="aclassdata__structures_1_1_vector_html_aad20be62b9774597c225ed0fd2dd3a91"><div class="ttname"><a href="../../df/d44/classdata__structures_1_1_vector.html#aad20be62b9774597c225ed0fd2dd3a91">data_structures::Vector::push_back</a></div><div class="ttdeci">void push_back(const T &amp;value)</div><div class="ttdoc">Add element at the end of Vector.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d1b/vector_8cpp_source.html#l00270">vector.cpp:270</a></div></div>
+</div><!-- fragment --><p> this calls <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html#afa1d5526e4b1b83edd63ecd4b4013010" title="Reallocates memory when load threshold is reached.">data_structures::Vector::reallocate()</a>.</p>
 <p>When reallocate is called, The memory is allocated with the size with the given formula.</p>
 <p class="formulaDsp">
 \[   \text{new_capacity} = \text{capacity} \times
    \text{DEFAULT_FACTOR}
 \]
 </p>
-<p>see <a class="el" href="#aed418b8492ae0d048021b99b2926a876">DEFAULT_FACTOR</a> and data_structures::Vector::capacity</p>
+<p>see <a class="el" href="#aed418b8492ae0d048021b99b2926a876" title="The growth factor of the vector.">DEFAULT_FACTOR</a> and <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html#ab5e98c5ccfd0f7e918eab905a5ecbb01" title="Current allocated capacity.">data_structures::Vector::capacity</a></p>
 <p>substituting our values, </p><p class="formulaDsp">
 \[ \text{new_capacity} =  2 \times 2 = 4 \]
 </p>
@@ -237,7 +245,7 @@ diagram</h5>
 
 <p>Initial capacity of the vector. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00095">95</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00098">98</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
 
 </div>
 </div>
@@ -251,7 +259,7 @@ diagram</h5>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::size_t DEFAULT_FACTOR</td>
+          <td class="memname">std::size_t DEFAULT_FACTOR = 2</td>
         </tr>
       </table>
   </td>
@@ -260,11 +268,11 @@ diagram</h5>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">                                 =</div>
-<div class="line">2</div>
-</div><!-- fragment --><p>The growth factor of the vector, i.e the size of the vector is doubled every reallocation if value is 2. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00096">96</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<p>The growth factor of the vector. </p>
+<p>The size of the vector is doubled every reallocation if value is 2. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00103">103</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
 
 </div>
 </div>

@@ -30,6 +30,7 @@ var searchData=
   ['ask_5fdata_27',['ask_data',['../d8/d41/namespacegames_1_1memory__game.html#a5714d97649c0edd57b4fb449799676a3',1,'games::memory_game']]],
   ['assertarray_28',['assertArray',['../da/d18/quadratic__equations__complex__numbers_8cpp.html#af7a6d4e3dc85a6288c8f1f7094830c5a',1,'quadratic_equations_complex_numbers.cpp']]],
   ['assign_5fresults_29',['assign_results',['../d8/d41/namespacegames_1_1memory__game.html#a3ceeea62d8fa6c563e2c66359fd73413',1,'games::memory_game']]],
-  ['atbash_5fcipher_30',['atbash_cipher',['../dc/dfb/atbash__cipher_8cpp.html#a8f7dd4dcd3df7c512c20482afc2dbb9d',1,'ciphers::atbash']]],
-  ['aystarsearch_31',['AyStarSearch',['../da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#abaff2ea6d309e1133fd95bbd1e39946e',1,'machine_learning::aystar_search::AyStarSearch']]]
+  ['at_30',['at',['../df/d44/classdata__structures_1_1_vector.html#aa290a7f72464833848138093a36eb902',1,'data_structures::Vector::at(const std::size_t ind)'],['../df/d44/classdata__structures_1_1_vector.html#a719d527f3aaed09301f82054f58f8c9a',1,'data_structures::Vector::at(const std::size_t ind) const']]],
+  ['atbash_5fcipher_31',['atbash_cipher',['../dc/dfb/atbash__cipher_8cpp.html#a8f7dd4dcd3df7c512c20482afc2dbb9d',1,'ciphers::atbash']]],
+  ['aystarsearch_32',['AyStarSearch',['../da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#abaff2ea6d309e1133fd95bbd1e39946e',1,'machine_learning::aystar_search::AyStarSearch']]]
 ];

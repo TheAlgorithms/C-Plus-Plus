@@ -9,5 +9,6 @@ var searchData=
   ['_7elrucache_6',['~LRUCache',['../d8/d2e/classothers_1_1_cache_1_1_l_r_u_cache.html#a6d855ff72ad6fe548eb564b7f87abe06',1,'others::Cache::LRUCache']]],
   ['_7eneuralnetwork_7',['~NeuralNetwork',['../d4/df4/classmachine__learning_1_1neural__network_1_1_neural_network.html#a8973f687738ddd76f93b5562feae4027',1,'machine_learning::neural_network::NeuralNetwork']]],
   ['_7euint128_5ft_8',['~uint128_t',['../db/d9a/classuint128__t.html#a4147188abcdcdb12c61bfbe4e4c0a363',1,'uint128_t']]],
-  ['_7euint256_5ft_9',['~uint256_t',['../d1/d83/classuint256__t.html#a3ff17ab14b2371eb3239107d10947067',1,'uint256_t']]]
+  ['_7euint256_5ft_9',['~uint256_t',['../d1/d83/classuint256__t.html#a3ff17ab14b2371eb3239107d10947067',1,'uint256_t']]],
+  ['_7evector_10',['~Vector',['../df/d44/classdata__structures_1_1_vector.html#a45a9c463e0db9af49ca17dd98cf8eb46',1,'data_structures::Vector']]]
 ];
