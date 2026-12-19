@@ -92,10 +92,15 @@
 #include <string>            // For std::string
 #include <utility>           // For std::move
 
-constexpr std::size_t DEFAULT_CAPACITY = 1;  ///< Initial capacity of the vector
-constexpr std::size_t DEFAULT_FACTOR =
-    2;  ///< The growth factor of the vector, i.e the size of the vector is
-        ///< doubled every reallocation if value is 2.
+/**
+ * @brief Initial capacity of the vector.
+ */
+constexpr std::size_t DEFAULT_CAPACITY = 1;
+/**
+ * @brief The growth factor of the vector.
+ * @details The size of the vector is doubled every reallocation if value is 2.
+ */
+constexpr std::size_t DEFAULT_FACTOR = 2;
 
 /**
  * @namespace data_structures
@@ -143,7 +148,7 @@ class Vector {
 
  public:
     /**
-     * @brief Creates an empty vector with @code DEFAULT_CAPACITY
+     * @brief Creates an empty vector with #DEFAULT_CAPACITY
      */
     Vector()
         : internal_array(std::make_unique<T[]>(DEFAULT_CAPACITY)),
@@ -328,7 +333,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    T& at(std::size_t ind) {
+    T& at(const std::size_t ind) {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -341,7 +346,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    [[nodiscard]] const T& at(std::size_t ind) const {
+    [[nodiscard]] const T& at(const std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
