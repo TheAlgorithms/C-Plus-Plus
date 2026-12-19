@@ -1,41 +1,38 @@
-/*
-    A simple class for Cicular Linear Linked List
-*/
+/**
+ * @file
+ * @brief Implementation of a circular linked list.
+ * @details Defines the member functions of the circular linked list,
+ * including insertion, display, and search operations.
+ */
 #include "cll.h"
-using namespace std;
 
 /* Constructor */
-cll::cll() {
-    head = NULL;
-    total = 0;
-}
-
-cll::~cll() { /* Desstructure, no need to fill */
-}
+cll::cll() : head(nullptr), total(0) {}
+cll::~cll() = default; /* Desstructure, no need to fill */
 
 /* Display a list. and total element */
 void cll::display() {
-    if (head == NULL)
-        cout << "List is empty !" << endl;
-    else {
-        cout << "CLL list: ";
+    if (head == nullptr) {
+        std::cout << "List is empty !" << '\n';
+    } else {
+        std::cout << "CLL list: ";
         node *current = head;
         for (int i = 0; i < total; i++) {
-            cout << current->data << " -> ";
+            std::cout << current->data << " -> ";
             current = current->next;
         }
-        cout << head->data << endl;
-        cout << "Total element: " << total << endl;
+        std::cout << head->data << '\n';
+        std::cout << "Total element: " << total << '\n';
     }
 }
 
 /* List insert a new value at head in list */
 void cll::insert_front(int new_data) {
-    node *newNode;
-    newNode = new node;
+    node *newNode = nullptr;
+    newNode = new node; // NOLINT(cppcoreguidelines-owning-memory)
     newNode->data = new_data;
-    newNode->next = NULL;
-    if (head == NULL) {
+    newNode->next = nullptr;
+    if (head == nullptr) {
         head = newNode;
         head->next = head;
     } else {
@@ -52,11 +49,11 @@ void cll::insert_front(int new_data) {
 
 /* List insert a new value at head in list */
 void cll::insert_tail(int new_data) {
-    node *newNode;
-    newNode = new node;
+    node *newNode = nullptr;
+    newNode = new node; // NOLINT(cppcoreguidelines-owning-memory)
     newNode->data = new_data;
-    newNode->next = NULL;
-    if (head == NULL) {
+    newNode->next = nullptr;
+    if (head == nullptr) {
         head = newNode;
         head->next = head;
     } else {
@@ -76,14 +73,15 @@ int cll::get_size() { return total; }
 /* Return true if the requested item (sent in as an argument)
 is in the list, otherwise return false */
 bool cll::find_item(int item_to_find) {
-    if (head == NULL) {
-        cout << "List is empty !" << endl;
+    if (head == nullptr) {
+        std::cout << "List is empty !" << '\n';
         return false;
     } else {
         node *current = head;
         while (current->next != head) {
-            if (current->data == item_to_find)
+            if (current->data == item_to_find) {
                 return true;
+            }
             current = current->next;
         }
         return false;
@@ -96,8 +94,8 @@ int cll::operator*() { return head->data; }
 /* Overload the pre-increment operator.
    The iterator is advanced to the next node. */
 void cll::operator++() {
-    if (head == NULL) {
-        cout << "List is empty !" << endl;
+    if (head == nullptr) {
+        std::cout << "List is empty !" << '\n';
     } else {
         node *current = head;
         while (current->next != head) {
