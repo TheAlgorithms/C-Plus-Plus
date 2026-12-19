@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file
  * @brief Basic implementation of a dynamic array
  * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core
@@ -143,7 +143,7 @@ class Vector {
 
  public:
     /**
-     * @brief Creates an empty vector with @code DEFAULT_CAPACITY
+     * @brief Creates an empty vector with #DEFAULT_CAPACITY
      */
     Vector()
         : internal_array(std::make_unique<T[]>(DEFAULT_CAPACITY)),
@@ -292,7 +292,7 @@ class Vector {
     /**
      * @brief remove all elements from the vector
      */
-    void clear() {
+    void clear() noexcept {
         for (std::size_t ind = 0; ind < size; ind++) {
             internal_array[ind] = T{};
         }
@@ -312,14 +312,14 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    T& operator[](const std::size_t ind) { return internal_array[ind]; }
+    T& operator[](const std::size_t ind) noexcept { return internal_array[ind]; }
 
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    const T& operator[](const std::size_t ind) const {
+    const T& operator[](const std::size_t ind) const noexcept {
         return internal_array[ind];
     }
 
@@ -341,7 +341,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    [[nodiscard]] const T& at(std::size_t ind) const {
+    const T& at(std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -360,6 +360,46 @@ class Vector {
      * @return capacity is capacity in the internal_array
      */
     [[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
+
+    /**
+     * @brief Reference to the first element
+     * @return reference to the first element
+     */
+    T& front() {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+
+        return internal_array[0];
+    }
+
+    /**
+     * @brief Reference to the first element
+     * @return reference to the first element
+     */
+    const T& front() const {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+        
+        return internal_array[0];
+    }
+
+    /**
+     * @brief Pointer of internal_array
+     * @return pointer of internal_array
+     */
+    T* data() noexcept { 
+        return internal_array.get();
+    }
+
+    /**
+     * @brief Pointer of internal_array
+     * @return Pointer of internal_array
+     */
+    const T* data() const noexcept { 
+        return internal_array.get();
+    }
 };
 }  // namespace data_structures
 
@@ -371,7 +411,7 @@ class Vector {
  */
 static void test_int() {
     data_structures::Vector<int> v1(1'000'000);
-
+    
     assert(v1.get_capacity() == 1'000'000);
     assert(v1.get_size() == 1'000'000);
     assert(v1.empty() == false);
@@ -435,6 +475,34 @@ static void test_int() {
     for (int ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
+
+    assert(v7.front() == 300);
+
+    v7.clear();
+
+    try {
+        v7.front();
+    }
+    catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
+
+    v7.push_back(1'000'000);
+    assert(v7.front() == 1'000'000);
+    
+    assert(v7.data() != nullptr);
+    
+    v7.clear();
+    
+    assert(v7.data() != nullptr);
+    
+    v6 = std::move(v7);
+    
+    assert(v7.data() == nullptr);
+    
+    v7.push_back(-111);
+    
+    assert(v7.data() != nullptr);
 }
 
 /**
