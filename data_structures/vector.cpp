@@ -437,7 +437,7 @@ static void test_int() {
 
     assert(v6.get_size() == v7.get_size());
 
-    for (int ind = 0; ind < v6.get_size(); ind++) {
+    for (std::size_t ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
 }
@@ -476,7 +476,7 @@ static void test_string() {
 
     assert(v6.get_size() == v7.get_size());
 
-    for (int ind = 0; ind < v6.get_size(); ind++) {
+    for (std::size_t ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
 
@@ -579,10 +579,21 @@ static void test_point() {
 /**
  * @brief Self-test implementations
  */
+static void test_empty_vector_at() {
+    const data_structures::Vector<int> empty_vec;
+    assert(empty_vec.empty());
+    try {
+        (void)empty_vec.at(0);
+        assert(false);
+    } catch (const std::out_of_range&) {
+    }
+}
+
 static void tests() {
     test_int();
     test_string();
     test_point();
+    test_empty_vector_at();
 
     std::cout << "All tests have successfully passed!\n";
 }
