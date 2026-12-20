@@ -317,7 +317,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    T& operator[](const std::size_t ind) noexcept {
+    [[nodiscard]] T& operator[](const std::size_t ind) noexcept {
         return internal_array[ind];
     }
 
@@ -326,7 +326,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    const T& operator[](const std::size_t ind) const noexcept {
+    [[nodiscard]] const T& operator[](const std::size_t ind) const noexcept {
         return internal_array[ind];
     }
 
@@ -335,7 +335,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    T& at(const std::size_t ind) {
+    [[nodiscard]] T& at(const std::size_t ind) {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -370,9 +370,9 @@ class Vector {
 
     /**
      * @brief Reference to the first element
-     * @return reference to the first element
+     * @return reference to the first element of the Vector
      */
-    T& front() {
+    [[nodiscard]] T& front() {
         if (size == 0) {
             throw std::out_of_range("Vector is empty!");
         }
@@ -382,7 +382,7 @@ class Vector {
 
     /**
      * @brief Reference to the first element
-     * @return reference to the first element
+     * @return reference to the first element of the Vector
      */
     [[nodiscard]] const T& front() const {
         if (size == 0) {
@@ -393,14 +393,14 @@ class Vector {
     }
 
     /**
-     * @brief Pointer of internal_array
-     * @return pointer of internal_array
+     * @brief Pointer to internal_array
+     * @return pointer to the internal array of the Vector
      */
-    T* data() noexcept { return internal_array.get(); }
+    [[nodiscard]] T* data() noexcept { return internal_array.get(); }
 
     /**
-     * @brief Pointer of internal_array
-     * @return Pointer of internal_array
+     * @brief Pointer to internal_array
+     * @return pointer to the internal array of the Vector
      */
     [[nodiscard]] const T* data() const noexcept {
         return internal_array.get();
