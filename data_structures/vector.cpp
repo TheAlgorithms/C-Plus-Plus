@@ -317,7 +317,11 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    [[nodiscard]] T& operator[](const std::size_t ind) noexcept {
+    [[nodiscard]] T& operator[](const std::size_t ind) {
+        if (ind >= size) {
+            throw std::out_of_range("Index out of range");
+        }
+
         return internal_array[ind];
     }
 
@@ -326,7 +330,11 @@ class Vector {
      * @param ind is index for internal_array
      * @return value from internal_array
      */
-    [[nodiscard]] const T& operator[](const std::size_t ind) const noexcept {
+    [[nodiscard]] const T& operator[](const std::size_t ind) const {
+        if (ind >= size) {
+            throw std::out_of_range("Index out of range");
+        }
+
         return internal_array[ind];
     }
 
