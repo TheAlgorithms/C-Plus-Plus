@@ -1,9 +1,11 @@
 #include <iostream>
 #include <queue>
 
-/**************************
-    @author shrutisheoran
-**************************/
+/**
+ * @file
+ * @brief Implementation of Morris Inorder Traversal of a Binary Tree
+ * @author shrutisheoran
+ */
 
 using namespace std;
 
@@ -21,6 +23,7 @@ void insert(Btree **root, int d) {
     if (*root == NULL) {
         *root = nn;
         return;
+        
     } else {
         queue<Btree *> q;
         // Adding root node to queue
