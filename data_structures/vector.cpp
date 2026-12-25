@@ -297,7 +297,7 @@ class Vector {
     /**
      * @brief Remove all elements from the vector
      */
-    void clear() noexcept {
+    void clear() {
         for (std::size_t ind = 0; ind < size; ind++) {
             internal_array[ind] = T{};
         }
@@ -317,26 +317,14 @@ class Vector {
      * @param ind is index for internal_array
      * @return reference to the value from internal_array
      */
-    [[nodiscard]] T& operator[](const std::size_t ind) {
-        if (ind >= size) {
-            throw std::out_of_range("Index out of range");
-        }
-
-        return internal_array[ind];
-    }
+    [[nodiscard]] T& operator[](const std::size_t ind) { return internal_array[ind]; }
 
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
      * @return const reference to the value from internal_array
      */
-    [[nodiscard]] const T& operator[](const std::size_t ind) const {
-        if (ind >= size) {
-            throw std::out_of_range("Index out of range");
-        }
-
-        return internal_array[ind];
-    }
+    [[nodiscard]] const T& operator[](const std::size_t ind) const { return internal_array[ind]; }
 
     /**
      * @brief Access element by index
@@ -356,7 +344,7 @@ class Vector {
      * @param ind is index for internal_array
      * @return const reference to the value from internal_array
      */
-    [[nodiscard]] const T& at(std::size_t ind) const {
+    [[nodiscard]] const T& at(const std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -517,6 +505,7 @@ static void test_int() {
 
     try {
         v7.front();
+        assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
@@ -537,6 +526,12 @@ static void test_int() {
     v7.push_back(-111);
 
     assert(v7.data() != nullptr);
+
+    const data_structures::Vector<int> v8{1, 3, 5, 7};
+
+    assert(v8.front() == 1);
+    assert(v8.back() == 7);
+    assert(v8.data() != nullptr);
 }
 
 /**
@@ -588,6 +583,8 @@ static void test_string() {
     v7.back() = "1111111111111111111";
     assert(v7.back() != "go");
     assert(v7.back() == "1111111111111111111");
+
+
 }
 
 /**
