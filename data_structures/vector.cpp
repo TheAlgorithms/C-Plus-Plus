@@ -295,7 +295,7 @@ class Vector {
     }
 
     /**
-     * @brief remove all elements from the vector
+     * @brief Remove all elements from the vector
      */
     void clear() noexcept {
         for (std::size_t ind = 0; ind < size; ind++) {
@@ -315,7 +315,7 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return reference to the value from internal_array
      */
     [[nodiscard]] T& operator[](const std::size_t ind) {
         if (ind >= size) {
@@ -328,7 +328,7 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return const reference to the value from internal_array
      */
     [[nodiscard]] const T& operator[](const std::size_t ind) const {
         if (ind >= size) {
@@ -341,7 +341,7 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return reference to the value from internal_array
      */
     [[nodiscard]] T& at(const std::size_t ind) {
         if (ind >= size) {
@@ -354,7 +354,7 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return const reference to the value from internal_array
      */
     [[nodiscard]] const T& at(std::size_t ind) const {
         if (ind >= size) {
@@ -389,8 +389,8 @@ class Vector {
     }
 
     /**
-     * @brief Reference to the first element
-     * @return reference to the first element of the Vector
+     * @brief Const reference to the first element
+     * @return const reference to the first element of the Vector
      */
     [[nodiscard]] const T& front() const {
         if (size == 0) {
@@ -408,10 +408,32 @@ class Vector {
 
     /**
      * @brief Pointer to internal_array
-     * @return pointer to the internal array of the Vector
+     * @return pointer to the const internal array of the Vector
      */
     [[nodiscard]] const T* data() const noexcept {
         return internal_array.get();
+    }
+
+     /**
+      * @brief Reference to the last element
+      * @return reference to the last element of the Vector
+      */
+    [[nodiscard]] T& back() { 
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+        return internal_array[size - 1];
+    }
+
+    /**
+     * @brief const reference to the last element
+     * @return const reference to the last element of the Vector
+     */
+    [[nodiscard]] const T& back() const {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+        return internal_array[size - 1];
     }
 };
 }  // namespace data_structures
@@ -561,6 +583,11 @@ static void test_string() {
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
+
+    assert(v7.back() == "go");
+    v7.back() = "1111111111111111111";
+    assert(v7.back() != "go");
+    assert(v7.back() == "1111111111111111111");
 }
 
 /**
