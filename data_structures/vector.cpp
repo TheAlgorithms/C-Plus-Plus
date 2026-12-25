@@ -317,14 +317,18 @@ class Vector {
      * @param ind is index for internal_array
      * @return reference to the value from internal_array
      */
-    [[nodiscard]] T& operator[](const std::size_t ind) { return internal_array[ind]; }
+    [[nodiscard]] T& operator[](const std::size_t ind) {
+        return internal_array[ind];
+    }
 
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
      * @return const reference to the value from internal_array
      */
-    [[nodiscard]] const T& operator[](const std::size_t ind) const { return internal_array[ind]; }
+    [[nodiscard]] const T& operator[](const std::size_t ind) const {
+        return internal_array[ind];
+    }
 
     /**
      * @brief Access element by index
@@ -583,8 +587,6 @@ static void test_string() {
     v7.back() = "1111111111111111111";
     assert(v7.back() != "go");
     assert(v7.back() == "1111111111111111111");
-
-
 }
 
 /**
