@@ -120,8 +120,11 @@ bool abbreviation(const std::string &str, const std::string &result) {
     std::vector<std::vector<bool>> memo(
         str.size() + 1, std::vector<bool>(result.size() + 1, false));
 
-    for (uint32_t i = 0; i <= str.size(); ++i) {
-        memo[i][0] = true;
+    // An empty result is reachable only if every letter so far is lowercase,
+    // because uppercase letters can't be removed.
+    memo[0][0] = true;
+    for (uint32_t i = 1; i <= str.size(); ++i) {
+        memo[i][0] = memo[i - 1][0] && str[i - 1] >= 'a' && str[i - 1] <= 'z';
     }
     for (uint32_t i = 1; i <= result.size(); ++i) {
         memo[0][i] = false;
@@ -183,6 +186,20 @@ static void test() {
     assert(dynamic_programming::abbreviation::abbreviation_recursion(
                &memo, &visited, s, t) == true);
     assert(dynamic_programming::abbreviation::abbreviation(s, t) == true);
+
+    // An uppercase letter before the result can't be removed
+    s = "AB";
+    t = "B";
+    memo = std::vector<std::vector<bool>>(
+        s.size() + 1, std::vector<bool>(t.size() + 1, false));
+
+    visited = std::vector<std::vector<bool>>(
+        s.size() + 1, std::vector<bool>(t.size() + 1, false));
+
+    assert(dynamic_programming::abbreviation::abbreviation_recursion(
+               &memo, &visited, s, t) == false);
+    assert(dynamic_programming::abbreviation::abbreviation(s, t) == false);
+    assert(dynamic_programming::abbreviation::abbreviation("aB", "B") == true);
 }
 
 /**
