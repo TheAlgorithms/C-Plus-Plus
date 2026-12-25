@@ -414,11 +414,11 @@ class Vector {
         return internal_array.get();
     }
 
-     /**
-      * @brief Reference to the last element
-      * @return reference to the last element of the Vector
-      */
-    [[nodiscard]] T& back() { 
+    /**
+     * @brief Reference to the last element
+     * @return reference to the last element of the Vector
+     */
+    [[nodiscard]] T& back() {
         if (size == 0) {
             throw std::out_of_range("Vector is empty!");
         }
