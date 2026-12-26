@@ -6,61 +6,48 @@
  * @see fibonacci_large.cpp, fibonacci_fast.cpp, fibonacci.cpp
  */
 
+#include <algorithm>
 #include <cassert>
 #include <cstdint>
 #include <iostream>
 #include <string>
 
+namespace math {
 /**
- * function to add two string numbers
- * \param [in] a first number in string to add
- * \param [in] b second number in string to add
- * \returns sum as a std::string
+ * @brief Add nonnegative integers one decimal digit at a time.
+ * @param a First decimal string.
+ * @param b Second decimal string.
+ * @return The sum without leading zeros.
  */
-std::string add(std::string a, std::string b) {
-    std::string temp = "";
-
-    // carry flag
+std::string add(const std::string &a, const std::string &b) {
+    auto i = a.size();
+    auto j = b.size();
     int carry = 0;
-
-    // fills up with zeros
-    while (a.length() < b.length()) {
-        a = "0" + a;
-    }
-
-    // fills up with zeros
-    while (b.length() < a.length()) {
-        b = "0" + b;
-    }
-
-    // adds the numbers a and b
-    for (auto i = a.size(); i > 0;) {
-        --i;
-        char val = static_cast<char>(a[i] + (b[i] - '0') + carry);
-        if (val > '9') {
-            carry = 1;
-            val -= 10;
-        } else {
-            carry = 0;
+    std::string digits;
+    // Append the least significant digits first to avoid shifting the sum.
+    while (i > 0 || j > 0 || carry != 0) {
+        int sum = carry;
+        if (i > 0) {
+            sum += a[--i] - '0';
         }
-        temp = val + temp;
+        if (j > 0) {
+            sum += b[--j] - '0';
+        }
+        digits.push_back(static_cast<char>('0' + sum % 10));
+        carry = sum / 10;
     }
 
-    // processes the carry flag
-    if (carry == 1) {
-        temp = "1" + temp;
+    while (digits.size() > 1 && digits.back() == '0') {
+        digits.pop_back();
     }
-
-    // removes leading zeros.
-    while (temp[0] == '0' && temp.length() > 1) {
-        temp = temp.substr(1);
-    }
-
-    return temp;
+    std::reverse(digits.begin(), digits.end());
+    return digits.empty() ? "0" : digits;
 }
 
-/** Fibonacci iterator
- * \param [in] n n^th Fibonacci number
+/**
+ * @brief Compute a Fibonacci number by adding decimal strings.
+ * @param n Zero-based index, with F(0) = 0 and F(1) = 1.
+ * @return The decimal representation of F(n).
  */
 std::string fib_Accurate(uint64_t n) {
     std::string tmp = "";
@@ -73,27 +60,29 @@ std::string fib_Accurate(uint64_t n) {
     }
     return fibMinus2;
 }
+}  // namespace math
 
 /** @brief Check carries, initial values and a term beyond 64 bits. */
 static void test() {
-    assert(add("999", "1") == "1000");
-    assert(add("0", "000") == "0");
-    assert(fib_Accurate(0) == "0");
-    assert(fib_Accurate(1) == "1");
-    assert(fib_Accurate(10) == "55");
-    assert(fib_Accurate(100) == "354224848179261915075");
+    assert(math::add("1", "0099") == "100");
+    assert(math::add("999", "1") == "1000");
+    assert(math::add("0", "000") == "0");
+    assert(math::fib_Accurate(0) == "0");
+    assert(math::fib_Accurate(1) == "1");
+    assert(math::fib_Accurate(10) == "55");
+    assert(math::fib_Accurate(100) == "354224848179261915075");
 }
 
 /** @brief Print the requested Fibonacci number. */
 int main() {
     test();
     int n = 0;
-    std::cout << "Enter whatever number N you want to find the fibonacci of\n";
+    std::cout << "Enter a nonnegative Fibonacci index\n";
     if (!(std::cin >> n) || n < 0) {
         return 1;
     }
-    std::cout << n << " th Fibonacci is \n";
-    std::cout << fib_Accurate(n);
+    std::cout << "F(" << n << ") = ";
+    std::cout << math::fib_Accurate(n);
 
     return 0;
 }
