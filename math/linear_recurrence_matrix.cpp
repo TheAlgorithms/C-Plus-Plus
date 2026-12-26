@@ -19,6 +19,7 @@
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
 #include <cassert>  /// for assert
+#include <cstddef>
 #include <cstdint>
 #include <iostream>  /// for IO operations
 #include <vector>    /// for std::vector STL
@@ -27,14 +28,14 @@
  * @namespace math
  * @brief Mathematical algorithms
  */
-namespace math {
+
 /**
- * @namespace linear_recurrence_matrix
+ * @namespace math::linear_recurrence_matrix
  * @brief Functions for [Linear Recurrence
  * Matrix](https://www.hackerearth.com/practice/notes/matrix-exponentiation-1/)
  * implementation.
  */
-namespace linear_recurrence_matrix {
+namespace math::linear_recurrence_matrix {
 /**
  * @brief Implementation of matrix multiplication
  * @details Multiplies matrix A and B, given total columns in A are equal to
@@ -43,6 +44,7 @@ namespace linear_recurrence_matrix {
  * long long int
  * @param _mat_a first matrix of size n * m
  * @param _mat_b second matrix of size m * k
+ * @param mod Positive modulus applied to matrix products.
  * @returns `_mat_c` resultant matrix of size n * k
  * Complexity: `O(n*m*k)`
  * @note The complexity in this case will be O(n^3) due to the nature of the
@@ -99,6 +101,7 @@ bool is_zero_matrix(const std::vector<std::vector<T>>& _mat) {
  * long long int
  * @param _mat matrix for exponentiation
  * @param power the exponent value
+ * @param mod Positive modulus applied to matrix products.
  * @returns the matrix _mat to the power `power (_mat^power)`
  */
 template <typename T = int64_t>
@@ -145,9 +148,9 @@ std::vector<std::vector<T>> matrix_exponentiation(
  * defined for some n (e.g., for fibonacci, `f(0)` and `f(1)` are defined, and
  * `f(n)` where `n > 1` is evaluated on previous two values)
  * @param nth_term the nth term of recurrence relation
- * @param leading_constant Set for a state starting with a constant.
- * @param cumulative_sum Set for a state ending in a running sum. The preceding
- * entries are the initial terms, starting at index zero.
+ * @param constant_or_sum_included True for a leading constant or a trailing
+ * running sum. A leading constant is copied by the first column (1, 0, ...).
+ * In the sum examples the first column shifts the next term into place.
  * @returns the nth term of the recurrence relation in `O(k^3. log(n))`, where k
  * is number of rows and columns in `_mat` and `n` is the value of `nth_term`
  * For a cumulative sum, the result includes the term at nth_term.
@@ -156,23 +159,30 @@ template <typename T = int64_t>
 T get_nth_term_of_recurrence_series(
     const std::vector<std::vector<T>>& _mat,
     const std::vector<std::vector<T>>& _base_cases, uint64_t nth_term,
-    bool leading_constant = false, bool cumulative_sum = false) {
+    bool constant_or_sum_included = false) {
     assert(!_base_cases.empty());
     const auto& initial = _base_cases.back();
     assert(_mat.size() == initial.size());
-    assert(!(leading_constant && cumulative_sum));
-    const bool extra_entry = leading_constant || cumulative_sum;
-    assert(initial.size() > static_cast<uint64_t>(extra_entry));
-    const auto order = initial.size() - extra_entry;
+    assert(initial.size() > static_cast<uint64_t>(constant_or_sum_included));
+    const auto order = initial.size() - constant_or_sum_included;
     if (nth_term < order) {
-        if (cumulative_sum) {
+        if (!constant_or_sum_included) {
+            return initial[nth_term];
+        }
+        // Row vectors multiply the transition matrix on the right.
+        // A unit first column preserves the leading constant at every step.
+        bool leading_constant = _mat.front().front() == 1;
+        for (std::size_t row = 1; row < _mat.size(); ++row) {
+            leading_constant = leading_constant && _mat[row].front() == 0;
+        }
+        if (!leading_constant) {
             T sum = 0;
             for (uint64_t i = 0; i <= nth_term; ++i) {
                 sum += initial[i];
             }
             return sum;
         }
-        return initial[nth_term + leading_constant];
+        return initial[nth_term + 1];
     } else {
         // The initial state ends at term order - 1.
         std::vector<std::vector<T>> _res_matrix =
@@ -188,8 +198,7 @@ T get_nth_term_of_recurrence_series(
         return _res.back().back();
     }
 }
-}  // namespace linear_recurrence_matrix
-}  // namespace math
+}  // namespace math::linear_recurrence_matrix
 
 /**
  * @brief Self test-implementations
@@ -329,15 +338,13 @@ static void test() {
                                           {0, 1, 1}};  // `f0 = 0, f1 = 1`
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               sum_fibo_recurrence, sum_fibo_base_case, 0, false, true) == 0LL);
+               sum_fibo_recurrence, sum_fibo_base_case, 0, true) == 0LL);
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               sum_fibo_recurrence, sum_fibo_base_case, 1, false, true) == 1LL);
+               sum_fibo_recurrence, sum_fibo_base_case, 1, true) == 1LL);
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               sum_fibo_recurrence, sum_fibo_base_case, 13, false, true) ==
-           609LL);
+               sum_fibo_recurrence, sum_fibo_base_case, 13, true) == 609LL);
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               sum_fibo_recurrence, sum_fibo_base_case, 16, false, true) ==
-           2583LL);
+               sum_fibo_recurrence, sum_fibo_base_case, 16, true) == 2583LL);
     /*
      * Example 6: [Tribonacci sum series](https://oeis.org/A000073)
      *                               [0   0   1   1]
@@ -373,9 +380,13 @@ static void test() {
     // `f0 = 0, f1 = 0, f2 = 1, s = 1`
 
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               tribonacci_sum, trib_sum_base_case, 18, false, true) == 23249LL);
+               tribonacci_sum, trib_sum_base_case, 1, true) == 0LL);
     assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
-               tribonacci_sum, trib_sum_base_case, 19, false, true) == 42762LL);
+               tribonacci_sum, trib_sum_base_case, 2, true) == 1LL);
+    assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
+               tribonacci_sum, trib_sum_base_case, 18, true) == 23249LL);
+    assert(math::linear_recurrence_matrix::get_nth_term_of_recurrence_series(
+               tribonacci_sum, trib_sum_base_case, 19, true) == 42762LL);
 }
 
 /**
