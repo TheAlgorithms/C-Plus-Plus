@@ -10,6 +10,7 @@
 #include <iostream>
 #include <stdexcept>
 
+namespace math {
 /**
  * @brief Compute the GCD using the identity gcd(a, b) = gcd(b, a % b).
  * @param num1 First positive integer.
@@ -29,23 +30,24 @@ int gcd(int num1, int num2) {
     }
     return num1;
 }
+}  // namespace math
 
 /** @brief Check valid pairs and both argument positions for domain errors. */
 static void test() {
-    assert(gcd(120, 7) == 1);
-    assert(gcd(312, 221) == 13);
-    assert(gcd(221, 312) == 13);
-    assert(gcd(9, 9) == 9);
-    assert(gcd(1000000000, 2) == 2);
+    assert(math::gcd(120, 7) == 1);
+    assert(math::gcd(312, 221) == 13);
+    assert(math::gcd(221, 312) == 13);
+    assert(math::gcd(9, 9) == 9);
+    assert(math::gcd(1000000000, 2) == 2);
     for (int invalid : {-1, 0}) {
         try {
-            gcd(invalid, 5);
+            math::gcd(invalid, 5);
             assert(false);
         } catch (const std::domain_error &) {
             // Expected for a nonpositive first argument.
         }
         try {
-            gcd(5, invalid);
+            math::gcd(5, invalid);
             assert(false);
         } catch (const std::domain_error &) {
             // Expected for a nonpositive second argument.
@@ -54,18 +56,13 @@ static void test() {
 }
 
 /**
- * Main function
+ * @brief Run the tests and print example greatest common divisors.
  */
 int main() {
     test();
-    std::cout << "gcd of 120,7 is " << (gcd(120, 7)) << std::endl;
-    try {
-        std::cout << "gcd of -120,10 is " << gcd(-120, 10) << std::endl;
-    } catch (const std::domain_error &e) {
-        std::cout << "Error handling was successful" << std::endl;
-    }
-    std::cout << "gcd of 312,221 is " << (gcd(312, 221)) << std::endl;
-    std::cout << "gcd of 289,204 is " << (gcd(289, 204)) << std::endl;
+    std::cout << "gcd of 120,7 is " << (math::gcd(120, 7)) << '\n';
+    std::cout << "gcd of 312,221 is " << (math::gcd(312, 221)) << '\n';
+    std::cout << "gcd of 289,204 is " << (math::gcd(289, 204)) << '\n';
 
     return 0;
 }
