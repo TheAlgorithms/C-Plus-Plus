@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file
  * @brief Basic implementation of a dynamic array
  * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core
@@ -536,6 +536,23 @@ static void test_int() {
     assert(v8.front() == 1);
     assert(v8.back() == 7);
     assert(v8.data() != nullptr);
+
+    data_structures::Vector<int> v9;
+    assert(v9.data() != nullptr);
+    try {
+        assert(v9.front());
+        assert(false);
+    }
+    catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
+
+    try {
+        assert(v9.back());
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
 }
 
 /**
