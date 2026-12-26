@@ -1,81 +1,105 @@
-// C++ program to implement gravity/bead sort
-// Fixed version: Added negative/null pointer validation, using 64-bit size calculation, 
-// replaced raw pointers with containers, and added parentheses to macros.
-#include <cstdio>
+/**
+ * @file bead_sort.cpp
+ * @brief Implementation of bead sort algorithm.
+ */
+
+#include <algorithm>
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
 #include <vector>
 
-#define BEAD(i, j) beads[(i) * max + (j)]
+namespace sorting {
 
-// function to perform the above algorithm
-// Returns false if the input is not supported by the algorithm (empty array, negative elements, or excessive memory required)
-bool beadSort(int *a, int len) {
-    if (a == nullptr || len <= 0)
-        return false;
-
-    // Bead sort only works for non-negative integers, negative numbers must be explicitly rejected
-    for (int i = 0; i < len; i++)
-        if (a[i] < 0)
-            return false;
-
-    // Find the maximum element
-    int max = a[0];
-    for (int i = 1; i < len; i++)
-        if (a[i] > max)
-            max = a[i];
-
-    if (max == 0)
-        return true;  // All elements are 0, array is already sorted
-
-    // Use 64-bit calculation to prevent max * len overflow, and limit memory requests
-    long long need = static_cast<long long>(max) * len;
-    if (need > 100000000LL)
-        return false;
-
-    // RAII container, automatically releases memory on exception paths
-    std::vector<unsigned char> beads(static_cast<size_t>(need), 0);
-
-    // mark the beads
-    for (int i = 0; i < len; i++)
-        for (int j = 0; j < a[i]; j++) BEAD(i, j) = 1;
-
-    for (int j = 0; j < max; j++) {
-        // count how many beads are on each post
-        int sum = 0;
-        for (int i = 0; i < len; i++) {
-            sum += BEAD(i, j);
-            BEAD(i, j) = 0;
-        }
-
-        // Move beads down
-        for (int i = len - sum; i < len; i++) BEAD(i, j) = 1;
+/**
+ * @brief Sorts a vector of non-negative integers using bead sort.
+ * @param arr The input vector to sort.
+ * @throws std::invalid_argument If any element is negative.
+ * @note Bead sort requires non-negative integers.
+ */
+void bead_sort(std::vector<int> &arr) {
+    if (arr.empty()) {
+        return;
     }
 
-    // Put sorted values in array using beads
-    for (int i = 0; i < len; i++) {
-        int j;
-        for (j = 0; j < max && BEAD(i, j); j++) {
+    int max = arr[0];
+    for (int value : arr) {
+        if (value < 0) {
+            throw std::invalid_argument("bead_sort only supports non-negative integers");
         }
-
-        a[i] = j;
+        if (value > max) {
+            max = value;
+        }
     }
-    return true;
+
+    if (max == 0) {
+        return;
+    }
+
+    const std::size_t size = arr.size();
+    const std::size_t need = static_cast<std::size_t>(max) * size;
+
+    // Prevent excessive memory allocation.
+    if (need > 100000000ULL) {
+        throw std::length_error("bead_sort input size is too large");
+    }
+
+    std::vector<unsigned char> beads(need, 0);
+
+    for (std::size_t i = 0; i < size; ++i) {
+        for (int j = 0; j < arr[i]; ++j) {
+            beads[i * static_cast<std::size_t>(max) + static_cast<std::size_t>(j)] = 1;
+        }
+    }
+
+    for (int j = 0; j < max; ++j) {
+        std::size_t sum = 0;
+        for (std::size_t i = 0; i < size; ++i) {
+            sum += beads[i * static_cast<std::size_t>(max) + static_cast<std::size_t>(j)];
+            beads[i * static_cast<std::size_t>(max) + static_cast<std::size_t>(j)] = 0;
+        }
+        for (std::size_t i = size - sum; i < size; ++i) {
+            beads[i * static_cast<std::size_t>(max) + static_cast<std::size_t>(j)] = 1;
+        }
+    }
+
+    for (std::size_t i = 0; i < size; ++i) {
+        int j = 0;
+        while (j < max &&
+               beads[i * static_cast<std::size_t>(max) + static_cast<std::size_t>(j)]) {
+            ++j;
+        }
+        arr[i] = j;
+    }
 }
 
-// driver function to test the algorithm
+}  // namespace sorting
+
+void test() {
+    std::vector<int> arr1 = {5, 3, 1, 7, 4, 1, 1, 20};
+    sorting::bead_sort(arr1);
+    assert((arr1 == std::vector<int>{1, 1, 1, 3, 4, 5, 7, 20}));
+
+    std::vector<int> arr2 = {0, 0, 0};
+    sorting::bead_sort(arr2);
+    assert((arr2 == std::vector<int>{0, 0, 0}));
+
+    std::vector<int> arr3;
+    sorting::bead_sort(arr3);
+    assert(arr3.empty());
+
+    std::vector<int> arr4 = {-1, 2, 3};
+    bool threw = false;
+    try {
+        sorting::bead_sort(arr4);
+    } catch (const std::invalid_argument &) {
+        threw = true;
+    }
+    assert(threw);
+}
+
 int main() {
-    int a[] = {5, 3, 1, 7, 4, 1, 1, 20};
-    int len = sizeof(a) / sizeof(a[0]);
-
-    if (beadSort(a, len))
-        for (int i = 0; i < len; i++) printf("%d ", a[i]);
-    else
-        printf("Invalid input: bead sort only accepts non-negative integers");
-    printf("\n");
-
-    // Negative number test case: old code silently changed -3 to 0 and might throw bad_alloc
-    int b[] = {-3, 5, 1};
-    if (!beadSort(b, sizeof(b) / sizeof(b[0])))
-        printf("Negative input rejected, no incorrect results produced\n");
-
+    test();
     return 0;
 }
