@@ -1,6 +1,7 @@
 /**
  * @file
- * @brief Get list of prime numbers
+ * @brief List primes with a [linear
+ * sieve](https://cp-algorithms.com/algebra/prime-sieve-linear.html).
  * @see primes_up_to_billion.cpp sieve_of_eratosthenes.cpp
  */
 #include <cassert>
@@ -8,6 +9,7 @@
 #include <iostream>
 #include <vector>
 
+namespace math {
 /**
  * @brief Generate primes with a linear sieve.
  * @details Stop at the first prime dividing i so each composite is marked
@@ -34,15 +36,16 @@ std::vector<int> primes(std::size_t max) {
     }
     return res;
 }
+}  // namespace math
 
 /** @brief Check inclusive bounds, prime squares and composite numbers. */
 static void test() {
-    assert(primes(0).empty());
-    assert(primes(1).empty());
-    assert(primes(2) == std::vector<int>{2});
+    assert(math::primes(0).empty());
+    assert(math::primes(1).empty());
+    assert(math::primes(2) == std::vector<int>{2});
     const std::vector<int> expected = {2, 3, 5, 7, 11, 13, 17, 19, 23};
-    assert(primes(23) == expected);
-    assert(primes(25) == expected);
+    assert(math::primes(23) == expected);
+    assert(math::primes(25) == expected);
 }
 
 /** @brief Print the primes up to a nonnegative input. */
@@ -53,7 +56,9 @@ int main() {
     if (!(std::cin >> n) || n < 0) {
         return 1;
     }
-    std::vector<int> ans = primes(n);
-    for (int p : ans) std::cout << p << ' ';
-    std::cout << std::endl;
+    std::vector<int> ans = math::primes(n);
+    for (int p : ans) {
+        std::cout << p << ' ';
+    }
+    std::cout << '\n';
 }
