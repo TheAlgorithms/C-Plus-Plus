@@ -1,16 +1,30 @@
 /**
  * @file
- * @brief Compute factorials with arbitrary-precision integers.
+ * @brief Compute [factorials](https://en.wikipedia.org/wiki/Factorial) with
+ * arbitrary-precision integers.
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see factorial.cpp
  */
 #include <cassert>
-#include <cstdlib>
+#include <charconv>
 #include <ctime>
 #include <iostream>
+#include <string>
+#include <string_view>
 
 #include "./large_number.h"
+
+namespace math {
+/** @brief Accept only a complete nonnegative decimal integer in range. */
+static bool parse_input(std::string_view text, unsigned int &value) {
+    if (text.empty()) {
+        return false;
+    }
+    const auto *end = text.data() + text.size();
+    const auto result = std::from_chars(text.data(), end, value);
+    return result.ec == std::errc{} && result.ptr == end;
+}
 
 /**
  * @brief Multiply consecutive factors using decimal digits.
@@ -25,8 +39,19 @@ large_number factorial(unsigned int n) {
     return result;
 }
 
+}  // namespace math
+
 /** @brief Check both base cases and a result with 158 decimal digits. */
 static void test() {
+    using math::factorial;
+    unsigned int value = 0;
+    assert(math::parse_input("0", value) && value == 0);
+    assert(math::parse_input("12", value) && value == 12);
+    assert(!math::parse_input("", value));
+    assert(!math::parse_input("abc", value));
+    assert(!math::parse_input("5bad", value));
+    assert(!math::parse_input("-1", value));
+    assert(!math::parse_input("18446744073709551616", value));
     assert(factorial(0) == large_number(1));
     assert(factorial(1) == large_number(1));
     assert(factorial(10) == large_number(3628800));
@@ -41,29 +66,29 @@ static void test() {
  */
 int main(int argc, char *argv[]) {
     test();
-    int number = 0;
-
-    if (argc == 2) {
-        number = atoi(argv[1]);
-    } else {
-        std::cout << "Enter the value of n(n starts from 0 ): ";
-        std::cin >> number;
+    std::string input;
+    if (argc == 1) {
+        std::cout << "Enter a nonnegative factorial argument: ";
+        std::cin >> input;
+    } else if (argc == 2) {
+        input = argv[1];
     }
-
-    if (!std::cin || number < 0) {
+    unsigned int number = 0;
+    if (!math::parse_input(input, number)) {
+        std::cerr << "Expected one nonnegative integer.\n";
         return 1;
     }
 
     std::clock_t start_time = std::clock();
-    large_number result = factorial(number);
+    large_number result = math::factorial(number);
     std::clock_t end_time = std::clock();
     double time_taken =
         static_cast<double>(end_time - start_time) / CLOCKS_PER_SEC;
 
-    std::cout << number << "! = " << result << std::endl
-              << "Number of digits: " << result.num_digits() << std::endl
+    std::cout << number << "! = " << result << '\n'
+              << "Number of digits: " << result.num_digits() << '\n'
               << "Time taken: " << std::scientific << time_taken << " s"
-              << std::endl;
+              << '\n';
 
     result.test();
 
