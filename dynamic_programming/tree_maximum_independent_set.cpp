@@ -7,6 +7,7 @@
  * Given an undirected tree with vertex weights, finds the maximum total weight
  * of a subset of vertices such that no two selected vertices share an edge.
  * Runs in O(V) time and O(V) space using iterative post-order traversal.
+ * @author [samissue-He](https://github.com/samissue-He)
  */
 
 #include <algorithm>  /// for std::max
@@ -124,6 +125,18 @@ static void tests() {
     // Optimal set: {0, 3, 4, 5, 6} -> 1 + 2 + 4 + 6 + 2 = 15
     assert(max_weight_independent_set(weights, edges) == 15);
 
+    // Mixed negative and positive weights: 0(-5) - 1(4) - 2(-3) - 3(7)
+    // Optimal set: {1, 3} -> 4 + 7 = 11
+    assert(max_weight_independent_set({-5, 4, -3, 7},
+                                      {{0, 1}, {1, 2}, {2, 3}}) == 11);
+    // Star with negative center and one negative leaf: pick only positive leaves
+    assert(max_weight_independent_set({-10, 3, -2, 5},
+                                      {{0, 1}, {0, 2}, {0, 3}}) == 8);
+
+    // All-negative weights: empty set is optimal -> 0
+    assert(max_weight_independent_set({-4, -2, -7}, {{0, 1}, {1, 2}}) == 0);
+    assert(max_weight_independent_set({-5}, {}) == 0);
+
     // Disconnected graph should throw
     bool threw_disconnected = false;
     try {
@@ -132,6 +145,24 @@ static void tests() {
         threw_disconnected = true;
     }
     assert(threw_disconnected);
+
+    // Wrong edge count should throw
+    bool threw_wrong_edge_count = false;
+    try {
+        (void)max_weight_independent_set({1, 2, 3}, {{0, 1}});
+    } catch (const std::invalid_argument&) {
+        threw_wrong_edge_count = true;
+    }
+    assert(threw_wrong_edge_count);
+
+    // Self-loop should throw
+    bool threw_self_loop = false;
+    try {
+        (void)max_weight_independent_set({1, 2}, {{0, 0}});
+    } catch (const std::invalid_argument&) {
+        threw_self_loop = true;
+    }
+    assert(threw_self_loop);
 
     std::cout << "All tests have successfully passed!\n";
 }
