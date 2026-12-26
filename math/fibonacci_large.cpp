@@ -11,31 +11,46 @@
  * @see fibonacci.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
+#include <cassert>
 #include <cinttypes>
+#include <cstdlib>
 #include <ctime>
 #include <iostream>
 
 #include "./large_number.h"
 
-/** Compute fibonacci numbers using the relation
- * \f[f(n)=f(n-1)+f(n-2)\f]
- * and returns the result as a large_number type.
+/**
+ * @brief Compute F(n) by keeping the last two terms of the sequence.
+ * @param n Zero-based index, with F(0) = 0 and F(1) = 1.
+ * @return The exact Fibonacci number as a large_number.
  */
 large_number fib(uint64_t n) {
-    large_number f0(1);
-    large_number f1(1);
-
-    do {
-        large_number f2 = f1;
-        f1 += f0;
-        f0 = f2;
-        n--;
-    } while (n > 2);  // since we start from 2
-
-    return f1;
+    if (n == 0) {
+        return large_number(0);
+    }
+    large_number previous(0);
+    large_number current(1);
+    for (uint64_t i = 1; i < n; ++i) {
+        large_number next = current;
+        next += previous;
+        previous = current;
+        current = next;
+    }
+    return current;
 }
 
+/** @brief Check initial terms and a result larger than a 64-bit integer. */
+static void test() {
+    assert(fib(0) == large_number(0));
+    assert(fib(1) == large_number(1));
+    assert(fib(2) == large_number(1));
+    assert(fib(3) == large_number(2));
+    assert(fib(100) == large_number("354224848179261915075"));
+}
+
+/** @brief Print a Fibonacci number and verify the 5000th term. */
 int main(int argc, char *argv[]) {
+    test();
     uint64_t N;
     if (argc == 2) {
         N = strtoull(argv[1], NULL, 10);
