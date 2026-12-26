@@ -1,23 +1,33 @@
 /**
  * @file
- * @brief Computes N^th Fibonacci number given as
- * input argument. Uses custom build arbitrary integers library
- * to perform additions and other operations.
- *
- * Took 0.608246 seconds to compute 50,000^th Fibonacci
- * number that contains 10450 digits!
+ * @brief Compute a [Fibonacci
+ * number](https://en.wikipedia.org/wiki/Fibonacci_sequence) using
+ * arbitrary-precision integers.
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see fibonacci.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
 #include <cassert>
+#include <charconv>
 #include <cinttypes>
-#include <cstdlib>
 #include <ctime>
 #include <iostream>
+#include <string>
+#include <string_view>
 
 #include "./large_number.h"
+
+namespace math {
+/** @brief Accept only a complete nonnegative decimal integer in range. */
+static bool parse_input(std::string_view text, uint64_t &value) {
+    if (text.empty()) {
+        return false;
+    }
+    const auto *end = text.data() + text.size();
+    const auto result = std::from_chars(text.data(), end, value);
+    return result.ec == std::errc{} && result.ptr == end;
+}
 
 /**
  * @brief Compute F(n) by keeping the last two terms of the sequence.
@@ -39,8 +49,19 @@ large_number fib(uint64_t n) {
     return current;
 }
 
+}  // namespace math
+
 /** @brief Check initial terms and a result larger than a 64-bit integer. */
 static void test() {
+    using math::fib;
+    uint64_t value = 0;
+    assert(math::parse_input("0", value) && value == 0);
+    assert(math::parse_input("12", value) && value == 12);
+    assert(!math::parse_input("", value));
+    assert(!math::parse_input("abc", value));
+    assert(!math::parse_input("5bad", value));
+    assert(!math::parse_input("-1", value));
+    assert(!math::parse_input("18446744073709551616", value));
     assert(fib(0) == large_number(0));
     assert(fib(1) == large_number(1));
     assert(fib(2) == large_number(1));
@@ -51,28 +72,33 @@ static void test() {
 /** @brief Print a Fibonacci number and verify the 5000th term. */
 int main(int argc, char *argv[]) {
     test();
-    uint64_t N;
-    if (argc == 2) {
-        N = strtoull(argv[1], NULL, 10);
-    } else {
-        std::cout << "Enter N: ";
-        std::cin >> N;
+    std::string input;
+    if (argc == 1) {
+        std::cout << "Enter a nonnegative Fibonacci index: ";
+        std::cin >> input;
+    } else if (argc == 2) {
+        input = argv[1];
+    }
+    uint64_t N = 0;
+    if (!math::parse_input(input, N)) {
+        std::cerr << "Expected one nonnegative integer.\n";
+        return 1;
     }
 
     clock_t start_time = std::clock();
-    large_number result = fib(N);
+    large_number result = math::fib(N);
     clock_t end_time = std::clock();
     double time_taken = static_cast<double>(end_time - start_time) /
                         static_cast<double>(CLOCKS_PER_SEC);
 
-    std::cout << std::endl
-              << N << "^th Fibonacci number: " << result << std::endl
-              << "Number of digits: " << result.num_digits() << std::endl
+    std::cout << '\n'
+              << N << "^th Fibonacci number: " << result << '\n'
+              << "Number of digits: " << result.num_digits() << '\n'
               << "Time taken: " << std::scientific << time_taken << " s"
-              << std::endl;
+              << '\n';
 
     N = 5000;
-    if (fib(N) ==
+    if (math::fib(N) ==
         large_number(
             "387896845438832563370191630832590531208212771464624510616059721489"
             "555013904403709701082291646221066947929345285888297381348310200895"
@@ -89,12 +115,12 @@ int main(int argc, char *argv[]) {
             "898415520985443248659407979357131684169286803954530954538869811466"
             "508206686289742063932343848846524098874239587380197699382031717420"
             "893226546887936400263079778005875912967138963421425257911687275560"
-            "0360311370547754724604639987588046985178408674382863125"))
-        std::cout << "Test for " << N << "^th Fibonacci number passed!"
-                  << std::endl;
-    else
-        std::cerr << "Test for " << N << "^th Fibonacci number failed!"
-                  << std::endl;
+            "0360311370547754724604639987588046985178408674382863125")) {
+        std::cout << "Test for " << N << "^th Fibonacci number passed!" << '\n';
+    } else {
+        std::cerr << "Fibonacci test failed at index " << N << '\n';
+        return 1;
+    }
 
     return 0;
 }
