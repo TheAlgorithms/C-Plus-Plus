@@ -7,6 +7,7 @@
  * tokens so that similar inputs produce hashes with small Hamming distance.
  * Reference: Moses S. Charikar (2002), "Similarity estimation techniques from
  * rounding algorithms", STOC '02.
+ * @author [samissue-He](https://github.com/samissue-He)
  */
 
 #include <array>      /// for std::array
@@ -75,6 +76,10 @@ std::uint64_t fnv1a_64(const std::string& token) {
 
 /**
  * @brief Compute the 64-bit SimHash fingerprint of weighted features.
+ * @details For each bit position i in [0, 64), accumulates +weight if bit i of
+ * the token's 64-bit hash is 1 and -weight otherwise. Bit i of the resulting
+ * fingerprint is set to 1 if the accumulated weight is >= 0.0 (exact-zero ties
+ * break to 1) and 0 otherwise.
  * @param features pairs of (token, weight)
  * @return 64-bit SimHash fingerprint
  * @throws std::invalid_argument if features is empty
@@ -99,6 +104,7 @@ std::uint64_t compute_simhash(
 
     std::uint64_t fingerprint = 0;
     for (std::size_t bit = 0; bit < 64; ++bit) {
+        // Exact-zero ties (bit_weights[bit] == 0.0) break in favor of 1.
         if (bit_weights[bit] >= 0.0) {
             fingerprint |= (1ULL << bit);
         }
@@ -178,8 +184,17 @@ static void tests() {
         {"apple", 3.0}, {"banana", 1.0}};
     const std::uint64_t weighted_hash =
         hashing::simhash::compute_simhash(weighted_features);
+    const std::uint64_t unweighted_hash =
+        hashing::simhash::compute_simhash(
+            std::vector<std::string>{"apple", "banana"});
+    const std::uint64_t apple_only_hash =
+        hashing::simhash::compute_simhash(std::vector<std::string>{"apple"});
     assert(weighted_hash ==
            hashing::simhash::compute_simhash(weighted_features));
+    // Weighting "apple" by 3.0 dominates "banana" (1.0), changing the
+    // fingerprint relative to the unweighted tokens and matching "apple" alone.
+    assert(weighted_hash != unweighted_hash);
+    assert(weighted_hash == apple_only_hash);
 
     bool threw_on_empty = false;
     try {
