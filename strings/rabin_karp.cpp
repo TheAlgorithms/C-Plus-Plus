@@ -14,9 +14,11 @@
 #include <cstring>
 #endif
 
-/// Prime modulus for hash functions
+/// Prime modulus for hash functions, small enough that a hash times the base
+/// still fits in 64 bits
 constexpr uint32_t PRIME = 1000000007;
-/// Base of the polynomial hash
+/// Base of the polynomial hash, one byte, so every byte of a UTF-8 string is
+/// its own symbol
 constexpr uint32_t BASE = 256;
 
 namespace string_search {
@@ -26,8 +28,8 @@ namespace string_search {
  * \param[in] n length of substring to hash
  * \returns hash integer
  */
-int64_t create_hash(const std::string& s, int n) {
-    int64_t result = 0;
+uint64_t create_hash(const std::string& s, int n) {
+    uint64_t result = 0;
     for (int i = 0; i < n; ++i) {
         result = (result * BASE + static_cast<unsigned char>(s[i])) % PRIME;
     }
@@ -43,9 +45,9 @@ int64_t create_hash(const std::string& s, int n) {
  * \param[in] high_power BASE raised to (length of substring - 1), modulo PRIME
  * \returns new hash integer
  */
-int64_t recalculate_hash(const std::string& s, int old_index, int new_index,
-                         int64_t old_hash, int64_t high_power) {
-    int64_t new_hash =
+uint64_t recalculate_hash(const std::string& s, int old_index, int new_index,
+                          uint64_t old_hash, uint64_t high_power) {
+    uint64_t new_hash =
         (old_hash -
          static_cast<unsigned char>(s[old_index]) * high_power % PRIME +
          PRIME) %
@@ -90,12 +92,12 @@ int rabin_karp(const std::string& str, const std::string& pat) {
     if (pat.size() > str.size()) {
         return -1;
     }
-    int64_t high_power = 1;
+    uint64_t high_power = 1;
     for (size_t i = 1; i < pat.size(); ++i) {
         high_power = high_power * BASE % PRIME;
     }
-    int64_t pat_hash = create_hash(pat, pat.size());
-    int64_t str_hash = create_hash(str, pat.size());
+    uint64_t pat_hash = create_hash(pat, pat.size());
+    uint64_t str_hash = create_hash(str, pat.size());
     for (size_t i = 0; i <= str.size() - pat.size(); ++i) {
         if (pat_hash == str_hash &&
             check_if_equal(str, pat, i, i + pat.size() - 1, 0,
