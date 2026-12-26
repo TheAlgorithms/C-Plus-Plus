@@ -1,9 +1,9 @@
 /**
  * @file
- * @brief GCD using [extended Euclid's algorithm]
- * (https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm)
+ * @brief GCD using [extended Euclid's
+ * algorithm](https://en.wikipedia.org/wiki/Extended_Euclidean_algorithm)
  *
- * Finding coefficients of a and b ie x and y in  Bézout's identity
+ * Find coefficients x and y in the Bezout identity
  * \f[\text{gcd}(a, b) = a \times x + b \times y \f]
  * If the GCD is one, x is a multiplicative inverse of a modulo b.
  */
@@ -11,6 +11,7 @@
 #include <cstdint>
 #include <iostream>
 
+namespace math {
 /**
  * function to update the coefficients per iteration
  * \f[r_0,\,r = r,\, r_0 - \text{quotient}\times r\f]
@@ -76,15 +77,16 @@ void extendedEuclid(T A, T B, T *GCD, T2 *x, T2 *y) {
         *y = temp - static_cast<T2>(A / B) * (*y);
     }
 }
+}  // namespace math
 
 /** @brief Verify the GCD and Bezout identity for both implementations. */
 static void test() {
     const auto check = [](uint32_t a, uint32_t b, uint32_t expected) {
         uint32_t divisor = 0;
         int64_t x = 0, y = 0;
-        extendedEuclid(a, b, &divisor, &x, &y);
+        math::extendedEuclid(a, b, &divisor, &x, &y);
         assert(divisor == expected && a * x + b * y == divisor);
-        extendedEuclid_1(a, b, &divisor, &x, &y);
+        math::extendedEuclid_1(a, b, &divisor, &x, &y);
         assert(divisor == expected && a * x + b * y == divisor);
     };
     check(3, 7, 1);
@@ -99,14 +101,20 @@ static void test() {
 /// Main function
 int main() {
     test();
-    uint32_t a, b, gcd;
-    int64_t x, y;
-    if (!(std::cin >> a >> b)) {
+    int64_t first = 0, second = 0;
+    std::cout << "Enter two nonnegative 32-bit integers: ";
+    if (!(std::cin >> first >> second) || first < 0 || second < 0 ||
+        first > UINT32_MAX || second > UINT32_MAX) {
+        std::cerr << "Each input must be between 0 and 4294967295.\n";
         return 1;
     }
-    extendedEuclid(a, b, &gcd, &x, &y);
-    std::cout << gcd << " " << x << " " << y << std::endl;
-    extendedEuclid_1(a, b, &gcd, &x, &y);
-    std::cout << gcd << " " << x << " " << y << std::endl;
+    const auto a = static_cast<uint32_t>(first);
+    const auto b = static_cast<uint32_t>(second);
+    uint32_t gcd = 0;
+    int64_t x = 0, y = 0;
+    math::extendedEuclid(a, b, &gcd, &x, &y);
+    std::cout << gcd << " " << x << " " << y << '\n';
+    math::extendedEuclid_1(a, b, &gcd, &x, &y);
+    std::cout << gcd << " " << x << " " << y << '\n';
     return 0;
 }
