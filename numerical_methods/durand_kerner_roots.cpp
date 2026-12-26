@@ -272,15 +272,17 @@ void test2() {
               << "\n";
 }
 
-/***
- * Main function.
- * The comandline input arguments are taken as coeffiecients of a
- *polynomial. For example, this command
+/**
+ * @brief Run the self-tests or find the roots of a polynomial.
+ * @param argc Number of command-line arguments including the program name.
+ * @param argv Program name followed by coefficients in descending order.
+ *
+ * For example, this command
  * ```sh
  * ./durand_kerner_roots 1 0 -4
  * ```
  * will find roots of the polynomial \f$1\cdot x^2 + 0\cdot x^1 + (-4)=0\f$
- **/
+ */
 int main(int argc, char **argv) {
     /* initialize random seed: */
     std::srand(std::time(nullptr));
