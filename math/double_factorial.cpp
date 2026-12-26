@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <iostream>
 
+namespace math {
 /** Compute double factorial using iterative method
  * @param n the number whose double factorial is calculated.
  * @pre n <= 33 so the result fits in uint64_t.
@@ -39,6 +40,7 @@ uint64_t double_factorial_recursive(uint64_t n) {
     }
     return n * double_factorial_recursive(n - 2);
 }
+}  // namespace math
 
 /** Wrapper to run tests using both recursive and iterative implementations.
  * The checks are only valid in debug builds due to the use of `assert()`
@@ -46,15 +48,15 @@ uint64_t double_factorial_recursive(uint64_t n) {
  * \param [in] n number to check double factorial for
  * \param [in] expected expected result
  */
-void test(uint64_t n, uint64_t expected) {
-    assert(double_factorial_iterative(n) == expected);
-    assert(double_factorial_recursive(n) == expected);
+static void test(uint64_t n, uint64_t expected) {
+    assert(math::double_factorial_iterative(n) == expected);
+    assert(math::double_factorial_recursive(n) == expected);
 }
 
 /**
- * Test implementations
+ * @brief Verify even and odd products up to the 64-bit limit.
  */
-void tests() {
+static void tests() {
     test(1, 1);
     test(2, 2);
     test(8, 384);
