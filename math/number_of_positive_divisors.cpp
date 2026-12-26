@@ -19,17 +19,20 @@
  * <br/>\f$\mbox{number_of_positive_divisors}(36) = (2+1) \cdot (2+1) = 9\f$.
  * <br/>list of positive divisors of 36 = 1, 2, 3, 4, 6, 9, 12, 18, 36.
  *
- * Similarly, for N = -36 the number of positive divisors remain same.
+ * A number and its negative have the same positive divisors.
  **/
 
 #include <cassert>
 #include <cstdint>
 #include <limits>
 
+namespace math {
 /**
  * @brief Compute the number of positive divisors.
  * @param n number to compute divisors for
- * @returns number of positive divisors of n (or 1 if n = 0)
+ * @returns The number of positive divisors of n. For zero, this example
+ * keeps the original return value 1 for compatibility, although every
+ * positive integer divides zero.
  */
 int number_of_positive_divisors(int n) {
     // Widen before negating so the magnitude of INT_MIN is representable.
@@ -50,31 +53,32 @@ int number_of_positive_divisors(int n) {
         number_of_divisors *= prime_exponent + 1;
     }
     if (remaining > 1) {
-        // In case the remaining number n is a prime number itself
-        // (essentially p_k^1) the final answer is also multiplied by (e_k+1).
+        // A remaining prime has exponent one and doubles the count.
         number_of_divisors *= 2;
     }
 
     return number_of_divisors;
 }
+}  // namespace math
 
 /**
- * Test implementations
+ * @brief Check negative inputs, integer limits and composite numbers.
  */
 static void tests() {
-    assert(number_of_positive_divisors(0) == 1);
-    assert(number_of_positive_divisors(std::numeric_limits<int>::min()) ==
+    assert(math::number_of_positive_divisors(0) == 1);
+    assert(math::number_of_positive_divisors(std::numeric_limits<int>::min()) ==
            std::numeric_limits<int>::digits + 1);
-    assert(number_of_positive_divisors(2147483647) == 2);
-    assert(number_of_positive_divisors(36) == 9);
-    assert(number_of_positive_divisors(-36) == 9);
-    assert(number_of_positive_divisors(1) == 1);
-    assert(number_of_positive_divisors(2011) == 2);  // 2011 is a prime
-    assert(number_of_positive_divisors(756) == 24);  // 756 = 2^2 * 3^3 * 7
+    assert(math::number_of_positive_divisors(2147483647) == 2);
+    assert(math::number_of_positive_divisors(36) == 9);
+    assert(math::number_of_positive_divisors(-36) == 9);
+    assert(math::number_of_positive_divisors(1) == 1);
+    assert(math::number_of_positive_divisors(2011) == 2);  // 2011 is a prime
+    assert(math::number_of_positive_divisors(756) ==
+           24);  // 756 = 2^2 * 3^3 * 7
 }
 
 /**
- * Main function
+ * @brief Run the divisor count tests.
  */
 int main() {
     tests();
