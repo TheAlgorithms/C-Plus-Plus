@@ -6,6 +6,7 @@
  * @details
  * Computes (A + U C V)^(-1) = A^(-1) - A^(-1) U (C^(-1) + V A^(-1) U)^(-1) V A^(-1)
  * given A^(-1), reducing update complexity from O(n^3) to O(n^2 k + k^3).
+ * @author [samissue-He](https://github.com/samissue-He)
  */
 
 #include <algorithm>  /// for std::swap
@@ -52,8 +53,16 @@ void validate_rectangular(const Matrix& mat) {
  * @param a left matrix
  * @param b right matrix
  * @return product matrix of size m x n
+ * @throws std::invalid_argument if either matrix is empty/jagged or dimensions
+ * do not align
  */
 Matrix multiply(const Matrix& a, const Matrix& b) {
+    validate_rectangular(a);
+    validate_rectangular(b);
+    if (a[0].size() != b.size()) {
+        throw std::invalid_argument(
+            "incompatible matrix dimensions for multiplication");
+    }
     const std::size_t rows = a.size();
     const std::size_t inner = b.size();
     const std::size_t cols = b[0].size();
@@ -70,13 +79,25 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
 }
 
 /**
- * @brief Solve A X = B for square A (k x k) using partial-pivoting Gaussian elimination.
+ * @brief Solve A X = B for square A (k x k) using partial-pivoting Gaussian
+ * elimination.
  * @param a square coefficient matrix
  * @param b right-hand side matrix (k x m)
  * @return solution matrix X (k x m)
- * @throws std::invalid_argument if A is singular
+ * @throws std::invalid_argument if A/B are invalid, dimensions mismatch, or A
+ * is singular
  */
 Matrix solve_linear_system(Matrix a, Matrix b) {
+    validate_rectangular(a);
+    validate_rectangular(b);
+    if (a.size() != a[0].size()) {
+        throw std::invalid_argument("coefficient matrix A must be square");
+    }
+    if (b.size() != a.size()) {
+        throw std::invalid_argument(
+            "right-hand side B must have the same number of rows as A");
+    }
+
     constexpr double pivot_tol = 1e-12;
     const std::size_t n = a.size();
     const std::size_t rhs_cols = b[0].size();
@@ -128,9 +149,15 @@ Matrix solve_linear_system(Matrix a, Matrix b) {
  * @brief Compute the inverse of a small k x k square matrix.
  * @param mat square matrix
  * @return inverse matrix
+ * @throws std::invalid_argument if mat is empty, jagged, non-square, or
+ * singular
  */
 Matrix invert_small_matrix(const Matrix& mat) {
+    validate_rectangular(mat);
     const std::size_t k = mat.size();
+    if (mat[0].size() != k) {
+        throw std::invalid_argument("matrix must be square to invert");
+    }
     Matrix identity(k, std::vector<double>(k, 0.0));
     for (std::size_t i = 0; i < k; ++i) {
         identity[i][i] = 1.0;
@@ -139,13 +166,17 @@ Matrix invert_small_matrix(const Matrix& mat) {
 }
 
 /**
- * @brief Compute (A + U C V)^(-1) using the Woodbury matrix identity given A^(-1).
+ * @brief Compute (A + U C V)^(-1) using the Woodbury matrix identity given
+ * A^(-1).
+ * @note The caller is responsible for ensuring that `a_inv` is the true
+ * inverse of A; this function does not verify `a_inv` against A.
  * @param a_inv inverse of base matrix A (n x n)
  * @param u_matrix update factor U (n x k)
  * @param c_matrix inner weight matrix C (k x k)
  * @param v_matrix update factor V (k x n)
  * @return updated inverse matrix (n x n)
- * @throws std::invalid_argument on dimension mismatch or singular C / capacitance matrix
+ * @throws std::invalid_argument on dimension mismatch or singular C /
+ * capacitance matrix
  */
 Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
                         const Matrix& c_matrix, const Matrix& v_matrix) {
@@ -187,10 +218,13 @@ Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
 
 /**
  * @brief Compute (A - u v^T)^(-1) given A^(-1) as a rank-1 downdate.
+ * @note The caller is responsible for ensuring that `a_inv` is the true
+ * inverse of A; this function does not verify `a_inv` against A.
  * @param a_inv inverse of base matrix A (n x n)
  * @param u_vec column vector u of length n
  * @param v_vec row vector v of length n
  * @return downdated inverse matrix (n x n)
+ * @throws std::invalid_argument on dimension mismatch or singular update
  */
 Matrix rank_one_downdate(const Matrix& a_inv, const std::vector<double>& u_vec,
                          const std::vector<double>& v_vec) {
@@ -266,6 +300,54 @@ static void tests() {
         threw_singular = true;
     }
     assert(threw_singular);
+
+    // Dimension mismatch in woodbury_inverse (U has 3 rows, A^-1 is 2x2)
+    bool threw_woodbury_mismatch = false;
+    try {
+        (void)woodbury_inverse({{1.0, 0.0}, {0.0, 1.0}},
+                               {{1.0}, {1.0}, {1.0}}, {{1.0}}, {{1.0, 1.0}});
+    } catch (const std::invalid_argument&) {
+        threw_woodbury_mismatch = true;
+    }
+    assert(threw_woodbury_mismatch);
+
+    // Dimension mismatch in multiply (2x2 times 3x1)
+    bool threw_multiply_mismatch = false;
+    try {
+        (void)multiply({{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {2.0}, {3.0}});
+    } catch (const std::invalid_argument&) {
+        threw_multiply_mismatch = true;
+    }
+    assert(threw_multiply_mismatch);
+
+    // Dimension mismatch in solve_linear_system (non-square A and mismatched B)
+    bool threw_solve_non_square = false;
+    try {
+        (void)numerical_methods::woodbury::solve_linear_system(
+            {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}}, {{1.0}, {2.0}});
+    } catch (const std::invalid_argument&) {
+        threw_solve_non_square = true;
+    }
+    assert(threw_solve_non_square);
+
+    bool threw_solve_rhs_mismatch = false;
+    try {
+        (void)numerical_methods::woodbury::solve_linear_system(
+            {{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {2.0}, {3.0}});
+    } catch (const std::invalid_argument&) {
+        threw_solve_rhs_mismatch = true;
+    }
+    assert(threw_solve_rhs_mismatch);
+
+    // Dimension mismatch in rank_one_downdate (vector length != A^-1 size)
+    bool threw_downdate_mismatch = false;
+    try {
+        (void)rank_one_downdate({{1.0, 0.0}, {0.0, 1.0}}, {1.0, 2.0, 3.0},
+                                {1.0, 2.0, 3.0});
+    } catch (const std::invalid_argument&) {
+        threw_downdate_mismatch = true;
+    }
+    assert(threw_downdate_mismatch);
 
     std::cout << "All tests have successfully passed!\n";
 }
