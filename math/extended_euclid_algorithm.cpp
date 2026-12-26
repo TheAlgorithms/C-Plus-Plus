@@ -5,13 +5,11 @@
  *
  * Finding coefficients of a and b ie x and y in  Bézout's identity
  * \f[\text{gcd}(a, b) = a \times x + b \times y \f]
- * This is also used in finding Modular
- * multiplicative inverse of a number. (A * B)%M == 1 Here B is the MMI of A for
- * given M, so extendedEuclid (A, M) gives B.
+ * If the GCD is one, x is a multiplicative inverse of a modulo b.
  */
-#include <algorithm>  // for swap function
-#include <iostream>
+#include <cassert>
 #include <cstdint>
+#include <iostream>
 
 /**
  * function to update the coefficients per iteration
@@ -40,18 +38,16 @@ inline void update_step(T *r, T *r0, const T2 quotient) {
  */
 template <typename T1, typename T2>
 void extendedEuclid_1(T1 A, T1 B, T1 *GCD, T2 *x, T2 *y) {
-    if (B > A)
-        std::swap(A, B);  // Ensure that A >= B
-
     T2 s = 0, s0 = 1;
     T2 t = 1, t0 = 0;
+    // Keep the inputs in order so x always multiplies A and y multiplies B.
     T1 r = B, r0 = A;
 
     while (r != 0) {
         T1 quotient = r0 / r;
         update_step(&r, &r0, quotient);
-        update_step(&s, &s0, quotient);
-        update_step(&t, &t0, quotient);
+        update_step(&s, &s0, static_cast<T2>(quotient));
+        update_step(&t, &t0, static_cast<T2>(quotient));
     }
     *GCD = r0;
     *x = s0;
@@ -69,9 +65,6 @@ void extendedEuclid_1(T1 A, T1 B, T1 *GCD, T2 *x, T2 *y) {
  */
 template <typename T, typename T2>
 void extendedEuclid(T A, T B, T *GCD, T2 *x, T2 *y) {
-    if (B > A)
-        std::swap(A, B);  // Ensure that A >= B
-
     if (B == 0) {
         *GCD = A;
         *x = 1;
@@ -80,15 +73,37 @@ void extendedEuclid(T A, T B, T *GCD, T2 *x, T2 *y) {
         extendedEuclid(B, A % B, GCD, x, y);
         T2 temp = *x;
         *x = *y;
-        *y = temp - (A / B) * (*y);
+        *y = temp - static_cast<T2>(A / B) * (*y);
     }
+}
+
+/** @brief Verify the GCD and Bezout identity for both implementations. */
+static void test() {
+    const auto check = [](uint32_t a, uint32_t b, uint32_t expected) {
+        uint32_t divisor = 0;
+        int64_t x = 0, y = 0;
+        extendedEuclid(a, b, &divisor, &x, &y);
+        assert(divisor == expected && a * x + b * y == divisor);
+        extendedEuclid_1(a, b, &divisor, &x, &y);
+        assert(divisor == expected && a * x + b * y == divisor);
+    };
+    check(3, 7, 1);
+    check(7, 3, 1);
+    check(18, 30, 6);
+    check(0, 12, 12);
+    check(12, 0, 12);
+    check(9, 9, 9);
+    check(1, UINT32_MAX, 1);
 }
 
 /// Main function
 int main() {
+    test();
     uint32_t a, b, gcd;
-    int32_t x, y;
-    std::cin >> a >> b;
+    int64_t x, y;
+    if (!(std::cin >> a >> b)) {
+        return 1;
+    }
     extendedEuclid(a, b, &gcd, &x, &y);
     std::cout << gcd << " " << x << " " << y << std::endl;
     extendedEuclid_1(a, b, &gcd, &x, &y);
