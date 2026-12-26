@@ -1,6 +1,7 @@
 /**
  * @file
- * @brief Non-preemptive Highest Response Ratio Next (HRRN) scheduling.
+ * @brief Non-preemptive [Highest Response Ratio
+ * Next](https://en.wikipedia.org/wiki/Highest_response_ratio_next) scheduling.
  * @details When the CPU becomes free, select the ready process with the
  * largest (waiting time + burst time) / burst time. A longer wait raises
  * a process's priority, even if its burst is long.
@@ -14,8 +15,8 @@
 namespace cpu_scheduling_algorithms {
 /** @brief Arrival time and required CPU time in the same units. */
 struct Process {
-    uint32_t arrival;
-    uint32_t burst;
+    uint32_t arrival;  ///< Time when the process becomes ready.
+    uint32_t burst;    ///< CPU time required to complete the process.
 };
 
 /**
