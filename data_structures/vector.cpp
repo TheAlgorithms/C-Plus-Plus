@@ -542,8 +542,7 @@ static void test_int() {
     try {
         assert(v9.front());
         assert(false);
-    }
-    catch (const std::out_of_range& ex) {
+    } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
 
