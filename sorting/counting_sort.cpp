@@ -1,97 +1,103 @@
-// Fixed version: Calculate value range with 64-bit, set upper limit, 
-// add empty array protection, and use containers instead of raw pointers.
+/**
+ * @file counting_sort.cpp
+ * @brief Implementation of counting sort algorithm.
+ */
+
+#include <algorithm>
+#include <cassert>
 #include <climits>
-#include <iostream>
+#include <cstddef>
+#include <stdexcept>
 #include <vector>
 
-using namespace std;
+namespace sorting {
 
-// Return 0 for empty array to avoid out-of-bounds read of Arr[0]
-int Max(int Arr[], int N) {
-    if (N <= 0) return 0;
-    int max = Arr[0];
-    for (int i = 1; i < N; i++)
-        if (Arr[i] > max)
-            max = Arr[i];
-    return max;
+/**
+ * @brief Returns the maximum element in a vector.
+ * @param arr Input vector.
+ * @return Maximum element.
+ */
+int max_element(const std::vector<int> &arr) {
+    return *std::max_element(arr.begin(), arr.end());
 }
 
-int Min(int Arr[], int N) {
-    if (N <= 0) return 0;
-    int min = Arr[0];
-    for (int i = 1; i < N; i++)
-        if (Arr[i] < min)
-            min = Arr[i];
-    return min;
+/**
+ * @brief Returns the minimum element in a vector.
+ * @param arr Input vector.
+ * @return Minimum element.
+ */
+int min_element(const std::vector<int> &arr) {
+    return *std::min_element(arr.begin(), arr.end());
 }
 
-void Print(const vector<int> &Arr) {
-    for (int v : Arr) cout << v << ", ";
-}
-
-// Return sorted array; return empty for empty array; return empty and notify if range is too large
-vector<int> Counting_Sort(int Arr[], int N) {
-    if (Arr == nullptr || N <= 0) return {};
-
-    int max = Max(Arr, N);
-    int min = Min(Arr, N);
-
-    // Key fix: Calculate range with 64-bit to avoid INT_MAX - INT_MIN + 1 overflow wrapping to 0
-    long long range = static_cast<long long>(max) - min + 1;
-    if (range > 100000000LL) {
-        cout << "Value range too large, counting sort is not applicable" << endl;
+/**
+ * @brief Sorts a vector of integers using counting sort.
+ * @param arr Input vector to sort.
+ * @return A new vector containing the sorted elements.
+ * @throws std::length_error If the value range is too large.
+ */
+std::vector<int> counting_sort(const std::vector<int> &arr) {
+    if (arr.empty()) {
         return {};
     }
 
-    vector<int> Sorted_Arr(N);
-    // Count array no longer uses new/delete, managed by container
-    vector<int> Count(static_cast<size_t>(range), 0);
+    const int max = max_element(arr);
+    const int min = min_element(arr);
 
-    for (int i = 0; i < N; i++) Count[Arr[i] - min]++;
-
-    for (size_t i = 1; i < Count.size(); i++) Count[i] += Count[i - 1];
-
-    for (int i = N - 1; i >= 0; i--) {
-        Sorted_Arr[Count[Arr[i] - min] - 1] = Arr[i];
-        Count[Arr[i] - min]--;
+    const long long range = static_cast<long long>(max) - min + 1;
+    if (range > 100000000LL) {
+        throw std::length_error("counting_sort value range is too large");
     }
-    return Sorted_Arr;
+
+    std::vector<int> sorted_arr(arr.size());
+    std::vector<std::size_t> count(static_cast<std::size_t>(range), 0);
+
+    for (int value : arr) {
+        ++count[static_cast<std::size_t>(value - min)];
+    }
+
+    for (std::size_t i = 1; i < count.size(); ++i) {
+        count[i] += count[i - 1];
+    }
+
+    for (std::size_t i = arr.size(); i-- > 0;) {
+        const std::size_t index = static_cast<std::size_t>(arr[i] - min);
+        sorted_arr[count[index] - 1] = arr[i];
+        --count[index];
+    }
+
+    return sorted_arr;
+}
+
+}  // namespace sorting
+
+void test() {
+    std::vector<int> arr = {47, 65, 20, 66, 25, 53, 64, 69, 72, 22,
+                            74, 25, 53, 15, 42, 36, 4,  69, 86, 19};
+    const std::vector<int> expected = {4,  15, 19, 20, 22, 25, 25, 36, 42, 47,
+                                       53, 53, 64, 65, 66, 69, 69, 72, 74, 86};
+    assert(sorting::counting_sort(arr) == expected);
+
+    assert(sorting::counting_sort({}).empty());
+
+    const std::vector<int> neg = {-5, -1, -9};
+    assert((sorting::counting_sort(neg) == std::vector<int>{-9, -5, -1}));
+
+    const std::vector<int> large = {INT_MAX, INT_MAX - 5, INT_MAX - 2};
+    assert((sorting::counting_sort(large) ==
+            std::vector<int>{INT_MAX - 5, INT_MAX - 2, INT_MAX}));
+
+    // Full-range input must fail cleanly rather than allocate impossibly.
+    bool threw = false;
+    try {
+        sorting::counting_sort({INT_MAX, INT_MIN});
+    } catch (const std::length_error &) {
+        threw = true;
+    }
+    assert(threw);
 }
 
 int main() {
-    int Arr[] = {47, 65, 20, 66, 25, 53, 64, 69, 72, 22,
-                 74, 25, 53, 15, 42, 36, 4,  69, 86, 19};
-    int N = 20;
-
-    cout << "\n\tOriginal array = ";
-    Print(vector<int>(Arr, Arr + N));
-
-    vector<int> Sorted_Arr = Counting_Sort(Arr, N);
-    cout << "\n\tSorted array = ";
-    Print(Sorted_Arr);
-
-    // Extreme case 1: Adjacent large values, small range, sorted correctly after fix
-    int Near[] = {INT_MAX, INT_MAX - 5, INT_MAX - 2};
-    vector<int> r1 = Counting_Sort(Near, 3);
-    cout << "\n\tLarge values case = ";
-    Print(r1);
-
-    // Extreme case 2: INT_MAX and INT_MIN, range exceeds 32-bit, old code overflowed to zero-byte allocation
-    int Extreme[] = {INT_MAX, INT_MIN};
-    vector<int> r2 = Counting_Sort(Extreme, 2);
-    cout << "\n\tFull range case = ";
-    Print(r2);
-
-    // Negative numbers case: Small range, sorted correctly after fix
-    int Neg[] = {-5, -1, -9};
-    vector<int> r3 = Counting_Sort(Neg, 3);
-    cout << "\n\tNegative numbers case = ";
-    Print(r3);
-    cout << endl;
-
-    // Empty array case: Old code reads Arr[0] out of bounds
-    vector<int> e = Counting_Sort(nullptr, 0);
-    cout << "\tEmpty array returned element count = " << e.size() << endl;
-
+    test();
     return 0;
 }
