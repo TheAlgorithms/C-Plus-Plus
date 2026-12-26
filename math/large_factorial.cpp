@@ -1,93 +1,47 @@
 /**
  * @file
- * @brief Compute factorial of any arbitratily large number/
+ * @brief Compute factorials with arbitrary-precision integers.
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see factorial.cpp
  */
-#include <cstring>
+#include <cassert>
+#include <cstdlib>
 #include <ctime>
 #include <iostream>
 
 #include "./large_number.h"
 
-/** Test implementation for 10! Result must be 3628800.
- * @returns True if test pass else False
+/**
+ * @brief Multiply consecutive factors using decimal digits.
+ * @param n Nonnegative factorial argument.
+ * @return The product from 1 through n, with 0! defined as 1.
  */
-bool test1() {
-    std::cout << "---- Check 1\t";
-    unsigned int i, number = 10;
-    large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
-
-    const char *known_reslt = "3628800";
-
-    /* check 1 */
-    if (strlen(known_reslt) != result.num_digits()) {
-        std::cerr << "Result lengths dont match! " << strlen(known_reslt)
-                  << " != " << result.num_digits() << std::endl;
-        return false;
+large_number factorial(unsigned int n) {
+    large_number result(1);
+    for (unsigned int i = 1; i < n; ++i) {
+        result *= i + 1;
     }
-
-    const size_t N = result.num_digits();
-    for (i = 0; i < N; i++) {
-        if (known_reslt[i] != result.digit_char(i)) {
-            std::cerr << i << "^th digit mismatch! " << known_reslt[i]
-                      << " != " << result.digit_char(i) << std::endl;
-            return false;
-        }
-    }
-
-    std::cout << "Passed!" << std::endl;
-    return true;
+    return result;
 }
 
-/** Test implementation for 100! The result is the 156 digit number:
- * ```
- * 9332621544394415268169923885626670049071596826438162146859296389521759
- * 9993229915608941463976156518286253697920827223758251185210916864000000
- * 000000000000000000
- * ```
- * @returns True if test pass else False
- */
-bool test2() {
-    std::cout << "---- Check 2\t";
-    unsigned int i, number = 100;
-    large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
-
-    const char *known_reslt =
+/** @brief Check both base cases and a result with 158 decimal digits. */
+static void test() {
+    assert(factorial(0) == large_number(1));
+    assert(factorial(1) == large_number(1));
+    assert(factorial(10) == large_number(3628800));
+    const large_number expected(
         "9332621544394415268169923885626670049071596826438162146859296389521759"
         "9993229915608941463976156518286253697920827223758251185210916864000000"
-        "000000000000000000";
-
-    /* check 1 */
-    if (strlen(known_reslt) != result.num_digits()) {
-        std::cerr << "Result lengths dont match! " << strlen(known_reslt)
-                  << " != " << result.num_digits() << std::endl;
-        return false;
-    }
-
-    const size_t N = result.num_digits();
-    for (i = 0; i < N; i++) {
-        if (known_reslt[i] != result.digit_char(i)) {
-            std::cerr << i << "^th digit mismatch! " << known_reslt[i]
-                      << " != " << result.digit_char(i) << std::endl;
-            return false;
-        }
-    }
-
-    std::cout << "Passed!" << std::endl;
-    return true;
+        "000000000000000000");
+    assert(factorial(100) == expected);
 }
 
-/**
- * Main program
- **/
+/** @brief Compute and time a factorial supplied on the command line or stdin.
+ */
 int main(int argc, char *argv[]) {
-    int number, i;
+    test();
+    int number = 0;
 
     if (argc == 2) {
         number = atoi(argv[1]);
@@ -96,11 +50,12 @@ int main(int argc, char *argv[]) {
         std::cin >> number;
     }
 
-    large_number result;
+    if (!std::cin || number < 0) {
+        return 1;
+    }
 
     std::clock_t start_time = std::clock();
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
+    large_number result = factorial(number);
     std::clock_t end_time = std::clock();
     double time_taken =
         static_cast<double>(end_time - start_time) / CLOCKS_PER_SEC;
@@ -110,8 +65,6 @@ int main(int argc, char *argv[]) {
               << "Time taken: " << std::scientific << time_taken << " s"
               << std::endl;
 
-    test1();
-    test2();
     result.test();
 
     return 0;
