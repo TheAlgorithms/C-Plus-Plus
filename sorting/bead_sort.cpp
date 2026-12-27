@@ -37,13 +37,15 @@ void bead_sort(std::vector<int> &arr) {
         return;
     }
 
-    const std::size_t size = arr.size();
-    const std::size_t need = static_cast<std::size_t>(max) * size;
+  const std::size_t size = arr.size();
+constexpr std::size_t kMaxCells = 100000000ULL;
 
-    // Prevent excessive memory allocation.
-    if (need > 100000000ULL) {
-        throw std::length_error("bead_sort input size is too large");
-    }
+// Check before multiplying to avoid size_t overflow on 32-bit targets
+if (size == 0 || static_cast<std::size_t>(max) > kMaxCells / size) {
+    throw std::length_error("bead_sort input size is too large");
+}
+
+const std::size_t need = static_cast<std::size_t>(max) * size;
 
     std::vector<unsigned char> beads(need, 0);
 
