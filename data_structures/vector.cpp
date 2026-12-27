@@ -445,6 +445,20 @@ static void test_int() {
 /**
  * @brief Self-test implementations
  */
+    {
+        const data_structures::Vector<int> empty_vec;
+        assert(empty_vec.empty());
+        bool caught_out_of_range = false;
+        try {
+            empty_vec.at(0);
+            assert(false);
+        } catch (const std::out_of_range& ex) {
+            caught_out_of_range = true;
+            std::cout << "Caught expected out_of_range: " << ex.what() << '\n';
+        }
+        assert(caught_out_of_range);
+    }
+
 static void test_string() {
     data_structures::Vector<std::string> v3{};
     std::string str = "hello";
@@ -579,21 +593,10 @@ static void test_point() {
 /**
  * @brief Self-test implementations
  */
-static void test_empty_vector_at() {
-    const data_structures::Vector<int> empty_vec;
-    assert(empty_vec.empty());
-    try {
-        (void)empty_vec.at(0);
-        assert(false);
-    } catch (const std::out_of_range&) {
-    }
-}
-
 static void tests() {
     test_int();
     test_string();
     test_point();
-    test_empty_vector_at();
 
     std::cout << "All tests have successfully passed!\n";
 }
