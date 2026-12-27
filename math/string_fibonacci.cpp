@@ -8,11 +8,26 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cctype>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
 
 namespace math {
+/** @brief Validate a nonnegative decimal operand before addition. */
+static void validate_operand(const std::string &value) {
+    if (value.empty()) {
+        throw std::invalid_argument("Expected a nonempty decimal string");
+    }
+    if (value.front() == '-') {
+        throw std::invalid_argument("Negative operands are not allowed");
+    }
+    const auto is_digit = [](unsigned char c) { return std::isdigit(c); };
+    if (!std::all_of(value.begin(), value.end(), is_digit)) {
+        throw std::invalid_argument("Expected decimal digits only");
+    }
+}
+
 /**
  * @brief Add nonnegative integers one decimal digit at a time.
  * @param a First decimal string.
@@ -22,11 +37,8 @@ namespace math {
  * non-decimal character.
  */
 std::string add(const std::string &a, const std::string &b) {
-    const auto is_digit = [](char c) { return c >= '0' && c <= '9'; };
-    if (a.empty() || b.empty() || !std::all_of(a.begin(), a.end(), is_digit) ||
-        !std::all_of(b.begin(), b.end(), is_digit)) {
-        throw std::invalid_argument("Expected nonempty decimal strings");
-    }
+    validate_operand(a);
+    validate_operand(b);
 
     auto i = a.size();
     auto j = b.size();
@@ -85,6 +97,7 @@ static void test() {
     test_invalid_add("", "1");
     test_invalid_add("1", "");
     test_invalid_add("-1", "2");
+    test_invalid_add("2", "-1");
     test_invalid_add("1", "2.5");
     test_invalid_add("12abc", "3");
     test_invalid_add("1", "1 2");
