@@ -48,7 +48,7 @@ bool are_almost_equal(double a, double b, double absolute_tolerance = 0.0001) {
  */
 double kelvin_to_celsius(double temperature_in_k) {
     const double absolute_zero_in_c = -273.15;
-    if (temperature_in_k < absolute_zero_in_c) {
+    if (temperature_in_k < 0) {
         throw std::invalid_argument("input temperature below absolute zero");
     }
     return temperature_in_k + absolute_zero_in_c;
@@ -67,6 +67,15 @@ static void tests() {
     assert(others::are_almost_equal(others::kelvin_to_celsius(9.78), -263.37));
     assert(others::are_almost_equal(others::kelvin_to_celsius(15), -258.15));
     assert(others::are_almost_equal(others::kelvin_to_celsius(273.15), 0));
+    assert(others::are_almost_equal(others::kelvin_to_celsius(0), -273.15));
+
+    bool rejected = false;
+    try {
+        others::kelvin_to_celsius(-1);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    assert(rejected);
 
     std::cout << "All tests have successfully passed!\n";
 }
