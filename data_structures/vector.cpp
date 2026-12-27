@@ -440,17 +440,14 @@ static void test_int() {
     for (std::size_t ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
-}
 
-/**
- * @brief Self-test implementations
- */
     {
         const data_structures::Vector<int> empty_vec;
         assert(empty_vec.empty());
         bool caught_out_of_range = false;
         try {
-            empty_vec.at(0);
+            volatile int val = empty_vec.at(0);
+            (void)val;
             assert(false);
         } catch (const std::out_of_range& ex) {
             caught_out_of_range = true;
@@ -458,6 +455,11 @@ static void test_int() {
         }
         assert(caught_out_of_range);
     }
+}
+
+/**
+ * @brief Self-test implementations
+ */
 
 static void test_string() {
     data_structures::Vector<std::string> v3{};
