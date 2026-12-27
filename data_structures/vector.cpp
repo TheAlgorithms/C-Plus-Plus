@@ -441,19 +441,15 @@ static void test_int() {
         assert(v6[ind] == v7[ind]);
     }
 
-    {
-        const data_structures::Vector<int> empty_vec;
-        assert(empty_vec.empty());
-        bool caught_out_of_range = false;
-        try {
-            volatile int val = empty_vec.at(0);
-            (void)val;
-            assert(false);
-        } catch (const std::out_of_range& ex) {
-            caught_out_of_range = true;
-            std::cout << "Caught expected out_of_range: " << ex.what() << '\n';
-        }
-        assert(caught_out_of_range);
+    const data_structures::Vector<int> empty_vec;
+    assert(empty_vec.empty());
+    try {
+        const auto& out_of_range_ref = empty_vec.at(0);
+        (void)out_of_range_ref;
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << "Caught expected out_of_range: " << ex.what() << '
+';
     }
 }
 
