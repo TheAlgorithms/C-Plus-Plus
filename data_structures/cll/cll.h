@@ -1,6 +1,7 @@
-/*
- * Simple data structure CLL (Circular Linear Linked List)
- * */
+/**
+ * @file
+ * @brief Simple data structure CLL (Circular Linear Linked List)
+ **/
 #include <cctype>
 #include <cstdlib>
 #include <cstring>
@@ -8,7 +9,9 @@
 
 #ifndef CLL_H
 #define CLL_H
-/*The data structure is a linear linked list of integers */
+
+/** Definition of the node as a cll
+ */
 struct node {
     int data;
     node* next;
