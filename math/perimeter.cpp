@@ -8,10 +8,10 @@
  * @author [OGScorpion](https://github.com/OGScorpion)
  */
 #define _USE_MATH_DEFINES
-#include <cassert>   /// for assert
-#include <cmath>     /// for M_PI definition and pow() and abs()
-#include <cstdint>   /// for uint16_t datatype
-#include <iostream>  /// for IO operations
+#include <cassert>      /// for assert
+#include <cmath>        /// for M_PI definition and pow() and abs()
+#include <cstdint>      /// for uint16_t datatype
+#include <iostream>     /// for IO operations
 #include <type_traits>  /// for type restriction
 
 /**
