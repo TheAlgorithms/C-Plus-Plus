@@ -4,6 +4,8 @@
  * @details Defines and demonstrates the implementation of member functions of
  * the circular linked list, including insertion, display, and search
  * operations.
+ * @author [danghai](https://github.com/danghai)
+ * @author [Ganesh Revanth](https://github.com/Ganesh-Revanth)
  */
 #include <cctype>
 #include <cstdlib>
