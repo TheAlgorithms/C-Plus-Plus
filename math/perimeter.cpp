@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @file
  * @brief Implementations for the
  * [perimeter](https://en.wikipedia.org/wiki/Perimeter) of various shapes
@@ -12,6 +12,7 @@
 #include <cmath>     /// for M_PI definition and pow() and abs()
 #include <cstdint>   /// for uint16_t datatype
 #include <iostream>  /// for IO operations
+#include <type_traits>  /// for type restriction
 
 /**
  * @namespace math
@@ -27,6 +28,7 @@ namespace math {
  */
 template <typename T>
 T square_perimeter(T length) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return 4 * length;
 }
 
@@ -40,6 +42,7 @@ T square_perimeter(T length) {
  */
 template <typename T>
 T rect_perimeter(T length, T width) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return 2 * (length + width);
 }
 
@@ -54,6 +57,7 @@ T rect_perimeter(T length, T width) {
  */
 template <typename T>
 T triangle_perimeter(T side1, T side2, T side3) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return side1 + side2 + side3;
 }
 
@@ -67,6 +71,7 @@ T triangle_perimeter(T side1, T side2, T side3) {
  */
 template <typename T>
 T circle_perimeter(T radius) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return 2 * M_PI * radius;
 }
 
@@ -81,6 +86,7 @@ T circle_perimeter(T radius) {
  */
 template <typename T>
 T parallelogram_perimeter(T base, T side) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return 2 * (base + side);
 }
 
@@ -93,6 +99,7 @@ T parallelogram_perimeter(T base, T side) {
  */
 template <typename T>
 T cube_surface_perimeter(T length) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return 12 * length;
 }
 
@@ -107,6 +114,7 @@ T cube_surface_perimeter(T length) {
  */
 template <typename T>
 T n_polygon_surface_perimeter(T sides, T length) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return sides * length;
 }
 
@@ -121,6 +129,7 @@ T n_polygon_surface_perimeter(T sides, T length) {
  */
 template <typename T>
 T cylinder_surface_perimeter(T radius, T height) {
+    static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
     return (2 * radius) + (2 * height);
 }
 }  // namespace math
@@ -295,6 +304,7 @@ static void test() {
  */
 int main() {
     test();  // run self-test implementations
+    std::cout << "All tests have successfully passed!\n";
     return 0;
 }
 
