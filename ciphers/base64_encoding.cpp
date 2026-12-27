@@ -1,4 +1,5 @@
 /**
+ * @file
  * @brief [Base64 Encoding and
  * Decoding](https://en.wikipedia.org/wiki/Base64)
  * @details In programming, [Base64](https://en.wikipedia.org/wiki/Base64) is a
