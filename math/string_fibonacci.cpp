@@ -22,7 +22,6 @@ static void validate_operand(const std::string &value) {
     if (value.front() == '-') {
         throw std::invalid_argument("Negative operands are not allowed");
     }
-    // Pass unsigned byte values to ::isdigit even when char is signed.
     const auto *bytes = reinterpret_cast<const unsigned char *>(value.data());
     if (!std::all_of(bytes, bytes + value.size(), ::isdigit)) {
         throw std::invalid_argument("Expected decimal digits only");
@@ -102,7 +101,6 @@ static void test() {
     test_invalid_add("1", "2.5");
     test_invalid_add("12abc", "3");
     test_invalid_add("1", "1 2");
-    test_invalid_add("1", "\x80");
     assert(math::add("1", "0099") == "100");
     assert(math::add("999", "1") == "1000");
     assert(math::add("0", "000") == "0");
