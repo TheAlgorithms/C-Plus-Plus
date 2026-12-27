@@ -448,8 +448,8 @@ static void test_int() {
         (void)out_of_range_ref;
         assert(false);
     } catch (const std::out_of_range& ex) {
-        std::cout << "Caught expected out_of_range: " << ex.what() << '
-';
+        std::cout << "Caught expected out_of_range: " << ex.what() << "
+";
     }
 }
 
