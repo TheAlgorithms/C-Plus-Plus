@@ -9,8 +9,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
-#include <iostream>
-#include <sstream>
+#include <stdexcept>
 #include <string>
 
 namespace math {
@@ -19,8 +18,16 @@ namespace math {
  * @param a First decimal string.
  * @param b Second decimal string.
  * @return The sum without leading zeros.
+ * @throws std::invalid_argument If either string is empty or contains a
+ * non-decimal character.
  */
 std::string add(const std::string &a, const std::string &b) {
+    const auto is_digit = [](char c) { return c >= '0' && c <= '9'; };
+    if (a.empty() || b.empty() || !std::all_of(a.begin(), a.end(), is_digit) ||
+        !std::all_of(b.begin(), b.end(), is_digit)) {
+        throw std::invalid_argument("Expected nonempty decimal strings");
+    }
+
     auto i = a.size();
     auto j = b.size();
     int carry = 0;
@@ -42,7 +49,7 @@ std::string add(const std::string &a, const std::string &b) {
         digits.pop_back();
     }
     std::reverse(digits.begin(), digits.end());
-    return digits.empty() ? "0" : digits;
+    return digits;
 }
 
 /**
@@ -63,21 +70,24 @@ std::string fib_Accurate(uint64_t n) {
 }
 }  // namespace math
 
-/** @brief Accept a single nonnegative index with optional whitespace. */
-static bool parse_index(const std::string &line, int &n) {
-    std::istringstream input(line);
-    char extra;
-    return (input >> n) && n >= 0 && !(input >> extra);
+/** @brief Check that addition rejects invalid operands. */
+static void test_invalid_add(const std::string &a, const std::string &b) {
+    try {
+        math::add(a, b);
+        assert(false && "Expected std::invalid_argument");
+    } catch (const std::invalid_argument &) {
+        // Expected for invalid decimal strings.
+    }
 }
 
-/** @brief Check index parsing, decimal addition and Fibonacci values. */
+/** @brief Check decimal addition and Fibonacci values. */
 static void test() {
-    [[maybe_unused]] int n = 0;
-    assert(parse_index(" 12 ", n) && n == 12);
-    assert(!parse_index("2.5", n));
-    assert(!parse_index("12abc", n));
-    assert(!parse_index("1 2", n));
-    assert(!parse_index("-1", n));
+    test_invalid_add("", "1");
+    test_invalid_add("1", "");
+    test_invalid_add("-1", "2");
+    test_invalid_add("1", "2.5");
+    test_invalid_add("12abc", "3");
+    test_invalid_add("1", "1 2");
     assert(math::add("1", "0099") == "100");
     assert(math::add("999", "1") == "1000");
     assert(math::add("0", "000") == "0");
@@ -87,17 +97,8 @@ static void test() {
     assert(math::fib_Accurate(100) == "354224848179261915075");
 }
 
-/** @brief Print the requested Fibonacci number. */
+/** @brief Run the self-tests. */
 int main() {
     test();
-    int n = 0;
-    std::string line;
-    std::cout << "Enter a nonnegative Fibonacci index\n";
-    if (!std::getline(std::cin, line) || !parse_index(line, n)) {
-        return 1;
-    }
-    std::cout << "F(" << n << ") = ";
-    std::cout << math::fib_Accurate(n);
-
     return 0;
 }
