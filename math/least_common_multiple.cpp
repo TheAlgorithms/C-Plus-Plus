@@ -8,16 +8,21 @@
  */
 
 #include <cassert>
+#include <cstdint>
 #include <iostream>
 
+/**
+ * @brief Mathematical algorithms
+ * @namespace math
+ */
 namespace math {
 /**
  * @brief Compute the greatest common divisor by Euclidean division.
  * @param x First nonnegative integer.
  * @param y Second nonnegative integer.
- * @return The GCD, or zero if both arguments are zero.
+ * @return The GCD. If one input is zero, return the other input.
  */
-unsigned int gcd(unsigned int x, unsigned int y) {
+std::uint32_t gcd(std::uint32_t x, std::uint32_t y) {
     return y == 0 ? x : gcd(y, x % y);
 }
 
@@ -26,9 +31,9 @@ unsigned int gcd(unsigned int x, unsigned int y) {
  * @param x First nonnegative integer.
  * @param y Second nonnegative integer.
  * @return Zero if either input is zero, otherwise the least common multiple.
- * @pre The result must fit in an unsigned int.
+ * @pre The result must fit in a std::uint32_t.
  */
-unsigned int lcm(unsigned int x, unsigned int y) {
+std::uint32_t lcm(std::uint32_t x, std::uint32_t y) {
     if (x == 0 || y == 0) {
         return 0;
     }
@@ -36,8 +41,13 @@ unsigned int lcm(unsigned int x, unsigned int y) {
 }
 }  // namespace math
 
+/// @cond test
 /** @brief Check zero, coprime, divisible and large equal inputs. */
 static void tests() {
+    assert(math::gcd(0, 0) == 0);
+    assert(math::gcd(0, 7) == 7);
+    assert(math::gcd(7, 0) == 7);
+
     assert(math::lcm(0, 0) == 0);
     assert(math::lcm(0, 7) == 0);
     assert(math::lcm(7, 0) == 0);
@@ -54,3 +64,4 @@ int main() {
     std::cout << "LCM of 5 and 10 is " << math::lcm(5, 10) << '\n';
     return 0;
 }
+/// @endcond
