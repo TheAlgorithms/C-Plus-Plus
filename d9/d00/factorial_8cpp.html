@@ -172,6 +172,7 @@ Functions</h2></td></tr>
       = n\times(n-1)!\]
 </p>
 <p> for example: \(5! = 5\times4! = 5\times4\times3\times2\times1 = 120\)</p>
+<p>Time Complexity: \(O(n)\) Space Complexity: \(O(n)\) due to recursion call stack</p>
 <dl class="section author"><dt>Author</dt><dd><a href="https://github.com/Akshay1910" target="_blank">Akshay Gupta</a> </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
@@ -194,11 +195,11 @@ Functions</h2></td></tr>
 <p>Main function. </p>
 <dl class="section return"><dt>Returns</dt><dd>0 on exit </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00057">57</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   57</span>           {</div>
-<div class="line"><span class="lineno">   58</span>    <a class="code hl_namespace" href="../../d9/df4/namespacetests.html">tests</a>();  <span class="comment">// run self-test implementations</span></div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">   60</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00061">61</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   61</span>           {</div>
+<div class="line"><span class="lineno">   62</span>    <a class="code hl_namespace" href="../../d9/df4/namespacetests.html">tests</a>();  <span class="comment">// run self-test implementations</span></div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">   64</span>}</div>
 <div class="ttc" id="anamespacetests_html"><div class="ttname"><a href="../../d9/df4/namespacetests.html">tests</a></div><div class="ttdoc">Testcases to check Union of Two Arrays.</div></div>
 </div><!-- fragment -->
 </div>
@@ -229,16 +230,16 @@ Functions</h2></td></tr>
 <p>Self-test implementations. </p>
 <dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00044">44</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   44</span>                    {</div>
-<div class="line"><span class="lineno">   45</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(1) == 1);</div>
-<div class="line"><span class="lineno">   46</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(0) == 1);</div>
-<div class="line"><span class="lineno">   47</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(5) == 120);</div>
-<div class="line"><span class="lineno">   48</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(10) == 3628800);</div>
-<div class="line"><span class="lineno">   49</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(20) == 2432902008176640000);</div>
-<div class="line"><span class="lineno">   50</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;All tests have passed successfully!\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   51</span>}</div>
-<div class="ttc" id="anamespacemath_html_a7e78996673df791014cfe540b183456a"><div class="ttname"><a href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a></div><div class="ttdeci">uint64_t factorial(uint8_t n)</div><div class="ttdoc">function to find factorial of given number</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d00/factorial_8cpp_source.html#l00029">factorial.cpp:29</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00048">48</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>                    {</div>
+<div class="line"><span class="lineno">   49</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(1) == 1);</div>
+<div class="line"><span class="lineno">   50</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(0) == 1);</div>
+<div class="line"><span class="lineno">   51</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(5) == 120);</div>
+<div class="line"><span class="lineno">   52</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(10) == 3628800);</div>
+<div class="line"><span class="lineno">   53</span>    assert(<a class="code hl_function" href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a>(20) == 2432902008176640000);</div>
+<div class="line"><span class="lineno">   54</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;All tests have passed successfully!\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   55</span>}</div>
+<div class="ttc" id="anamespacemath_html_a7e78996673df791014cfe540b183456a"><div class="ttname"><a href="../../dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a">math::factorial</a></div><div class="ttdeci">uint64_t factorial(uint8_t n)</div><div class="ttdoc">function to find factorial of given number</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d00/factorial_8cpp_source.html#l00033">factorial.cpp:33</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

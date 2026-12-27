@@ -956,19 +956,20 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd>factorial of <span class="tt">n</span> as a 64-bit unsigned integer </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Maximum value for the parameter is 20 as 21! cannot be represented in 64 bit unsigned int </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00029">29</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   29</span>                              {</div>
-<div class="line"><span class="lineno">   30</span>    <span class="keywordflow">if</span> (n &gt; 20) {</div>
-<div class="line"><span class="lineno">   31</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;maximum value is 20\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   32</span>    }</div>
-<div class="line"><span class="lineno">   33</span>    <span class="keywordflow">if</span> (n == 0) {</div>
-<div class="line"><span class="lineno">   34</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">   35</span>    }</div>
-<div class="line"><span class="lineno">   36</span>    <span class="keywordflow">return</span> n * <a class="code hl_function" href="#a7e78996673df791014cfe540b183456a">factorial</a>(n - 1);</div>
-<div class="line"><span class="lineno">   37</span>}</div>
-<div class="ttc" id="anamespacemath_html_a7e78996673df791014cfe540b183456a"><div class="ttname"><a href="#a7e78996673df791014cfe540b183456a">math::factorial</a></div><div class="ttdeci">uint64_t factorial(uint8_t n)</div><div class="ttdoc">function to find factorial of given number</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d00/factorial_8cpp_source.html#l00029">factorial.cpp:29</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../d9/d00/factorial_8cpp_source.html#l00033">33</a> of file <a class="el" href="../../d9/d00/factorial_8cpp_source.html">factorial.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   33</span>                              {</div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">if</span> (n &gt; 20) {</div>
+<div class="line"><span class="lineno">   35</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;maximum value is 20\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   36</span>    }</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (n == 0) {</div>
+<div class="line"><span class="lineno">   38</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">   39</span>    }</div>
+<div class="line"><span class="lineno">   40</span>    <span class="keywordflow">return</span> n * <a class="code hl_function" href="#a7e78996673df791014cfe540b183456a">factorial</a>(n - 1);</div>
+<div class="line"><span class="lineno">   41</span>}</div>
+<div class="ttc" id="anamespacemath_html_a7e78996673df791014cfe540b183456a"><div class="ttname"><a href="#a7e78996673df791014cfe540b183456a">math::factorial</a></div><div class="ttdeci">uint64_t factorial(uint8_t n)</div><div class="ttdoc">function to find factorial of given number</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d00/factorial_8cpp_source.html#l00033">factorial.cpp:33</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
