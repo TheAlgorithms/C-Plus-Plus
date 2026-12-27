@@ -10,6 +10,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 namespace math {
@@ -62,8 +63,21 @@ std::string fib_Accurate(uint64_t n) {
 }
 }  // namespace math
 
-/** @brief Check carries, initial values and a term beyond 64 bits. */
+/** @brief Accept a single nonnegative index with optional whitespace. */
+static bool parse_index(const std::string &line, int &n) {
+    std::istringstream input(line);
+    char extra;
+    return (input >> n) && n >= 0 && !(input >> extra);
+}
+
+/** @brief Check index parsing, decimal addition and Fibonacci values. */
 static void test() {
+    [[maybe_unused]] int n = 0;
+    assert(parse_index(" 12 ", n) && n == 12);
+    assert(!parse_index("2.5", n));
+    assert(!parse_index("12abc", n));
+    assert(!parse_index("1 2", n));
+    assert(!parse_index("-1", n));
     assert(math::add("1", "0099") == "100");
     assert(math::add("999", "1") == "1000");
     assert(math::add("0", "000") == "0");
@@ -77,8 +91,9 @@ static void test() {
 int main() {
     test();
     int n = 0;
+    std::string line;
     std::cout << "Enter a nonnegative Fibonacci index\n";
-    if (!(std::cin >> n) || n < 0) {
+    if (!std::getline(std::cin, line) || !parse_index(line, n)) {
         return 1;
     }
     std::cout << "F(" << n << ") = ";
