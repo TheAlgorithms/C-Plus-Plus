@@ -23,6 +23,7 @@
  * @author [Ashish Daulatabad](https://github.com/AshishYUO)
  */
 
+#include <cctype>     /// for `std::islower`
 #include <cassert>   /// for `assert`
 #include <cstdint>   /// for `std::uint32_t`
 #include <iostream>  /// for IO operations
@@ -124,7 +125,7 @@ bool abbreviation(const std::string &str, const std::string &result) {
     // because uppercase letters can't be removed.
     memo[0][0] = true;
     for (uint32_t i = 1; i <= str.size(); ++i) {
-        memo[i][0] = memo[i - 1][0] && str[i - 1] >= 'a' && str[i - 1] <= 'z';
+        memo[i][0] = memo[i - 1][0] && std::islower(static_cast<unsigned char>(str[i - 1]));
     }
     for (uint32_t i = 1; i <= result.size(); ++i) {
         memo[0][i] = false;
