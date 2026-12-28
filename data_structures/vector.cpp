@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file
  * @brief Basic implementation of a dynamic array
  * ([Vector](https://en.cppreference.com/cpp/container/vector)) with core
