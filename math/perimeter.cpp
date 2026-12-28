@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file
  * @brief Implementations for the
  * [perimeter](https://en.wikipedia.org/wiki/Perimeter) of various shapes
