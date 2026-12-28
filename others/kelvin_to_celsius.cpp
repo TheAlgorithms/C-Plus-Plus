@@ -49,7 +49,7 @@ bool are_almost_equal(double a, double b, double absolute_tolerance = 0.0001) {
 double kelvin_to_celsius(double temperature_in_k) {
     const double absolute_zero_in_c = -273.15;
     if (temperature_in_k < 0) {
-        throw std::invalid_argument("input temperature below absolute zero");
+        throw std::domain_error("input temperature below absolute zero");
     }
     return temperature_in_k + absolute_zero_in_c;
 }
@@ -72,7 +72,7 @@ static void tests() {
     bool rejected = false;
     try {
         others::kelvin_to_celsius(-1);
-    } catch (const std::invalid_argument&) {
+    } catch (const std::domain_error&) {
         rejected = true;
     }
     assert(rejected);
