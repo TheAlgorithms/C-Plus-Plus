@@ -4,6 +4,8 @@
  * @author Anmol3299
  * \brief A basic implementation of trie class to store only lower-case strings.
  */
+#include <cassert>   // for assert
+#include <stdexcept> // for std::runtime_error
 #include <iostream>  // for io operations
 #include <memory>    // for std::shared_ptr<>
 #include <string>    // for std::string class
@@ -48,51 +50,32 @@ class Trie {
     }
 
     /**
-     * A recursive helper function to remove a word from the trie. First, it
-     * recursively traverses to the location of last character of word in the
-     * trie. However, if the word is not found, the function returns a runtime
-     * error. Upon successfully reaching the last character of word in trie, if
-     * sets the isEndOfWord to false and deletes the node if and only if it has
-     * no children, else it returns the current node.
-     * @param word is the string which needs to be removed from trie.
-     * @param curr is the current node we are at.
-     * @param index is the index of the @word we are at.
-     * @return if current node has childern, it returns @ curr, else it returns
-     * nullptr.
-     * @throw a runtime error in case @ word is not found in the trie.
+     * @brief Remove a stored word and prune unused nodes on the way back.
+     * @param word word to remove
+     * @param curr node for the first index characters
+     * @param index number of characters already matched
+     * @return The root or a node still used by a word, otherwise nullptr.
+     * @throws std::runtime_error if the word is absent.
      */
     std::shared_ptr<TrieNode> removeWordHelper(const std::string& word,
                                                std::shared_ptr<TrieNode> curr,
                                                size_t index) {
-        if (word.size() == index) {
-            if (curr->isEndOfWord) {
-                curr->isEndOfWord = false;
+        if (index == word.size()) {
+            if (!curr->isEndOfWord) {
+                throw std::runtime_error("Word not found.");
             }
-            if (hasChildren(curr)) {
-                return curr;
+            curr->isEndOfWord = false;
+        } else {
+            const size_t idx = word[index] - 'a';
+            if (!curr->character[idx]) {
+                throw std::runtime_error("Word not found.");
             }
-            return nullptr;
+            curr->character[idx] =
+                removeWordHelper(word, curr->character[idx], index + 1);
         }
 
-        size_t idx = word[index] - 'a';
-
-        // Throw a runtime error in case the user enters a word which is not
-        // present in the trie.
-        if (!curr->character[idx]) {
-            throw std::runtime_error(std::move(std::string("Word not found.")));
-        }
-
-        curr->character[idx] =
-            removeWordHelper(word, curr->character[idx], index + 1);
-
-        // This if condition checks if the node has some childern.
-        // The 1st if check, i.e. (curr->character[idx]) is checked specifically
-        // because if the older string is a prefix of some other string, then,
-        // there would be no need to check all 26 characters. Example- str1 =
-        // abbey, str2 = abbex and we want to delete string "abbey", then in
-        // this case, there would be no need to check all characters for the
-        // chars a,b,b.
-        if (curr->character[idx] || hasChildren(curr)) {
+        // Keep the root even when the trie becomes empty.
+        if (index == 0 || curr->isEndOfWord || hasChildren(curr)) {
             return curr;
         }
         return nullptr;
@@ -154,10 +137,34 @@ class Trie {
     std::shared_ptr<TrieNode> m_root;
 };
 
+/** @brief Check deletion of shared prefixes and reuse of an empty trie. */
+static void test() {
+    Trie trie;
+    trie.insert("apple");
+    bool threw = false;
+    try {
+        trie.removeWord("app");
+    } catch (const std::runtime_error&) {
+        threw = true;
+    }
+    assert(threw);
+    assert(trie.search("apple"));
+
+    trie.insert("app");
+    trie.removeWord("apple");
+    assert(trie.search("app"));
+    assert(!trie.search("apple"));
+    trie.removeWord("app");
+    assert(!trie.search("app"));
+    trie.insert("new");
+    assert(trie.search("new"));
+}
+
 /**
  * Main function
  */
 int main() {
+    test();
     Trie trie;
     trie.insert("hel");
     trie.insert("hello");
