@@ -1,66 +1,72 @@
-// Longest common subsequence - Dynamic Programming
+/**
+ * @file
+ * @brief Longest common subsequence using dynamic programming.
+ */
+#include <algorithm>
+#include <cassert>
+#include <cstddef>
 #include <iostream>
+#include <string>
 #include <vector>
-using namespace std;
 
-void Print(int trace[20][20], int m, int n, string a) {
-    if (m == 0 || n == 0) {
-        return;
-    }
-    if (trace[m][n] == 1) {
-        Print(trace, m - 1, n - 1, a);
-        cout << a[m - 1];
-    } else if (trace[m][n] == 2) {
-        Print(trace, m - 1, n, a);
-    } else if (trace[m][n] == 3) {
-        Print(trace, m, n - 1, a);
-    }
-}
+/**
+ * @brief Find a longest subsequence shared by two strings.
+ * @param a first string
+ * @param b second string
+ * @return A longest common subsequence, moving left on ties.
+ * @details The table stores the LCS length for each pair of prefixes.
+ * Filling it takes O(mn) time and space. Backtracking takes O(m+n) time
+ * and reuses the lengths without a separate table of directions.
+ */
+static std::string lcs(const std::string& a, const std::string& b) {
+    std::size_t i = a.size();
+    std::size_t j = b.size();
+    std::vector<std::vector<std::size_t>> lengths(
+        i + 1, std::vector<std::size_t>(j + 1));
 
-int lcs(string a, string b) {
-    int m = a.length(), n = b.length();
-    std::vector<std::vector<int> > res(m + 1, std::vector<int>(n + 1));
-    int trace[20][20];
-
-    // fills up the arrays with zeros.
-    for (int i = 0; i < m + 1; i++) {
-        for (int j = 0; j < n + 1; j++) {
-            res[i][j] = 0;
-            trace[i][j] = 0;
-        }
-    }
-
-    for (int i = 0; i < m + 1; ++i) {
-        for (int j = 0; j < n + 1; ++j) {
-            if (i == 0 || j == 0) {
-                res[i][j] = 0;
-                trace[i][j] = 0;
-            }
-
-            else if (a[i - 1] == b[j - 1]) {
-                res[i][j] = 1 + res[i - 1][j - 1];
-                trace[i][j] = 1;  // 1 means trace the matrix in upper left
-                                  // diagonal direction.
+    for (std::size_t row = 1; row <= i; ++row) {
+        for (std::size_t col = 1; col <= j; ++col) {
+            if (a[row - 1] == b[col - 1]) {
+                lengths[row][col] = 1 + lengths[row - 1][col - 1];
             } else {
-                if (res[i - 1][j] > res[i][j - 1]) {
-                    res[i][j] = res[i - 1][j];
-                    trace[i][j] =
-                        2;  // 2 means trace the matrix in upwards direction.
-                } else {
-                    res[i][j] = res[i][j - 1];
-                    trace[i][j] =
-                        3;  //  means trace the matrix in left direction.
-                }
+                lengths[row][col] =
+                    std::max(lengths[row - 1][col], lengths[row][col - 1]);
             }
         }
     }
-    Print(trace, m, n, a);
-    return res[m][n];
+
+    std::string result(lengths[i][j], ' ');
+    std::size_t pos = result.size();
+    while (i > 0 && j > 0) {
+        if (a[i - 1] == b[j - 1]) {
+            result[--pos] = a[i - 1];
+            --i;
+            --j;
+        } else if (lengths[i - 1][j] > lengths[i][j - 1]) {
+            --i;
+        } else {
+            --j;
+        }
+    }
+    return result;
 }
 
+/** @brief Check empty inputs, ties and strings beyond the old trace limit. */
+static void test() {
+    assert(lcs("", "abc").empty());
+    assert(lcs("abc", "xyz").empty());
+    assert(lcs("ab", "ba") == "b");
+    assert(lcs("abcde", "ace") == "ace");
+    const std::string repeated(32, 'a');
+    assert(lcs(repeated, repeated) == repeated);
+}
+
+/** @brief Print the subsequence followed by its length. */
 int main() {
-    string a, b;
-    cin >> a >> b;
-    cout << lcs(a, b);
+    test();
+    std::string a, b;
+    std::cin >> a >> b;
+    const auto sequence = lcs(a, b);
+    std::cout << sequence << sequence.size();
     return 0;
 }
