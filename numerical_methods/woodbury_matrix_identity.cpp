@@ -2,10 +2,14 @@
  * @file
  * @brief Implementation of the
  * [Woodbury matrix identity](https://en.wikipedia.org/wiki/Woodbury_matrix_identity)
- * for rank-k matrix inverse updates and rank-1 downdating.
+ * for rank-\f$k\f$ matrix inverse updates and rank-1 downdating.
  * @details
- * Computes (A + U C V)^(-1) = A^(-1) - A^(-1) U (C^(-1) + V A^(-1) U)^(-1) V A^(-1)
- * given A^(-1), reducing update complexity from O(n^3) to O(n^2 k + k^3).
+ * Given \f$A^{-1}\f$, computes the updated inverse via the Woodbury identity:
+ * \f[
+ * (A + U C V)^{-1} = A^{-1} - A^{-1} U (C^{-1} + V A^{-1} U)^{-1} V A^{-1}
+ * \f]
+ * reducing the update complexity from \f$\mathcal{O}(n^3)\f$ to
+ * \f$\mathcal{O}(n^2 k + k^3)\f$.
  * @author [samissue-He](https://github.com/samissue-He)
  */
 
@@ -49,14 +53,15 @@ void validate_rectangular(const Matrix& mat) {
 }
 
 /**
- * @brief Multiply two matrices A (m x p) and B (p x n).
- * @param a left matrix
- * @param b right matrix
- * @return product matrix of size m x n
+ * @brief Multiply two matrices \f$A\f$ (\f$m \times p\f$) and \f$B\f$
+ * (\f$p \times n\f$).
+ * @param a left matrix \f$A\f$ of size \f$m \times p\f$
+ * @param b right matrix \f$B\f$ of size \f$p \times n\f$
+ * @return product matrix \f$A B\f$ of size \f$m \times n\f$
  * @throws std::invalid_argument if either matrix is empty/jagged or dimensions
  * do not align
  */
-Matrix multiply(const Matrix& a, const Matrix& b) {
+[[nodiscard]] Matrix multiply(const Matrix& a, const Matrix& b) {
     validate_rectangular(a);
     validate_rectangular(b);
     if (a[0].size() != b.size()) {
@@ -79,15 +84,15 @@ Matrix multiply(const Matrix& a, const Matrix& b) {
 }
 
 /**
- * @brief Solve A X = B for square A (k x k) using partial-pivoting Gaussian
- * elimination.
- * @param a square coefficient matrix
- * @param b right-hand side matrix (k x m)
- * @return solution matrix X (k x m)
- * @throws std::invalid_argument if A/B are invalid, dimensions mismatch, or A
- * is singular
+ * @brief Solve \f$A X = B\f$ for a square \f$k \times k\f$ matrix \f$A\f$ using
+ * partial-pivoting Gaussian elimination.
+ * @param a square coefficient matrix \f$A\f$ (\f$k \times k\f$)
+ * @param b right-hand side matrix \f$B\f$ (\f$k \times m\f$)
+ * @return solution matrix \f$X\f$ (\f$k \times m\f$)
+ * @throws std::invalid_argument if \f$A\f$ or \f$B\f$ is invalid, dimensions
+ * mismatch, or \f$A\f$ is singular
  */
-Matrix solve_linear_system(Matrix a, Matrix b) {
+[[nodiscard]] Matrix solve_linear_system(Matrix a, Matrix b) {
     validate_rectangular(a);
     validate_rectangular(b);
     if (a.size() != a[0].size()) {
@@ -146,13 +151,14 @@ Matrix solve_linear_system(Matrix a, Matrix b) {
 }
 
 /**
- * @brief Compute the inverse of a small k x k square matrix.
- * @param mat square matrix
- * @return inverse matrix
- * @throws std::invalid_argument if mat is empty, jagged, non-square, or
+ * @brief Compute the inverse \f$M^{-1}\f$ of a small \f$k \times k\f$ square
+ * matrix \f$M\f$.
+ * @param mat square matrix \f$M\f$ (\f$k \times k\f$)
+ * @return inverse matrix \f$M^{-1}\f$ (\f$k \times k\f$)
+ * @throws std::invalid_argument if `mat` is empty, jagged, non-square, or
  * singular
  */
-Matrix invert_small_matrix(const Matrix& mat) {
+[[nodiscard]] Matrix invert_small_matrix(const Matrix& mat) {
     validate_rectangular(mat);
     const std::size_t k = mat.size();
     if (mat[0].size() != k) {
@@ -166,20 +172,31 @@ Matrix invert_small_matrix(const Matrix& mat) {
 }
 
 /**
- * @brief Compute (A + U C V)^(-1) using the Woodbury matrix identity given
- * A^(-1).
+ * @brief Compute \f$(A + U C V)^{-1}\f$ using the Woodbury matrix identity
+ * given \f$A^{-1}\f$.
+ * @details
+ * Evaluates
+ * \f[
+ * (A + U C V)^{-1} = A^{-1} - A^{-1} U (C^{-1} + V A^{-1} U)^{-1} V A^{-1}
+ * \f]
+ * by solving the \f$k \times k\f$ linear system
+ * \f$(C^{-1} + V A^{-1} U) Y = V A^{-1}\f$ instead of inverting the
+ * capacitance matrix explicitly.
  * @note The caller is responsible for ensuring that `a_inv` is the true
- * inverse of A; this function does not verify `a_inv` against A.
- * @param a_inv inverse of base matrix A (n x n)
- * @param u_matrix update factor U (n x k)
- * @param c_matrix inner weight matrix C (k x k)
- * @param v_matrix update factor V (k x n)
- * @return updated inverse matrix (n x n)
- * @throws std::invalid_argument on dimension mismatch or singular C /
- * capacitance matrix
+ * inverse \f$A^{-1}\f$ of \f$A\f$; this function does not verify `a_inv`
+ * against \f$A\f$.
+ * @param a_inv inverse of base matrix \f$A\f$ (\f$n \times n\f$)
+ * @param u_matrix update factor \f$U\f$ (\f$n \times k\f$)
+ * @param c_matrix inner weight matrix \f$C\f$ (\f$k \times k\f$)
+ * @param v_matrix update factor \f$V\f$ (\f$k \times n\f$)
+ * @return updated inverse matrix \f$(A + U C V)^{-1}\f$ (\f$n \times n\f$)
+ * @throws std::invalid_argument on dimension mismatch or singular \f$C\f$ /
+ * capacitance matrix \f$C^{-1} + V A^{-1} U\f$
  */
-Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
-                        const Matrix& c_matrix, const Matrix& v_matrix) {
+[[nodiscard]] Matrix woodbury_inverse(const Matrix& a_inv,
+                                      const Matrix& u_matrix,
+                                      const Matrix& c_matrix,
+                                      const Matrix& v_matrix) {
     validate_rectangular(a_inv);
     validate_rectangular(u_matrix);
     validate_rectangular(c_matrix);
@@ -190,7 +207,8 @@ Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
     if (a_inv[0].size() != n || c_matrix[0].size() != k ||
         u_matrix.size() != n || u_matrix[0].size() != k ||
         v_matrix.size() != k || v_matrix[0].size() != n) {
-        throw std::invalid_argument("incompatible dimensions for Woodbury update");
+        throw std::invalid_argument(
+            "incompatible dimensions for Woodbury update");
     }
 
     const Matrix a_inv_u = multiply(a_inv, u_matrix);
@@ -205,8 +223,9 @@ Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
         }
     }
 
-    // Solve K * Y = V A^(-1) instead of inverting K explicitly for better stability.
-    const Matrix correction = multiply(a_inv_u, solve_linear_system(capacitance, v_a_inv));
+    // Solve K * Y = V A^(-1) instead of inverting K for better stability.
+    const Matrix correction =
+        multiply(a_inv_u, solve_linear_system(capacitance, v_a_inv));
     Matrix updated_inv(n, std::vector<double>(n, 0.0));
     for (std::size_t i = 0; i < n; ++i) {
         for (std::size_t j = 0; j < n; ++j) {
@@ -217,19 +236,23 @@ Matrix woodbury_inverse(const Matrix& a_inv, const Matrix& u_matrix,
 }
 
 /**
- * @brief Compute (A - u v^T)^(-1) given A^(-1) as a rank-1 downdate.
+ * @brief Compute \f$(A - u v^{T})^{-1}\f$ given \f$A^{-1}\f$ as a rank-1
+ * downdate (Sherman-Morrison special case with \f$C = [-1]\f$).
  * @note The caller is responsible for ensuring that `a_inv` is the true
- * inverse of A; this function does not verify `a_inv` against A.
- * @param a_inv inverse of base matrix A (n x n)
- * @param u_vec column vector u of length n
- * @param v_vec row vector v of length n
- * @return downdated inverse matrix (n x n)
+ * inverse \f$A^{-1}\f$ of \f$A\f$; this function does not verify `a_inv`
+ * against \f$A\f$.
+ * @param a_inv inverse of base matrix \f$A\f$ (\f$n \times n\f$)
+ * @param u_vec column vector \f$u\f$ of length \f$n\f$
+ * @param v_vec row vector \f$v\f$ of length \f$n\f$
+ * @return downdated inverse matrix \f$(A - u v^{T})^{-1}\f$ (\f$n \times n\f$)
  * @throws std::invalid_argument on dimension mismatch or singular update
  */
-Matrix rank_one_downdate(const Matrix& a_inv, const std::vector<double>& u_vec,
-                         const std::vector<double>& v_vec) {
+[[nodiscard]] Matrix rank_one_downdate(const Matrix& a_inv,
+                                       const std::vector<double>& u_vec,
+                                       const std::vector<double>& v_vec) {
     if (u_vec.size() != v_vec.size() || u_vec.empty()) {
-        throw std::invalid_argument("u_vec and v_vec must be non-empty of equal size");
+        throw std::invalid_argument(
+            "u_vec and v_vec must be non-empty of equal size");
     }
     Matrix u_mat(u_vec.size(), std::vector<double>(1, 0.0));
     for (std::size_t i = 0; i < u_vec.size(); ++i) {
@@ -250,6 +273,7 @@ static void tests() {
     using numerical_methods::woodbury::invert_small_matrix;
     using numerical_methods::woodbury::multiply;
     using numerical_methods::woodbury::rank_one_downdate;
+    using numerical_methods::woodbury::solve_linear_system;
     using numerical_methods::woodbury::woodbury_inverse;
 
     const Matrix a = {{2.0, 1.0, 0.0}, {1.0, 3.0, 1.0}, {0.0, 1.0, 2.0}};
@@ -277,7 +301,8 @@ static void tests() {
     const Matrix b = {{5.0, 1.0, 0.0}, {1.0, 4.0, 1.0}, {0.0, 1.0, 3.0}};
     const std::vector<double> u_vec = {1.0, 0.0, 1.0};
     const std::vector<double> v_vec = {0.5, 1.0, 0.5};
-    const Matrix downdated_inv = rank_one_downdate(invert_small_matrix(b), u_vec, v_vec);
+    const Matrix downdated_inv =
+        rank_one_downdate(invert_small_matrix(b), u_vec, v_vec);
     Matrix b_downdated = b;
     for (std::size_t i = 0; i < 3; ++i) {
         for (std::size_t j = 0; j < 3; ++j) {
@@ -294,8 +319,9 @@ static void tests() {
 
     bool threw_singular = false;
     try {
-        (void)woodbury_inverse({{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {1.0}}, {{0.0}},
-                               {{1.0, 1.0}});
+        static_cast<void>(woodbury_inverse({{1.0, 0.0}, {0.0, 1.0}},
+                                           {{1.0}, {1.0}}, {{0.0}},
+                                           {{1.0, 1.0}}));
     } catch (const std::invalid_argument&) {
         threw_singular = true;
     }
@@ -304,8 +330,9 @@ static void tests() {
     // Dimension mismatch in woodbury_inverse (U has 3 rows, A^-1 is 2x2)
     bool threw_woodbury_mismatch = false;
     try {
-        (void)woodbury_inverse({{1.0, 0.0}, {0.0, 1.0}},
-                               {{1.0}, {1.0}, {1.0}}, {{1.0}}, {{1.0, 1.0}});
+        static_cast<void>(woodbury_inverse({{1.0, 0.0}, {0.0, 1.0}},
+                                           {{1.0}, {1.0}, {1.0}}, {{1.0}},
+                                           {{1.0, 1.0}}));
     } catch (const std::invalid_argument&) {
         threw_woodbury_mismatch = true;
     }
@@ -314,7 +341,8 @@ static void tests() {
     // Dimension mismatch in multiply (2x2 times 3x1)
     bool threw_multiply_mismatch = false;
     try {
-        (void)multiply({{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {2.0}, {3.0}});
+        static_cast<void>(
+            multiply({{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {2.0}, {3.0}}));
     } catch (const std::invalid_argument&) {
         threw_multiply_mismatch = true;
     }
@@ -323,8 +351,8 @@ static void tests() {
     // Dimension mismatch in solve_linear_system (non-square A and mismatched B)
     bool threw_solve_non_square = false;
     try {
-        (void)numerical_methods::woodbury::solve_linear_system(
-            {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}}, {{1.0}, {2.0}});
+        static_cast<void>(solve_linear_system(
+            {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}}, {{1.0}, {2.0}}));
     } catch (const std::invalid_argument&) {
         threw_solve_non_square = true;
     }
@@ -332,18 +360,28 @@ static void tests() {
 
     bool threw_solve_rhs_mismatch = false;
     try {
-        (void)numerical_methods::woodbury::solve_linear_system(
-            {{1.0, 0.0}, {0.0, 1.0}}, {{1.0}, {2.0}, {3.0}});
+        static_cast<void>(solve_linear_system({{1.0, 0.0}, {0.0, 1.0}},
+                                              {{1.0}, {2.0}, {3.0}}));
     } catch (const std::invalid_argument&) {
         threw_solve_rhs_mismatch = true;
     }
     assert(threw_solve_rhs_mismatch);
 
+    // Non-square matrix in invert_small_matrix (2x3)
+    bool threw_invert_non_square = false;
+    try {
+        static_cast<void>(
+            invert_small_matrix({{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}}));
+    } catch (const std::invalid_argument&) {
+        threw_invert_non_square = true;
+    }
+    assert(threw_invert_non_square);
+
     // Dimension mismatch in rank_one_downdate (vector length != A^-1 size)
     bool threw_downdate_mismatch = false;
     try {
-        (void)rank_one_downdate({{1.0, 0.0}, {0.0, 1.0}}, {1.0, 2.0, 3.0},
-                                {1.0, 2.0, 3.0});
+        static_cast<void>(rank_one_downdate({{1.0, 0.0}, {0.0, 1.0}},
+                                            {1.0, 2.0, 3.0}, {1.0, 2.0, 3.0}));
     } catch (const std::invalid_argument&) {
         threw_downdate_mismatch = true;
     }
