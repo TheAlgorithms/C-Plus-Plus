@@ -4,14 +4,13 @@
  * Search](https://en.wikipedia.org/wiki/Jump_search)
  */
 #include <algorithm>
+#include <cassert>
 #include <cmath>
 #include <iostream>
-#include <cassert>
 
 /** jump search implementation
  */
 int jumpSearch(int arr[], int x, int n) {
-
     // Returns early if array is empty
     if (n <= 0) return -1;
 
@@ -57,8 +56,7 @@ int main() {
     // Print the index where 'x' is located
     std::cout << "\nNumber " << x << " is at index " << index;
 
-    // Empty array
+    // Empty array, prints nothing if works
     assert(jumpSearch(arr, x, 0) == -1);
-
     return 0;
 }
