@@ -6,29 +6,67 @@
 #include <algorithm>
 #include <cassert>
 #include <climits>
+#include <cstdint>
 #include <cstddef>
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @namespace sorting
+ * @brief Sorting algorithms
+ */
 namespace sorting {
 
-/**
- * @brief Returns the maximum element in a vector.
- * @param arr Input vector.
- * @return Maximum element.
- */
-int max_element(const std::vector<int> &arr) {
-    return *std::max_element(arr.begin(), arr.end());
-}
+namespace {
+
+/// Maximum allowed value range for counting sort.
+constexpr std::int64_t kMaxRange = 100000000LL;
 
 /**
- * @brief Returns the minimum element in a vector.
- * @param arr Input vector.
- * @return Minimum element.
+ * @brief Sorts a vector of integers using counting sort.
+ * @param arr Input vector to sort.
+ * @return A new vector containing the sorted elements.
+ * @throws std::length_error If the value range is too large.
  */
-int min_element(const std::vector<int> &arr) {
-    return *std::min_element(arr.begin(), arr.end());
+std::vector<int> counting_sort_impl(const std::vector<int> &arr) {
+    if (arr.empty()) {
+        return {};
+    }
+
+    const auto [min_it, max_it] =
+        std::minmax_element(arr.begin(), arr.end());
+    const int min = *min_it;
+    const int max = *max_it;
+
+    const std::int64_t range =
+        static_cast<std::int64_t>(max) - static_cast<std::int64_t>(min) + 1;
+    if (range > kMaxRange) {
+        throw std::length_error("counting_sort value range is too large");
+    }
+
+    std::vector<int> sorted_arr(arr.size());
+    std::vector<std::size_t> count(static_cast<std::size_t>(range), 0);
+
+    for (int value : arr) {
+        ++count[static_cast<std::size_t>(
+            static_cast<std::int64_t>(value) - min)];
+    }
+
+    for (std::size_t i = 1; i < count.size(); ++i) {
+        count[i] += count[i - 1];
+    }
+
+    for (std::size_t i = arr.size(); i-- > 0;) {
+        const std::size_t index = static_cast<std::size_t>(
+            static_cast<std::int64_t>(arr[i]) - min);
+        sorted_arr[count[index] - 1] = arr[i];
+        --count[index];
+    }
+
+    return sorted_arr;
 }
+
+}  // namespace
 
 /**
  * @brief Sorts a vector of integers using counting sort.
@@ -37,41 +75,13 @@ int min_element(const std::vector<int> &arr) {
  * @throws std::length_error If the value range is too large.
  */
 std::vector<int> counting_sort(const std::vector<int> &arr) {
-    if (arr.empty()) {
-        return {};
-    }
-
-    const int max = max_element(arr);
-    const int min = min_element(arr);
-
-    const long long range = static_cast<long long>(max) - min + 1;
-    if (range > 100000000LL) {
-        throw std::length_error("counting_sort value range is too large");
-    }
-
-    std::vector<int> sorted_arr(arr.size());
-    std::vector<std::size_t> count(static_cast<std::size_t>(range), 0);
-
-    for (int value : arr) {
-        ++count[static_cast<std::size_t>(value - min)];
-    }
-
-    for (std::size_t i = 1; i < count.size(); ++i) {
-        count[i] += count[i - 1];
-    }
-
-    for (std::size_t i = arr.size(); i-- > 0;) {
-        const std::size_t index = static_cast<std::size_t>(arr[i] - min);
-        sorted_arr[count[index] - 1] = arr[i];
-        --count[index];
-    }
-
-    return sorted_arr;
+    return counting_sort_impl(arr);
 }
 
 }  // namespace sorting
 
-void test() {
+/// @cond test
+static void test() {
     std::vector<int> arr = {47, 65, 20, 66, 25, 53, 64, 69, 72, 22,
                             74, 25, 53, 15, 42, 36, 4,  69, 86, 19};
     const std::vector<int> expected = {4,  15, 19, 20, 22, 25, 25, 36, 42, 47,
@@ -101,3 +111,4 @@ int main() {
     test();
     return 0;
 }
+/// @endcond
