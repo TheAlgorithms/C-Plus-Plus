@@ -7,13 +7,13 @@
  * These implementations support multiple return types.
  * @author [OGScorpion](https://github.com/OGScorpion)
  */
-#include <cassert>      /// for assert
-#include <cmath>        /// for M_PI definition and pow() and abs()
-#include <cstdint>      /// for uint16_t datatype
-#include <iostream>     /// for IO operations
-#include <type_traits>  /// for type restriction
+#include <cassert>      // for assert
+#include <cmath>        // for pow() and abs()
+#include <cstdint>      // for uint16_t datatype
+#include <iostream>     // for IO operations
+#include <type_traits>  // for type restriction
 
-constexpr double M_PI = std::acos(-1);
+constexpr double pi = 3.14159265358979323846; ///< Value of \f$\pi\f$
 
 /**
  * @namespace math
@@ -73,7 +73,7 @@ T triangle_perimeter(T side1, T side2, T side3) {
 template <typename T>
 T circle_perimeter(T radius) {
     static_assert(std::is_arithmetic_v<T>, "Type T must be arithmetic type");
-    return 2 * M_PI * radius;
+    return 2 * pi * radius;
 }
 
 /**
