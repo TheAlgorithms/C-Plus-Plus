@@ -4,6 +4,7 @@
  * @author Anmol3299
  * \brief A basic implementation of trie class to store only lower-case strings.
  */
+#include <array>      // for std::array
 #include <cassert>   // for assert
 #include <stdexcept> // for std::runtime_error
 #include <iostream>  // for io operations
@@ -28,7 +29,7 @@ class Trie {
     struct TrieNode {
         // An array of pointers of size 26 which tells if a character of word is
         // present or not.
-        std::shared_ptr<TrieNode> character[ALPHABETS]{nullptr};
+        std::array<std::shared_ptr<TrieNode>, ALPHABETS> character{};
 
         bool isEndOfWord{false};
     };
