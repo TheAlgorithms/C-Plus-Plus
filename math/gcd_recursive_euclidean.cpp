@@ -10,6 +10,10 @@
 #include <iostream>
 #include <stdexcept>
 
+/**
+ * @brief Mathematical algorithms
+ * @namespace math
+ */
 namespace math {
 /**
  * @brief Compute the GCD using the identity gcd(a, b) = gcd(b, a % b).
@@ -28,6 +32,7 @@ int gcd(int num1, int num2) {
 }
 }  // namespace math
 
+/// @cond test
 /** @brief Check valid pairs and both argument positions for domain errors. */
 static void test() {
     assert(math::gcd(120, 7) == 1);
@@ -61,3 +66,4 @@ int main() {
     std::cout << "gcd of 289,204 is " << (math::gcd(289, 204)) << '\n';
     return 0;
 }
+/// @endcond
