@@ -13,6 +13,16 @@
  * element (putting it in sorted order), and moving the subvector boundaries one
  * element to the right.
  *
+ * ### Implementation
+ *
+ * SelectionSort
+ * The algorithm divides the input vector into two parts: the subvector of items
+ * already sorted, which is built up from left to right. Initially, the sorted
+ * subvector is empty and the unsorted subvector is the entire input vector. The
+ * algorithm proceeds by finding the smallest element in the unsorted subvector,
+ * exchanging (swapping) it with the leftmost unsorted element (putting it in
+ * sorted order), and moving the subvector boundaries one element to the right.
+ *
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  * @author Unknown author
  */
