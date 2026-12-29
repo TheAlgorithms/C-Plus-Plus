@@ -5,10 +5,10 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-#include <iostream>
 #include <string>
 #include <vector>
 
+namespace dynamic_programming {
 /**
  * @brief Find a longest subsequence shared by two strings.
  * @param a first string
@@ -51,8 +51,12 @@ static std::string lcs(const std::string& a, const std::string& b) {
     return result;
 }
 
+}  // namespace dynamic_programming
+
+/// @cond test
 /** @brief Check empty inputs, ties and strings beyond the old trace limit. */
 static void test() {
+    using dynamic_programming::lcs;
     assert(lcs("", "abc").empty());
     assert(lcs("abc", "xyz").empty());
     assert(lcs("ab", "ba") == "b");
@@ -61,12 +65,8 @@ static void test() {
     assert(lcs(repeated, repeated) == repeated);
 }
 
-/** @brief Print the subsequence followed by its length. */
 int main() {
     test();
-    std::string a, b;
-    std::cin >> a >> b;
-    const auto sequence = lcs(a, b);
-    std::cout << sequence << sequence.size();
     return 0;
 }
+/// @endcond
