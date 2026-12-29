@@ -1,6 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"d8/df2/classadaline.html#a28160d17e492597a2f112e0d38551cda":[9,0,21,8],
 "d8/df2/classadaline.html#a4cd8fe438032fedaa66f93bfd66f5492":[9,0,21,9],
 "d8/df2/classadaline.html#a74e3c6c037b67895014414c5d75465e5":[9,0,21,3],
 "d8/df2/classadaline.html#a8d61f9ed872eef26bca39388cbda6a91":[9,0,21,4],
@@ -249,5 +248,6 @@ var NAVTREEINDEX7 =
 "d9/dfd/comb__sort_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,23,7,2],
 "d9/dfd/comb__sort_8cpp.html#aede08143e63105faba10e9ee8e745fd5":[10,0,23,7,1],
 "d9/dfd/comb__sort_8cpp_source.html":[10,0,23,7],
-"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html":[9,0,10,0,1]
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html":[9,0,10,0,1],
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a0a26aa9ad3d73707370d9fe83707aca4":[9,0,10,0,1,5]
 };

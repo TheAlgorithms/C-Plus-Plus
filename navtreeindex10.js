@@ -1,6 +1,5 @@
 var NAVTREEINDEX10 =
 {
-"dc/d53/classtests_1_1_circular_linked_list.html#a398d6cc927a2c8e4a156ae2806f48986":[9,0,20,0,4],
 "dc/d53/classtests_1_1_circular_linked_list.html#a3b7bbb0918c261bc216aef9e6dd39aa4":[8,0,130,0,6],
 "dc/d53/classtests_1_1_circular_linked_list.html#a3b7bbb0918c261bc216aef9e6dd39aa4":[9,0,20,0,6],
 "dc/d53/classtests_1_1_circular_linked_list.html#a424b17ddc672b25fe0bd9dc8612fba21":[8,0,130,0,11],
@@ -233,14 +232,12 @@ var NAVTREEINDEX10 =
 "dd/d43/namespace_m_d5.html":[8,0,72],
 "dd/d47/namespacemath.html":[8,0,71],
 "dd/d47/namespacemath.html#a04065193d190d605e1f0d0d93a87e244":[8,0,71,23],
-"dd/d47/namespacemath.html#a0efb235330ff48e14fd31faaccbcebb3":[8,0,71,28],
 "dd/d47/namespacemath.html#a1d4df7a4e43a2eac1acc0ac610487c73":[8,0,71,14],
 "dd/d47/namespacemath.html#a2565c745aac2f9561cc6fd9e56d9b77a":[8,0,71,21],
 "dd/d47/namespacemath.html#a2d704a7b72a6b2db8b76c8581b577b2c":[8,0,71,48],
 "dd/d47/namespacemath.html#a3277e65a8f380e7632791975bfba0efb":[8,0,71,17],
 "dd/d47/namespacemath.html#a34d66a77c19ce9b8b3a3d14352b34551":[8,0,71,40],
 "dd/d47/namespacemath.html#a35d4cc5ee702f942f648c160ba00e831":[8,0,71,41],
-"dd/d47/namespacemath.html#a3d1e4db743b189f309327572663415f3":[8,0,71,47],
 "dd/d47/namespacemath.html#a3fdc74c24697ec5bb5c3698c96117c12":[8,0,71,37],
 "dd/d47/namespacemath.html#a3fe35440c27758ecc2287e08217d63a7":[8,0,71,9],
 "dd/d47/namespacemath.html#a40e36c67da78d2131408c57ee091ad75":[8,0,71,7],
@@ -249,5 +246,8 @@ var NAVTREEINDEX10 =
 "dd/d47/namespacemath.html#a5a5599ea23bba862516aa96a962ade04":[8,0,71,5],
 "dd/d47/namespacemath.html#a5de184925e68658f15415dd53954df4f":[8,0,71,27],
 "dd/d47/namespacemath.html#a6c72f756a7bf1b9043c357e3fe7814ca":[8,0,71,19],
-"dd/d47/namespacemath.html#a6d64083d33c1c74e6b968901bc354db9":[8,0,71,0]
+"dd/d47/namespacemath.html#a6d64083d33c1c74e6b968901bc354db9":[8,0,71,0],
+"dd/d47/namespacemath.html#a6e2dff75c5de70455b90c799d6ad6967":[8,0,71,25],
+"dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a":[8,0,71,16],
+"dd/d47/namespacemath.html#a8998ca7b1886d1d7d00aef3b457a9b1b":[8,0,71,11]
 };

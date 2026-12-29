@@ -157,8 +157,7 @@ var NAVTREEINDEX2 =
 "d3/dfe/horspool_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,24,3,2],
 "d3/dfe/horspool_8cpp_source.html":[10,0,24,3],
 "d3/dfe/perimeter_8cpp.html":[10,0,14,46],
-"d3/dfe/perimeter_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,14,46,8],
-"d3/dfe/perimeter_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,14,46,3],
+"d3/dfe/perimeter_8cpp.html#ad172e8d1a294401209781f9aeaa77410":[10,0,14,46,8],
 "d3/dfe/perimeter_8cpp_source.html":[10,0,14,46],
 "d4/d08/sha256_8cpp.html":[10,0,12,6],
 "d4/d08/sha256_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,12,6,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX2 =
 "d4/d86/large__number_8h_source.html":[10,0,14,31],
 "d4/d8b/gray__code_8cpp.html":[10,0,1,5],
 "d4/d8b/gray__code_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,1,5,2],
-"d4/d8b/gray__code_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,1,5,1]
+"d4/d8b/gray__code_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,1,5,1],
+"d4/d8b/gray__code_8cpp_source.html":[10,0,1,5]
 };

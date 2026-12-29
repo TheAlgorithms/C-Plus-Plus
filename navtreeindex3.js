@@ -1,6 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"d4/d8b/gray__code_8cpp_source.html":[10,0,1,5],
 "d4/d8d/jarvis__algorithm_8cpp.html":[10,0,8,2],
 "d4/d8d/jarvis__algorithm_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,8,2,3],
 "d4/d8d/jarvis__algorithm_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,8,2,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX3 =
 "d5/d91/namespacesorting.html#a7bfe11bd4703eacd1dab93f25ec639c5":[8,0,115,20],
 "d5/d91/namespacesorting.html#a8fe6bac9e03f58abcc2ce26ef3de1b5f":[8,0,115,3],
 "d5/d91/namespacesorting.html#a9f59fe72dacc1f1218ef3c303d843168":[8,0,115,13],
-"d5/d91/namespacesorting.html#aa26de383227859210f14dcf12201a079":[8,0,115,7]
+"d5/d91/namespacesorting.html#aa26de383227859210f14dcf12201a079":[8,0,115,7],
+"d5/d91/namespacesorting.html#aa3677f87b5b4756bc77e9e34c5f27935":[8,0,115,1]
 };

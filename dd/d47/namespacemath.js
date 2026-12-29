@@ -28,7 +28,7 @@ var namespacemath =
     [ "n_choose_r", "dd/d47/namespacemath.html#a6e2dff75c5de70455b90c799d6ad6967", null ],
     [ "n_polygon_surface_perimeter", "dd/d47/namespacemath.html#aa8592c3279c41a2c6d4d64eeb488f63f", null ],
     [ "parallelogram_area", "dd/d47/namespacemath.html#a5de184925e68658f15415dd53954df4f", null ],
-    [ "parallelogram_perimeter", "dd/d47/namespacemath.html#a0efb235330ff48e14fd31faaccbcebb3", null ],
+    [ "parallelogram_perimeter", "dd/d47/namespacemath.html#aa11f612506b6ed3c8e5251dfdf5450e9", null ],
     [ "phiFunction", "dd/d47/namespacemath.html#ac37d3ba52eb296597d7a024ba8c4a5a5", null ],
     [ "power", "dd/d47/namespacemath.html#afcd07701d73ed65cd616bcba02737f3d", null ],
     [ "power_of_two", "dd/d47/namespacemath.html#a8a48be4d7f14e34c5c92925bc1cbf3bb", null ],
@@ -47,6 +47,6 @@ var namespacemath =
     [ "sum_of_divisor", "dd/d47/namespacemath.html#af05567415a9ea36c254b54e3d5a2152a", null ],
     [ "test_eval", "dd/d47/namespacemath.html#a50936ee98f4d40f17823befc65a32aec", null ],
     [ "triangle_area", "dd/d47/namespacemath.html#ab3b920cc56442abd92279ba23b50f4dc", null ],
-    [ "triangle_perimeter", "dd/d47/namespacemath.html#a3d1e4db743b189f309327572663415f3", null ],
+    [ "triangle_perimeter", "dd/d47/namespacemath.html#ab6a15587f3213c9cd9827638e8acbf85", null ],
     [ "triangle_prism_volume", "dd/d47/namespacemath.html#a2d704a7b72a6b2db8b76c8581b577b2c", null ]
 ];

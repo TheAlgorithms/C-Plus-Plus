@@ -1,6 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"d5/d91/namespacesorting.html#aa3677f87b5b4756bc77e9e34c5f27935":[8,0,115,1],
 "d5/d91/namespacesorting.html#aac8f44b28b4aa96444383030b28f8b34":[8,0,115,11],
 "d5/d91/namespacesorting.html#ae3a775d99dbbb94c130a973df0cfddcf":[8,0,115,16],
 "d5/d91/namespacesorting.html#ae97f4dd815654c4682f564afd718e824":[8,0,115,8],
@@ -249,5 +248,6 @@ var NAVTREEINDEX4 =
 "d6/d8d/namespacemorse.html":[8,0,81],
 "d6/d9d/large__factorial_8cpp.html":[10,0,14,30],
 "d6/d9d/large__factorial_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97":[10,0,14,30,0],
-"d6/d9d/large__factorial_8cpp.html#a3f93b60e229b6683e24c4754a7106ee8":[10,0,14,30,1]
+"d6/d9d/large__factorial_8cpp.html#a3f93b60e229b6683e24c4754a7106ee8":[10,0,14,30,1],
+"d6/d9d/large__factorial_8cpp.html#a76aae4778fbe89a3d59fd61fbc050cfa":[10,0,14,30,2]
 };

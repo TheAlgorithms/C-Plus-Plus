@@ -3,7 +3,7 @@ var searchData=
   ['pal_5fpart_0',['pal_part',['../d5/d90/palindrome__partitioning_8cpp.html#a52ee22882858d2b1cf04293f02ed839a',1,'dynamic_programming::palindrome_partitioning']]],
   ['pancakesort_1',['pancakeSort',['../d3/d92/pancake__sort_8cpp.html#abff90bc0f54e4f8ea5f0330471781bd5',1,'sorting::pancake_sort']]],
   ['parallelogram_5farea_2',['parallelogram_area',['../dd/d47/namespacemath.html#a5de184925e68658f15415dd53954df4f',1,'math']]],
-  ['parallelogram_5fperimeter_3',['parallelogram_perimeter',['../dd/d47/namespacemath.html#a0efb235330ff48e14fd31faaccbcebb3',1,'math']]],
+  ['parallelogram_5fperimeter_3',['parallelogram_perimeter',['../dd/d47/namespacemath.html#aa11f612506b6ed3c8e5251dfdf5450e9',1,'math']]],
   ['partition_4',['partition',['../d1/d21/quick__sort_8cpp.html#a1b2a2cc2d319240f3b65c5b2f479ed82',1,'sorting::quick_sort::partition()'],['../d5/d91/namespacesorting.html#aac8f44b28b4aa96444383030b28f8b34',1,'sorting::partition()'],['../d1/daa/random__pivot__quick__sort_8cpp.html#a3d1c39e1ff42c04fb8ec0c0b9411cd3e',1,'sorting::random_pivot_quick_sort::partition()']]],
   ['pascal_5ftriangle_5',['pascal_triangle',['../dc/d1a/pascal__triangle_8cpp.html#a4fc0e5a112f715c3a73989450b2cc5fd',1,'pascal_triangle.cpp']]],
   ['pat_5ftest_6',['pat_test',['../d3/db2/boyer__moore_8cpp.html#ac8fac0dd4b19973da103a434143a16d2',1,'boyer_moore.cpp']]],

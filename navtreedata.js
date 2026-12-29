@@ -138,17 +138,17 @@ var NAVTREEINDEX =
 "annotated.html",
 "d1/d83/classuint256__t.html#af0a6e09fcf1cbf234ed32df6d7265a0b",
 "d3/d06/ode__semi__implicit__euler_8cpp.html#af3adf7b092a87868917ee5fb4255192b",
-"d4/d8b/gray__code_8cpp_source.html",
-"d5/d91/namespacesorting.html#aa3677f87b5b4756bc77e9e34c5f27935",
-"d6/d9d/large__factorial_8cpp.html#a76aae4778fbe89a3d59fd61fbc050cfa",
-"d8/d2e/classothers_1_1_cache_1_1_l_r_u_cache.html#a1b709333874b4633ee02a3661cd042e1",
-"d8/df2/classadaline.html#a28160d17e492597a2f112e0d38551cda",
-"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a0a26aa9ad3d73707370d9fe83707aca4",
-"db/d3c/tower__of__hanoi_8cpp.html#ab037f72a5eac476535a6cfbbcb965417",
-"dc/d53/classtests_1_1_circular_linked_list.html#a398d6cc927a2c8e4a156ae2806f48986",
-"dd/d47/namespacemath.html#a6e2dff75c5de70455b90c799d6ad6967",
-"de/d9d/classdata__structures_1_1linked__list_1_1link.html#af94c06f3220e5406245680f58b8e7081",
-"df/dce/namespacegraph.html"
+"d4/d8d/jarvis__algorithm_8cpp.html",
+"d5/d91/namespacesorting.html#aac8f44b28b4aa96444383030b28f8b34",
+"d6/d9d/large__factorial_8cpp_source.html",
+"d8/d2e/classothers_1_1_cache_1_1_l_r_u_cache.html#a2e53b5ad1368d87da501f61473eb9ea2",
+"d8/df2/classadaline.html#a4cd8fe438032fedaa66f93bfd66f5492",
+"da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a47b9bc9815a2e7123ac1dc13e5377301",
+"db/d3c/tower__of__hanoi_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4",
+"dc/d53/classtests_1_1_circular_linked_list.html#a3b7bbb0918c261bc216aef9e6dd39aa4",
+"dd/d47/namespacemath.html#a8a48be4d7f14e34c5c92925bc1cbf3bb",
+"de/dab/ncr__modulo__p_8cpp.html",
+"df/dce/namespacegraph.html#a0e30e0dca68cb6e4f671440819b35b6a"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
