@@ -13,7 +13,7 @@
 #include <iostream>     // for IO operations
 #include <type_traits>  // for type restriction
 
-constexpr double pi = 3.14159265358979323846; ///< Value of \f$\pi\f$
+constexpr double pi = 3.14159265358979323846;  ///< Value of \f$\pi\f$
 
 /**
  * @namespace math
