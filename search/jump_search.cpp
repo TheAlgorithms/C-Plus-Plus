@@ -6,10 +6,15 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <cassert>
 
 /** jump search implementation
  */
 int jumpSearch(int arr[], int x, int n) {
+
+    // Returns early if array is empty
+    if (n <= 0) return -1;
+
     // Finding block size to be jumped
     int step = std::sqrt(n);
 
@@ -51,5 +56,9 @@ int main() {
 
     // Print the index where 'x' is located
     std::cout << "\nNumber " << x << " is at index " << index;
+
+    // Empty array
+    assert(jumpSearch(arr, x, 0) == -1);
+
     return 0;
 }
