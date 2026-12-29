@@ -42,6 +42,6 @@ var searchData=
   ['forward_5feuler_39',['forward_euler',['../d6/d60/group__ode.html#gae0509f8843e2bc42de2abbd00a14b7b9',1,'ode_forward_euler.cpp']]],
   ['forward_5feuler_5fstep_40',['forward_euler_step',['../d6/d60/group__ode.html#ga195d23bbdfcb80e83c9cda45c9ad5723',1,'ode_forward_euler.cpp']]],
   ['freenode_41',['freeNode',['../d3/dce/linkedlist__implentation__usingarray_8cpp.html#a08ba214242a900e7251cec556b592f02',1,'linkedlist_implentation_usingarray.cpp']]],
-  ['front_42',['front',['../db/da9/classqueue.html#a75e231798bc706b8b0773a07f78713e7',1,'queue']]],
+  ['front_42',['front',['../db/da9/classqueue.html#a75e231798bc706b8b0773a07f78713e7',1,'queue::front()'],['../df/d44/classdata__structures_1_1_vector.html#a0665d1b095553b1f797f88990ad1dd96',1,'data_structures::Vector::front()'],['../df/d44/classdata__structures_1_1_vector.html#a372c422a52bfbca31da80f7b067c0aa2',1,'data_structures::Vector::front() const']]],
   ['full_43',['full',['../d2/dc8/classdata__structures_1_1_stack.html#aa753346c8ee5f21d4f4482398fe6d5c1',1,'data_structures::Stack']]]
 ];

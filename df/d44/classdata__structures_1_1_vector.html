@@ -172,7 +172,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad258ff07c323493443d2243f9c7211a1" id="r_ad258ff07c323493443d2243f9c7211a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad258ff07c323493443d2243f9c7211a1">pop_back</a> ()</td></tr>
 <tr class="memdesc:ad258ff07c323493443d2243f9c7211a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete element at the end of <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a>.  <br /></td></tr>
 <tr class="memitem:aa711858a002c089f5dc3a6fbe71f5f7e" id="r_aa711858a002c089f5dc3a6fbe71f5f7e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa711858a002c089f5dc3a6fbe71f5f7e">clear</a> ()</td></tr>
-<tr class="memdesc:aa711858a002c089f5dc3a6fbe71f5f7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">remove all elements from the vector  <br /></td></tr>
+<tr class="memdesc:aa711858a002c089f5dc3a6fbe71f5f7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove all elements from the vector.  <br /></td></tr>
 <tr class="memitem:a08abe00691487ba0c68334be617be8eb" id="r_a08abe00691487ba0c68334be617be8eb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a08abe00691487ba0c68334be617be8eb">empty</a> () const noexcept</td></tr>
 <tr class="memdesc:a08abe00691487ba0c68334be617be8eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> is empty.  <br /></td></tr>
 <tr class="memitem:a25cbc36df4145a95e8fb7c5144df00a9" id="r_a25cbc36df4145a95e8fb7c5144df00a9"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a25cbc36df4145a95e8fb7c5144df00a9">operator[]</a> (const std::size_t ind)</td></tr>
@@ -187,6 +187,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a57e1e981399766bc4afb9b7faaa2398c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return current size.  <br /></td></tr>
 <tr class="memitem:aea59d4eefd48101ba2f6ab7b26bdd83b" id="r_aea59d4eefd48101ba2f6ab7b26bdd83b"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#aea59d4eefd48101ba2f6ab7b26bdd83b">get_capacity</a> () const noexcept</td></tr>
 <tr class="memdesc:aea59d4eefd48101ba2f6ab7b26bdd83b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return current capacity.  <br /></td></tr>
+<tr class="memitem:a0665d1b095553b1f797f88990ad1dd96" id="r_a0665d1b095553b1f797f88990ad1dd96"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0665d1b095553b1f797f88990ad1dd96">front</a> ()</td></tr>
+<tr class="memdesc:a0665d1b095553b1f797f88990ad1dd96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the first element.  <br /></td></tr>
+<tr class="memitem:a372c422a52bfbca31da80f7b067c0aa2" id="r_a372c422a52bfbca31da80f7b067c0aa2"><td class="memItemLeft">const T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a372c422a52bfbca31da80f7b067c0aa2">front</a> () const</td></tr>
+<tr class="memdesc:a372c422a52bfbca31da80f7b067c0aa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Const reference to the first element.  <br /></td></tr>
+<tr class="memitem:a52ea0293238e1549692a779250a9053a" id="r_a52ea0293238e1549692a779250a9053a"><td class="memItemLeft">T *&#160;</td><td class="memItemRight"><a class="el" href="#a52ea0293238e1549692a779250a9053a">data</a> () noexcept</td></tr>
+<tr class="memdesc:a52ea0293238e1549692a779250a9053a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to internal_array.  <br /></td></tr>
+<tr class="memitem:ad4fce15208882f02fe3c8aaa20a8cec5" id="r_ad4fce15208882f02fe3c8aaa20a8cec5"><td class="memItemLeft">const T *&#160;</td><td class="memItemRight"><a class="el" href="#ad4fce15208882f02fe3c8aaa20a8cec5">data</a> () const noexcept</td></tr>
+<tr class="memdesc:ad4fce15208882f02fe3c8aaa20a8cec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to internal_array.  <br /></td></tr>
+<tr class="memitem:ae09d6e594771295f995f027df5c88c37" id="r_ae09d6e594771295f995f027df5c88c37"><td class="memItemLeft">T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae09d6e594771295f995f027df5c88c37">back</a> ()</td></tr>
+<tr class="memdesc:ae09d6e594771295f995f027df5c88c37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference to the last element.  <br /></td></tr>
+<tr class="memitem:ac63535ac7a1bedd3f654413fc8ef43fc" id="r_ac63535ac7a1bedd3f654413fc8ef43fc"><td class="memItemLeft">const T &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac63535ac7a1bedd3f654413fc8ef43fc">back</a> () const</td></tr>
+<tr class="memdesc:ac63535ac7a1bedd3f654413fc8ef43fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">const reference to the last element  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -456,7 +468,7 @@ template&lt;typename T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -468,16 +480,16 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>value from internal_array </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>reference to the value from internal_array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00336">336</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  336</span>                               {</div>
-<div class="line"><span class="lineno">  337</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a> &gt;= <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>) {</div>
-<div class="line"><span class="lineno">  338</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Index out of range&quot;</span>);</div>
-<div class="line"><span class="lineno">  339</span>        }</div>
-<div class="line"><span class="lineno">  340</span> </div>
-<div class="line"><span class="lineno">  341</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
-<div class="line"><span class="lineno">  342</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00338">338</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  338</span>                                             {</div>
+<div class="line"><span class="lineno">  339</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a> &gt;= <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>) {</div>
+<div class="line"><span class="lineno">  340</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Index out of range&quot;</span>);</div>
+<div class="line"><span class="lineno">  341</span>        }</div>
+<div class="line"><span class="lineno">  342</span> </div>
+<div class="line"><span class="lineno">  343</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
+<div class="line"><span class="lineno">  344</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -513,16 +525,92 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>value from internal_array </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>const reference to the value from internal_array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00349">349</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  349</span>                                                         {</div>
-<div class="line"><span class="lineno">  350</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a> &gt;= <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>) {</div>
-<div class="line"><span class="lineno">  351</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Index out of range&quot;</span>);</div>
-<div class="line"><span class="lineno">  352</span>        }</div>
-<div class="line"><span class="lineno">  353</span> </div>
-<div class="line"><span class="lineno">  354</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
-<div class="line"><span class="lineno">  355</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00351">351</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  351</span>                                                         {</div>
+<div class="line"><span class="lineno">  352</span>        <span class="keywordflow">if</span> (<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a> &gt;= <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>) {</div>
+<div class="line"><span class="lineno">  353</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Index out of range&quot;</span>);</div>
+<div class="line"><span class="lineno">  354</span>        }</div>
+<div class="line"><span class="lineno">  355</span> </div>
+<div class="line"><span class="lineno">  356</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
+<div class="line"><span class="lineno">  357</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ae09d6e594771295f995f027df5c88c37" name="ae09d6e594771295f995f027df5c88c37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae09d6e594771295f995f027df5c88c37">&#9670;&#160;</a></span>back() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T &amp; <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::back </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reference to the last element. </p>
+<dl class="section return"><dt>Returns</dt><dd>reference to the last element of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00413">413</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  413</span>                            {</div>
+<div class="line"><span class="lineno">  414</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> == 0) {</div>
+<div class="line"><span class="lineno">  415</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Vector is empty!&quot;</span>);</div>
+<div class="line"><span class="lineno">  416</span>        }</div>
+<div class="line"><span class="lineno">  417</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> - 1];</div>
+<div class="line"><span class="lineno">  418</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ac63535ac7a1bedd3f654413fc8ef43fc" name="ac63535ac7a1bedd3f654413fc8ef43fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac63535ac7a1bedd3f654413fc8ef43fc">&#9670;&#160;</a></span>back() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const T &amp; <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::back </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>const reference to the last element </p>
+<dl class="section return"><dt>Returns</dt><dd>const reference to the last element of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00424">424</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  424</span>                                        {</div>
+<div class="line"><span class="lineno">  425</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> == 0) {</div>
+<div class="line"><span class="lineno">  426</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Vector is empty!&quot;</span>);</div>
+<div class="line"><span class="lineno">  427</span>        }</div>
+<div class="line"><span class="lineno">  428</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> - 1];</div>
+<div class="line"><span class="lineno">  429</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -551,7 +639,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>remove all elements from the vector </p>
+<p>Remove all elements from the vector. </p>
 
 <p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00300">300</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  300</span>                 {</div>
@@ -561,6 +649,74 @@ template&lt;typename T&gt; </div>
 <div class="line"><span class="lineno">  304</span> </div>
 <div class="line"><span class="lineno">  305</span>        <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> = 0;</div>
 <div class="line"><span class="lineno">  306</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad4fce15208882f02fe3c8aaa20a8cec5" name="ad4fce15208882f02fe3c8aaa20a8cec5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4fce15208882f02fe3c8aaa20a8cec5">&#9670;&#160;</a></span>data() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const T * <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::data </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pointer to internal_array. </p>
+<dl class="section return"><dt>Returns</dt><dd>pointer to the const internal array of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00405">405</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  405</span>                                                 {</div>
+<div class="line"><span class="lineno">  406</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>.get();</div>
+<div class="line"><span class="lineno">  407</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a52ea0293238e1549692a779250a9053a" name="a52ea0293238e1549692a779250a9053a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52ea0293238e1549692a779250a9053a">&#9670;&#160;</a></span>data() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T * <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::data </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pointer to internal_array. </p>
+<dl class="section return"><dt>Returns</dt><dd>pointer to the internal array of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00399">399</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  399</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>.get(); }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -599,6 +755,84 @@ false if vector is not empty (size &gt; 0) </dd></dl>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="a0665d1b095553b1f797f88990ad1dd96" name="a0665d1b095553b1f797f88990ad1dd96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0665d1b095553b1f797f88990ad1dd96">&#9670;&#160;</a></span>front() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T &amp; <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::front </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reference to the first element. </p>
+<dl class="section return"><dt>Returns</dt><dd>reference to the first element of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00375">375</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  375</span>                             {</div>
+<div class="line"><span class="lineno">  376</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> == 0) {</div>
+<div class="line"><span class="lineno">  377</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Vector is empty!&quot;</span>);</div>
+<div class="line"><span class="lineno">  378</span>        }</div>
+<div class="line"><span class="lineno">  379</span> </div>
+<div class="line"><span class="lineno">  380</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[0];</div>
+<div class="line"><span class="lineno">  381</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a372c422a52bfbca31da80f7b067c0aa2" name="a372c422a52bfbca31da80f7b067c0aa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a372c422a52bfbca31da80f7b067c0aa2">&#9670;&#160;</a></span>front() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const T &amp; <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html">data_structures::Vector</a>&lt; T &gt;::front </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Const reference to the first element. </p>
+<dl class="section return"><dt>Returns</dt><dd>const reference to the first element of the <a class="el" href="../../df/d44/classdata__structures_1_1_vector.html" title="Dynamic array implementation similar to std::vector.">Vector</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00387">387</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  387</span>                                         {</div>
+<div class="line"><span class="lineno">  388</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a> == 0) {</div>
+<div class="line"><span class="lineno">  389</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">std::out_of_range</a>(<span class="stringliteral">&quot;Vector is empty!&quot;</span>);</div>
+<div class="line"><span class="lineno">  390</span>        }</div>
+<div class="line"><span class="lineno">  391</span> </div>
+<div class="line"><span class="lineno">  392</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[0];</div>
+<div class="line"><span class="lineno">  393</span>    }</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="aea59d4eefd48101ba2f6ab7b26bdd83b" name="aea59d4eefd48101ba2f6ab7b26bdd83b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea59d4eefd48101ba2f6ab7b26bdd83b">&#9670;&#160;</a></span>get_capacity()</h2>
 
@@ -627,8 +861,8 @@ template&lt;typename T&gt; </div>
 <p>Return current capacity. </p>
 <dl class="section return"><dt>Returns</dt><dd>capacity is capacity in the internal_array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00367">367</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  367</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ab5e98c5ccfd0f7e918eab905a5ecbb01">capacity</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00369">369</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  369</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ab5e98c5ccfd0f7e918eab905a5ecbb01">capacity</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -660,8 +894,8 @@ template&lt;typename T&gt; </div>
 <p>Return current size. </p>
 <dl class="section return"><dt>Returns</dt><dd>size is count elements in the internal_array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00361">361</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  361</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>; }</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00363">363</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  363</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a15f4f04bf3e10ac3338418f7406c6ad3">size</a>; }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -795,7 +1029,7 @@ template&lt;typename T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -807,10 +1041,12 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>value from internal_array </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>reference to the value from internal_array </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00320">320</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  320</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>]; }</div>
+<div class="fragment"><div class="line"><span class="lineno">  320</span>                                                     {</div>
+<div class="line"><span class="lineno">  321</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
+<div class="line"><span class="lineno">  322</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -834,7 +1070,7 @@ template&lt;typename T&gt; </div>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -846,12 +1082,12 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>value from internal_array </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>const reference to the value from internal_array </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00327">327</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  327</span>                                                   {</div>
-<div class="line"><span class="lineno">  328</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
-<div class="line"><span class="lineno">  329</span>    }</div>
+<p class="definition">Definition at line <a class="el" href="../../d4/d1b/vector_8cpp_source.html#l00329">329</a> of file <a class="el" href="../../d4/d1b/vector_8cpp_source.html">vector.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  329</span>                                                                 {</div>
+<div class="line"><span class="lineno">  330</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="#a5debcf42663bb7775a140b7f42aebda6">internal_array</a>[<a class="code hl_class" href="../../df/d44/classdata__structures_1_1_vector.html">ind</a>];</div>
+<div class="line"><span class="lineno">  331</span>    }</div>
 </div><!-- fragment -->
 </div>
 </div>
