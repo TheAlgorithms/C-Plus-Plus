@@ -152,7 +152,7 @@ static void test() {
         assert(model.predict(origin, 1) == 2);
     }
 
-    std::cout << "------- Test 1 -------" << std::endl;
+    std::cout << "------- Test 1 -------" << '\n';
     std::vector<std::vector<double>> X1 = {{0.0, 0.0}, {0.25, 0.25},
                                            {0.0, 0.5}, {0.5, 0.5},
                                            {1.0, 0.5}, {1.0, 1.0}};
@@ -166,8 +166,8 @@ static void test() {
     assert(model1.predict(sample2, 2) == 1);
     assert(model1.predict(sample3, 2) == 1);
     assert(model1.predict(sample4, 2) == 2);
-    std::cout << "... Passed" << std::endl;
-    std::cout << "------- Test 2 -------" << std::endl;
+    std::cout << "... Passed" << '\n';
+    std::cout << "------- Test 2 -------" << '\n';
     std::vector<std::vector<double>> X2 = {
         {0.0, 0.0, 0.0}, {0.25, 0.25, 0.0}, {0.0, 0.5, 0.0}, {0.5, 0.5, 0.0},
         {1.0, 0.5, 0.0}, {1.0, 1.0, 0.0},   {1.0, 1.0, 1.0}, {1.5, 1.5, 1.0}};
@@ -181,8 +181,8 @@ static void test() {
     assert(model2.predict(sample6, 2) == 1);
     assert(model2.predict(sample7, 2) == 1);
     assert(model2.predict(sample8, 2) == 3);
-    std::cout << "... Passed" << std::endl;
-    std::cout << "------- Test 3 -------" << std::endl;
+    std::cout << "... Passed" << '\n';
+    std::cout << "------- Test 3 -------" << '\n';
     std::vector<std::vector<double>> X3 = {{0.0}, {1.0}, {2.0}, {3.0},
                                            {4.0}, {5.0}, {6.0}, {7.0}};
     std::vector<int> Y3 = {1, 1, 1, 1, 2, 2, 2, 2};
@@ -195,7 +195,7 @@ static void test() {
     assert(model3.predict(sample10, 3) == 1);
     assert(model3.predict(sample11, 3) == 2);
     assert(model3.predict(sample12, 3) == 2);
-    std::cout << "... Passed" << std::endl;
+    std::cout << "... Passed" << '\n';
 }
 
 /**
