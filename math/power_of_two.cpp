@@ -1,95 +1,92 @@
 /**
  * @file
- * @brief Implementation to check whether a number is a power of 2 or not.
+ * @brief Implementation to check whether a number is a
+ * [power of two](https://en.wikipedia.org/wiki/Power_of_two).
  *
  * @details
- * This algorithm uses bit manipulation to check if a number is a power of 2 or
- * not.
+ * Uses bit manipulation to determine whether a signed integer `n` is a power
+ * of two in \f$O(1)\f$ time and \f$O(1)\f$ space.
  *
  * ### Algorithm
- * Let the input number be n, then the bitwise and between n and n-1 will let us
- * know whether the number is power of 2 or not
+ * A positive integer is a power of two if and only if it has exactly one bit
+ * set in its binary representation, which is equivalent to:
+ * \f[n > 0 \land (n \mathbin{\&} (n - 1)) = 0\f]
  *
- * For Example,
- * If N= 32 then N-1 is 31, if we perform bitwise and of these two numbers then
- * the result will be zero, which indicates that it is the power of 2
- * If N=23 then N-1 is 22, if we perform bitwise and of these two numbers then
- * the result will not be zero , which indicates that it is not the power of 2
- * \note This implementation is better than naive recursive or iterative
- * approach.
+ * Non-positive integers (`n <= 0`) must be rejected before evaluating
+ * `n - 1`: `0` has no set bits, negative numbers are not powers of two, and
+ * `INT_MIN - 1` would trigger signed integer overflow (undefined behavior).
+ *
+ * For example:
+ * - If `n = 32` (`100000`), `n - 1 = 31` (`011111`), and `32 & 31 == 0`
+ *   (power of two).
+ * - If `n = 23` (`10111`), `n - 1 = 22` (`10110`), and `23 & 22 == 22 != 0`
+ *   (not a power of two).
  *
  * @author [Neha Hasija](https://github.com/neha-hasija17)
  * @author [Rijul.S](https://github.com/Rijul24)
  */
 
-#include <iostream>  /// for IO operations
 #include <cassert>   /// for assert
-
+#include <iostream>  /// for IO operations
+#include <limits>    /// for std::numeric_limits
 
 /**
- * @namespace math
- * @brief Mathematical algorithms
+ * @namespace math::power_of_two
+ * @brief Functions for checking powers of two
  */
-namespace math {
+namespace math::power_of_two {
 /**
- * @brief This function finds whether a number is power of 2 or not
- * @param n value for which we want to check
- * prints the result, as "Yes, the number n is a power of 2" or
- * "No, the number is not a power of 2" without quotes
- * @returns 1 if `n` IS the power of 2
- * @returns 0 if n is NOT a power of 2
+ * @brief Checks whether a given integer is a power of two
+ * @param n value to check
+ * @returns `true` if `n` is a positive power of two
+ * @returns `false` if `n` is non-positive or not a power of two
  */
-int power_of_two(int n) {
-    /// result stores the
-    /// bitwise and of n and n-1
-    int result = n & (n - 1);
-    
-    if (result == 0) {
-        return 1;
+bool power_of_two(int n) {
+    if (n <= 0) {
+        return false;
     }
 
-    return 0;
+    return (n & (n - 1)) == 0;
 }
-}  // namespace math
+}  // namespace math::power_of_two
 
+/// @cond test
 /**
  * @brief Self-test implementations
- * @returns void
  */
 static void test() {
-    std::cout << "First case testing... \n"; // for n = 32 return 1
-    assert(math::power_of_two(32) == 1);
-    std::cout << "\nPassed!\n";
+    constexpr int kIntMin = std::numeric_limits<int>::min();
+    constexpr int kIntMax = std::numeric_limits<int>::max();
 
-    std::cout << "Second case testing... \n"; // for n = 5 return 0
-    assert(math::power_of_two(5) == 0);
-    std::cout << "\nPassed!\n";
+    // Non-positive values and signed integer boundaries
+    assert(!math::power_of_two::power_of_two(0));
+    assert(!math::power_of_two::power_of_two(-1));
+    assert(!math::power_of_two::power_of_two(-2));
+    assert(!math::power_of_two::power_of_two(-32));
+    assert(!math::power_of_two::power_of_two(kIntMin));
+    assert(!math::power_of_two::power_of_two(kIntMin + 1));
+    assert(!math::power_of_two::power_of_two(kIntMax));
 
-    std::cout << "Third case testing... \n"; // for n = 232 return 0
-    assert(math::power_of_two(232) == 0);
-    std::cout << "\nPassed!\n";
-
-    std::cout << "\nAll test cases have successfully passed!\n";
-}
-
-/**
- * @brief Take user input in the test cases (optional; currently commented)
- * @returns void
- */
-void user_input_test() {
-    int n = 0; // input from user
-    
-    std::cout << "Enter a number " << std::endl;
-    std::cin >> n; 
-
-    /// function call with @param n
-    int result = math::power_of_two(n);
-    if (result == 1) {
-        std::cout << "Yes, the number " << n << " is a power of 2\n";
+    // All positive powers of two representable in `int`
+    for (int p = 1;; p *= 2) {
+        assert(math::power_of_two::power_of_two(p));
+        if (p >= 4) {
+            assert(!math::power_of_two::power_of_two(p - 1));
+            assert(!math::power_of_two::power_of_two(p + 1));
+        }
+        if (p > kIntMax / 2) {
+            break;
+        }
     }
-    else { 
-        std::cout << "No, the number " << n << " is not a power of 2\n";
-    }
+
+    // Selected positive non-powers of two (including original test cases)
+    assert(!math::power_of_two::power_of_two(3));
+    assert(!math::power_of_two::power_of_two(5));
+    assert(!math::power_of_two::power_of_two(6));
+    assert(!math::power_of_two::power_of_two(23));
+    assert(!math::power_of_two::power_of_two(232));
+
+    std::cout << "All test cases have successfully passed!\n";
 }
 
 /**
@@ -97,10 +94,7 @@ void user_input_test() {
  * @returns 0 on exit
  */
 int main() {
-    test(); // run self-test implementations
-
-    // uncomment the line below to take user inputs
-    //user_input_test();
-
+    test();  // run self-test implementations
     return 0;
 }
+/// @endcond
