@@ -43,6 +43,7 @@
 
 #include "./graham_scan_functions.hpp"  /// for all the functions used
 
+/// @cond test
 /**
  * @brief Self-test implementations
  */
@@ -72,3 +73,4 @@ int main() {
     test();  // run self-test implementations
     return 0;
 }
+/// @endcond
