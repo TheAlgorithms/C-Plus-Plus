@@ -305,7 +305,7 @@ This way you can find the \(10^{18}\) fibonacci numberMOD. I have given a genera
 <div class="line"><span class="lineno">  112</span>        }</div>
 <div class="line"><span class="lineno">  113</span>    }</div>
 <div class="line"><span class="lineno">  114</span>    <span class="comment">// T^n-1</span></div>
-<div class="line"><span class="lineno">  115</span>    T = <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a>(T, n - 1);</div>
+<div class="line"><span class="lineno">  115</span>    T = <a class="code hl_function" href="#a702a9fc90e79b05b863cc4efa26ae2ec">power</a>(T, n - 1);</div>
 <div class="line"><span class="lineno">  116</span> </div>
 <div class="line"><span class="lineno">  117</span>    <span class="comment">// T*F1</span></div>
 <div class="line"><span class="lineno">  118</span>    <a class="code hl_define" href="#ae1d1ec9482079231e898236e2b23c9ba">ll</a> res = 0;</div>
@@ -315,9 +315,9 @@ This way you can find the \(10^{18}\) fibonacci numberMOD. I have given a genera
 <div class="line"><span class="lineno">  122</span>    <span class="keywordflow">return</span> res;</div>
 <div class="line"><span class="lineno">  123</span>}</div>
 <div class="ttc" id="amatrix__exponentiation_8cpp_html_a35b7c98af53ad2ec18658679ad7d43de"><div class="ttname"><a href="#a35b7c98af53ad2ec18658679ad7d43de">fib_b</a></div><div class="ttdeci">vector&lt; ll &gt; fib_b</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00050">matrix_exponentiation.cpp:50</a></div></div>
+<div class="ttc" id="amatrix__exponentiation_8cpp_html_a702a9fc90e79b05b863cc4efa26ae2ec"><div class="ttname"><a href="#a702a9fc90e79b05b863cc4efa26ae2ec">power</a></div><div class="ttdeci">vector&lt; vector&lt; ll &gt; &gt; power(const vector&lt; vector&lt; ll &gt; &gt; &amp;A, ll p)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00076">matrix_exponentiation.cpp:76</a></div></div>
 <div class="ttc" id="amatrix__exponentiation_8cpp_html_a9977ad12548c4a49dee9dc3f0685aa54"><div class="ttname"><a href="#a9977ad12548c4a49dee9dc3f0685aa54">mat_size</a></div><div class="ttdeci">ll mat_size</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00045">matrix_exponentiation.cpp:45</a></div></div>
 <div class="ttc" id="amatrix__exponentiation_8cpp_html_ae1d1ec9482079231e898236e2b23c9ba"><div class="ttname"><a href="#ae1d1ec9482079231e898236e2b23c9ba">ll</a></div><div class="ttdeci">#define ll</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00033">matrix_exponentiation.cpp:33</a></div></div>
-<div class="ttc" id="apower__for__huge__numbers_8cpp_html_ae249a2af508aa94266023ce8aa81426f"><div class="ttname"><a href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a></div><div class="ttdeci">void power(int x, int n)</div><div class="ttdef"><b>Definition</b> <a href="../../df/def/power__for__huge__numbers_8cpp_source.html#l00056">power_for_huge_numbers.cpp:56</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -442,13 +442,13 @@ This way you can find the \(10^{18}\) fibonacci numberMOD. I have given a genera
 <div class="line"><span class="lineno">   77</span>    <span class="keywordflow">if</span> (p == 1)</div>
 <div class="line"><span class="lineno">   78</span>        <span class="keywordflow">return</span> A;</div>
 <div class="line"><span class="lineno">   79</span>    <span class="keywordflow">if</span> (p % 2 == 1) {</div>
-<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#aa141a7904f0c4668bac112d652a3acf9">multiply</a>(A, <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a>(A, p - 1));</div>
+<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#a357cfbebfdc47a237a2862fe146af252">multiply</a>(A, <a class="code hl_function" href="#a702a9fc90e79b05b863cc4efa26ae2ec">power</a>(A, p - 1));</div>
 <div class="line"><span class="lineno">   81</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   82</span>        vector&lt;vector&lt;ll&gt;&gt; X = <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a>(A, p / 2);</div>
-<div class="line"><span class="lineno">   83</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#aa141a7904f0c4668bac112d652a3acf9">multiply</a>(X, X);</div>
+<div class="line"><span class="lineno">   82</span>        vector&lt;vector&lt;ll&gt;&gt; X = <a class="code hl_function" href="#a702a9fc90e79b05b863cc4efa26ae2ec">power</a>(A, p / 2);</div>
+<div class="line"><span class="lineno">   83</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#a357cfbebfdc47a237a2862fe146af252">multiply</a>(X, X);</div>
 <div class="line"><span class="lineno">   84</span>    }</div>
 <div class="line"><span class="lineno">   85</span>}</div>
-<div class="ttc" id="apower__for__huge__numbers_8cpp_html_aa141a7904f0c4668bac112d652a3acf9"><div class="ttname"><a href="../../df/def/power__for__huge__numbers_8cpp.html#aa141a7904f0c4668bac112d652a3acf9">multiply</a></div><div class="ttdeci">int multiply(int x, int res[], int res_size)</div><div class="ttdef"><b>Definition</b> <a href="../../df/def/power__for__huge__numbers_8cpp_source.html#l00025">power_for_huge_numbers.cpp:25</a></div></div>
+<div class="ttc" id="amatrix__exponentiation_8cpp_html_a357cfbebfdc47a237a2862fe146af252"><div class="ttname"><a href="#a357cfbebfdc47a237a2862fe146af252">multiply</a></div><div class="ttdeci">vector&lt; vector&lt; ll &gt; &gt; multiply(const vector&lt; vector&lt; ll &gt; &gt; &amp;A, const vector&lt; vector&lt; ll &gt; &gt; &amp;B)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00057">matrix_exponentiation.cpp:57</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

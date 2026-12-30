@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"df/dce/namespacegraph.html":[8,0,41],
 "df/dce/namespacegraph.html#a0e30e0dca68cb6e4f671440819b35b6a":[8,0,41,6],
 "df/dce/namespacegraph.html#a3ae80bc4c6a79d041b4f3a6589eb7fb8":[8,0,41,12],
 "df/dce/namespacegraph.html#a64c1db5aad7502c6f08e4652f6edd463":[8,0,41,13],
@@ -45,10 +46,8 @@ var NAVTREEINDEX13 =
 "df/dee/class_h_k_graph.html#ae794950cb3407b6b47d3dc986cf714c0":[9,0,38,4],
 "df/dee/class_h_k_graph.html#af02b0c83911070ac6d95fc9905e58aa9":[9,0,38,0],
 "df/def/power__for__huge__numbers_8cpp.html":[10,0,14,47],
-"df/def/power__for__huge__numbers_8cpp.html#a392fb874e547e582e9c66a08a1f23326":[10,0,14,47,0],
-"df/def/power__for__huge__numbers_8cpp.html#aa141a7904f0c4668bac112d652a3acf9":[10,0,14,47,2],
-"df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f":[10,0,14,47,3],
-"df/def/power__for__huge__numbers_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,14,47,1],
+"df/def/power__for__huge__numbers_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,14,47,2],
+"df/def/power__for__huge__numbers_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,14,47,0],
 "df/def/power__for__huge__numbers_8cpp_source.html":[10,0,14,47],
 "df/dfb/minimax_8cpp.html":[10,0,0,4],
 "df/dfb/minimax_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,0,4,0],

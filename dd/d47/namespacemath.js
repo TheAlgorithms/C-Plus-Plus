@@ -30,6 +30,7 @@ var namespacemath =
     [ "parallelogram_area", "dd/d47/namespacemath.html#a5de184925e68658f15415dd53954df4f", null ],
     [ "parallelogram_perimeter", "dd/d47/namespacemath.html#aa11f612506b6ed3c8e5251dfdf5450e9", null ],
     [ "phiFunction", "dd/d47/namespacemath.html#ac37d3ba52eb296597d7a024ba8c4a5a5", null ],
+    [ "power", "dd/d47/namespacemath.html#ae538d0863042c06e0750edc615241d93", null ],
     [ "power", "dd/d47/namespacemath.html#afcd07701d73ed65cd616bcba02737f3d", null ],
     [ "power_of_two", "dd/d47/namespacemath.html#a8a48be4d7f14e34c5c92925bc1cbf3bb", null ],
     [ "print_primes", "dd/d47/namespacemath.html#ad09d59850865012a6fd95d89954c82e4", null ],

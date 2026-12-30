@@ -299,9 +299,9 @@ template&lt;typename T&gt; </div>
 <div class="line"><span class="lineno">   80</span>    <span class="comment">// Random number generated in the range [2, num -2].</span></div>
 <div class="line"><span class="lineno">   81</span>    T random = distribution(gen);</div>
 <div class="line"><span class="lineno">   82</span>    <span class="comment">// vector for reverse binary of the power</span></div>
-<div class="line"><span class="lineno">   83</span>    std::vector&lt;T&gt; <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a> = <a class="code hl_function" href="#a091662a787d5ad4866713021f580fddb">reverse_binary</a>(d);</div>
+<div class="line"><span class="lineno">   83</span>    std::vector&lt;T&gt; <a class="code hl_function" href="../../d7/d35/matrix__exponentiation_8cpp.html#a702a9fc90e79b05b863cc4efa26ae2ec">power</a> = <a class="code hl_function" href="#a091662a787d5ad4866713021f580fddb">reverse_binary</a>(d);</div>
 <div class="line"><span class="lineno">   84</span>    <span class="comment">// x = random ^ d % num</span></div>
-<div class="line"><span class="lineno">   85</span>    T x = <a class="code hl_function" href="#ad6c2c67ea416d0e80003a88623f98b29">modular_exponentiation</a>(random, <a class="code hl_function" href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a>, num);</div>
+<div class="line"><span class="lineno">   85</span>    T x = <a class="code hl_function" href="#ad6c2c67ea416d0e80003a88623f98b29">modular_exponentiation</a>(random, <a class="code hl_function" href="../../d7/d35/matrix__exponentiation_8cpp.html#a702a9fc90e79b05b863cc4efa26ae2ec">power</a>, num);</div>
 <div class="line"><span class="lineno">   86</span>    <span class="comment">// miller conditions</span></div>
 <div class="line"><span class="lineno">   87</span>    <span class="keywordflow">if</span> (x == 1 || x == num - 1) {</div>
 <div class="line"><span class="lineno">   88</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
@@ -319,9 +319,9 @@ template&lt;typename T&gt; </div>
 <div class="line"><span class="lineno">  100</span>    }</div>
 <div class="line"><span class="lineno">  101</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><span class="lineno">  102</span>}</div>
+<div class="ttc" id="amatrix__exponentiation_8cpp_html_a702a9fc90e79b05b863cc4efa26ae2ec"><div class="ttname"><a href="../../d7/d35/matrix__exponentiation_8cpp.html#a702a9fc90e79b05b863cc4efa26ae2ec">power</a></div><div class="ttdeci">vector&lt; vector&lt; ll &gt; &gt; power(const vector&lt; vector&lt; ll &gt; &gt; &amp;A, ll p)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/d35/matrix__exponentiation_8cpp_source.html#l00076">matrix_exponentiation.cpp:76</a></div></div>
 <div class="ttc" id="amiller__rabin_8cpp_html_a091662a787d5ad4866713021f580fddb"><div class="ttname"><a href="#a091662a787d5ad4866713021f580fddb">reverse_binary</a></div><div class="ttdeci">std::vector&lt; T &gt; reverse_binary(T num)</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d42/miller__rabin_8cpp_source.html#l00019">miller_rabin.cpp:19</a></div></div>
 <div class="ttc" id="amiller__rabin_8cpp_html_ad6c2c67ea416d0e80003a88623f98b29"><div class="ttname"><a href="#ad6c2c67ea416d0e80003a88623f98b29">modular_exponentiation</a></div><div class="ttdeci">T modular_exponentiation(T base, const std::vector&lt; T &gt; &amp;rev_binary_exponent, T mod)</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d42/miller__rabin_8cpp_source.html#l00043">miller_rabin.cpp:43</a></div></div>
-<div class="ttc" id="apower__for__huge__numbers_8cpp_html_ae249a2af508aa94266023ce8aa81426f"><div class="ttname"><a href="../../df/def/power__for__huge__numbers_8cpp.html#ae249a2af508aa94266023ce8aa81426f">power</a></div><div class="ttdeci">void power(int x, int n)</div><div class="ttdef"><b>Definition</b> <a href="../../df/def/power__for__huge__numbers_8cpp_source.html#l00056">power_for_huge_numbers.cpp:56</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>

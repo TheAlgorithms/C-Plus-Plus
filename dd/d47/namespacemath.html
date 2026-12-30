@@ -243,6 +243,8 @@ side))\)  <br /></td></tr>
 <tr class="memitem:a1d4df7a4e43a2eac1acc0ac610487c73 template"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a1d4df7a4e43a2eac1acc0ac610487c73">cylinder_surface_perimeter</a> (T radius, T height)</td></tr>
 <tr class="memdesc:a1d4df7a4e43a2eac1acc0ac610487c73"><td class="mdescLeft">&#160;</td><td class="mdescRight">perimeter of the axial cross-section (or 2D projection) of a <a href="https://en.wikipedia.org/wiki/Cylinder" target="_blank">cylinder</a>  \((2 * radius + 2 *
 height)\)  <br /></td></tr>
+<tr class="memitem:ae538d0863042c06e0750edc615241d93" id="r_ae538d0863042c06e0750edc615241d93"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae538d0863042c06e0750edc615241d93">power</a> (uint32_t base, uint32_t exponent)</td></tr>
+<tr class="memdesc:ae538d0863042c06e0750edc615241d93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute a nonnegative integer power by decimal multiplication.  <br /></td></tr>
 <tr class="memitem:a8a48be4d7f14e34c5c92925bc1cbf3bb" id="r_a8a48be4d7f14e34c5c92925bc1cbf3bb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8a48be4d7f14e34c5c92925bc1cbf3bb">power_of_two</a> (int n)</td></tr>
 <tr class="memdesc:a8a48be4d7f14e34c5c92925bc1cbf3bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">This function finds whether a number is power of 2 or not.  <br /></td></tr>
 <tr class="memitem:aacb1411ef2029e81f249c21e17c96fdb" id="r_aacb1411ef2029e81f249c21e17c96fdb"><td class="memItemLeft">std::array&lt; std::complex&lt; long double &gt;, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aacb1411ef2029e81f249c21e17c96fdb">quadraticEquation</a> (long double a, long double b, long double c)</td></tr>
@@ -1592,8 +1594,61 @@ side))\) </p>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="ae538d0863042c06e0750edc615241d93" name="ae538d0863042c06e0750edc615241d93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae538d0863042c06e0750edc615241d93">&#9670;&#160;</a></span>power() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string math::power </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>base</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>exponent</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute a nonnegative integer power by decimal multiplication. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">base</td><td>Nonnegative integer base. </td></tr>
+    <tr><td class="paramname">exponent</td><td>Nonnegative exponent. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Decimal digits of the result, with the empty product defined as 1.</dd></dl>
+<p>Each pass multiplies the digits from right to left. The carry fits in 64 bits even when the base is the largest 32-bit integer. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../df/def/power__for__huge__numbers_8cpp_source.html#l00018">18</a> of file <a class="el" href="../../df/def/power__for__huge__numbers_8cpp_source.html">power_for_huge_numbers.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   18</span>                                                  {</div>
+<div class="line"><span class="lineno">   19</span>    <span class="keywordflow">if</span> (base == 0 &amp;&amp; exponent != 0) {</div>
+<div class="line"><span class="lineno">   20</span>        <span class="keywordflow">return</span> <span class="stringliteral">&quot;0&quot;</span>;</div>
+<div class="line"><span class="lineno">   21</span>    }</div>
+<div class="line"><span class="lineno">   22</span>    std::string digits = <span class="stringliteral">&quot;1&quot;</span>;</div>
+<div class="line"><span class="lineno">   23</span>    <span class="keywordflow">for</span> (uint32_t i = 0; i &lt; exponent; ++i) {</div>
+<div class="line"><span class="lineno">   24</span>        uint64_t carry = 0;</div>
+<div class="line"><span class="lineno">   25</span>        <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = digits.rbegin(); it != digits.rend(); ++it) {</div>
+<div class="line"><span class="lineno">   26</span>            <span class="keyword">const</span> uint64_t product =</div>
+<div class="line"><span class="lineno">   27</span>                <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(*it - <span class="charliteral">&#39;0&#39;</span>) * base + carry;</div>
+<div class="line"><span class="lineno">   28</span>            *it = <span class="keyword">static_cast&lt;</span><span class="keywordtype">char</span><span class="keyword">&gt;</span>(<span class="charliteral">&#39;0&#39;</span> + product % 10);</div>
+<div class="line"><span class="lineno">   29</span>            carry = product / 10;</div>
+<div class="line"><span class="lineno">   30</span>        }</div>
+<div class="line"><span class="lineno">   31</span>        <span class="keywordflow">if</span> (carry != 0) {</div>
+<div class="line"><span class="lineno">   32</span>            digits.insert(0, std::to_string(carry));</div>
+<div class="line"><span class="lineno">   33</span>        }</div>
+<div class="line"><span class="lineno">   34</span>    }</div>
+<div class="line"><span class="lineno">   35</span>    <span class="keywordflow">return</span> digits;</div>
+<div class="line"><span class="lineno">   36</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
 <a id="afcd07701d73ed65cd616bcba02737f3d" name="afcd07701d73ed65cd616bcba02737f3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afcd07701d73ed65cd616bcba02737f3d">&#9670;&#160;</a></span>power()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#afcd07701d73ed65cd616bcba02737f3d">&#9670;&#160;</a></span>power() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

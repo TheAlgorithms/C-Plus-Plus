@@ -147,8 +147,8 @@ var NAVTREEINDEX =
 "db/d3c/tower__of__hanoi_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4",
 "dc/d53/classtests_1_1_circular_linked_list.html#a3b7bbb0918c261bc216aef9e6dd39aa4",
 "dd/d47/namespacemath.html#a8a48be4d7f14e34c5c92925bc1cbf3bb",
-"de/dab/ncr__modulo__p_8cpp.html",
-"df/dce/namespacegraph.html#a0e30e0dca68cb6e4f671440819b35b6a"
+"de/d9d/classdata__structures_1_1linked__list_1_1link.html#af94c06f3220e5406245680f58b8e7081",
+"df/dce/namespacegraph.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
