@@ -5,7 +5,6 @@
  */
 #include <cassert>
 #include <cstdint>
-#include <iostream>
 #include <vector>
 
 namespace math {
@@ -43,13 +42,8 @@ static void test() {
     assert(table[7] && !table[8] && !table[9]);
 }
 
-/** @brief Read a number and print YES if it is prime, otherwise NO. */
+/** @brief Run the primality tests. */
 int main() {
     test();
-    int64_t n = 0;
-    if (!(std::cin >> n) || n < 0 || n > 1000000000) {
-        return 1;
-    }
-    std::cout << (math::sieve(n)[n] ? "YES" : "NO") << '\n';
     return 0;
 }
