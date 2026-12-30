@@ -12,6 +12,10 @@
 #include <stdexcept>
 #include <vector>
 
+/**
+ * @namespace cpu_scheduling_algorithms
+ * @brief CPU scheduling algorithms
+ */
 namespace cpu_scheduling_algorithms {
 /** @brief Arrival time and required CPU time in the same units. */
 struct Process {
@@ -84,6 +88,7 @@ std::vector<std::size_t> hrrn(const std::vector<Process> &processes) {
 }
 }  // namespace cpu_scheduling_algorithms
 
+/// @cond test
 /** @brief Check waiting priorities, idle gaps, ties and invalid bursts. */
 static void test() {
     using cpu_scheduling_algorithms::hrrn;
@@ -111,3 +116,4 @@ int main() {
     test();
     return 0;
 }
+/// @endcond
