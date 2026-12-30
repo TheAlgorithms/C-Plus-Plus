@@ -57,6 +57,9 @@ namespace interpolation_search {
  *******************************************************************************/
 uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
                              uint64_t number) {
+    if (arr.empty())
+        return static_cast<uint64_t>(-1);
+
     uint64_t size = arr.size();
     uint64_t low = 0, high = (size - 1);
 
@@ -109,7 +112,15 @@ static void tests() {
     uint64_t expected_answer = 15;
     uint64_t derived_answer =
         search::interpolation_search::interpolationSearch(arr, number);
-    std::cout << "Testcase: ";
+    std::cout << "Testcase1: ";
+    assert(derived_answer == expected_answer);
+    std::cout << "Passed!\n";
+    // Empty vector should return -1
+    const std::vector<uint64_t> empty;
+    expected_answer = static_cast<uint64_t>(-1);
+    derived_answer =
+        search::interpolation_search::interpolationSearch(empty, number);
+    std::cout << "Testcase2: ";
     assert(derived_answer == expected_answer);
     std::cout << "Passed!\n";
 }
