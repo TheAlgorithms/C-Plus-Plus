@@ -140,7 +140,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/d40/integra
 
 <p><a href="https://en.wikipedia.org/wiki/Monte_Carlo_integration" target="_blank">Monte Carlo Integration</a>  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<div class="textblock"><code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
 <code>#include &lt;ctime&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
@@ -150,7 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('db/d40/integra
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for integral_approximation2.cpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d5/d5c/integral__approximation2_8cpp__incl.svg" width="598" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d5/d5c/integral__approximation2_8cpp__incl.svg" width="100%" height="383"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="../../db/d40/integral__approximation2_8cpp_source.html">Go to the source code of this file.</a></p>
@@ -216,7 +217,7 @@ Functions</h2></td></tr>
 <b>Initial value:</b><div class="fragment"><div class="line">std::function&lt;double(</div>
 <div class="line">   <span class="keywordtype">double</span>&amp;)&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00046">46</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00047">47</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
 
 </div>
 </div>
@@ -263,37 +264,37 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A vector of size num_samples with samples distributed according to the pdf </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00064">64</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   67</span>                                                                     {</div>
-<div class="line"><span class="lineno">   68</span>    std::vector&lt;double&gt; samples;</div>
-<div class="line"><span class="lineno">   69</span>    samples.reserve(num_samples);</div>
-<div class="line"><span class="lineno">   70</span> </div>
-<div class="line"><span class="lineno">   71</span>    <span class="keywordtype">double</span> x_t = start_point;</div>
-<div class="line"><span class="lineno">   72</span> </div>
-<div class="line"><span class="lineno">   73</span>    std::default_random_engine generator;</div>
-<div class="line"><span class="lineno">   74</span>    std::uniform_real_distribution&lt;double&gt; uniform(0.0, 1.0);</div>
-<div class="line"><span class="lineno">   75</span>    std::normal_distribution&lt;double&gt; normal(0.0, 1.0);</div>
-<div class="line"><span class="lineno">   76</span>    generator.seed(time(<span class="keyword">nullptr</span>));</div>
-<div class="line"><span class="lineno">   77</span> </div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">for</span> (uint32_t t = 0; t &lt; num_samples + discard; ++t) {</div>
-<div class="line"><span class="lineno">   79</span>        <span class="comment">// Generate a new proposal according to some mutation strategy.</span></div>
-<div class="line"><span class="lineno">   80</span>        <span class="comment">// This is arbitrary and can be swapped.</span></div>
-<div class="line"><span class="lineno">   81</span>        <span class="keywordtype">double</span> x_dash = normal(generator) + x_t;</div>
-<div class="line"><span class="lineno">   82</span>        <span class="keywordtype">double</span> acceptance_probability = std::min(pdf(x_dash) / pdf(x_t), 1.0);</div>
-<div class="line"><span class="lineno">   83</span>        <span class="keywordtype">double</span> u = uniform(generator);</div>
-<div class="line"><span class="lineno">   84</span> </div>
-<div class="line"><span class="lineno">   85</span>        <span class="comment">// Accept &quot;new state&quot; according to the acceptance_probability</span></div>
-<div class="line"><span class="lineno">   86</span>        <span class="keywordflow">if</span> (u &lt;= acceptance_probability) {</div>
-<div class="line"><span class="lineno">   87</span>            x_t = x_dash;</div>
-<div class="line"><span class="lineno">   88</span>        }</div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>        <span class="keywordflow">if</span> (t &gt;= discard) {</div>
-<div class="line"><span class="lineno">   91</span>            samples.push_back(x_t);</div>
-<div class="line"><span class="lineno">   92</span>        }</div>
-<div class="line"><span class="lineno">   93</span>    }</div>
-<div class="line"><span class="lineno">   94</span> </div>
-<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">return</span> samples;</div>
-<div class="line"><span class="lineno">   96</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00065">65</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   68</span>                                                                     {</div>
+<div class="line"><span class="lineno">   69</span>    std::vector&lt;double&gt; samples;</div>
+<div class="line"><span class="lineno">   70</span>    samples.reserve(num_samples);</div>
+<div class="line"><span class="lineno">   71</span> </div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordtype">double</span> x_t = start_point;</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span>    std::default_random_engine generator;</div>
+<div class="line"><span class="lineno">   75</span>    std::uniform_real_distribution&lt;double&gt; uniform(0.0, 1.0);</div>
+<div class="line"><span class="lineno">   76</span>    std::normal_distribution&lt;double&gt; normal(0.0, 1.0);</div>
+<div class="line"><span class="lineno">   77</span>    generator.seed(time(<span class="keyword">nullptr</span>));</div>
+<div class="line"><span class="lineno">   78</span> </div>
+<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">for</span> (uint32_t t = 0; t &lt; num_samples + discard; ++t) {</div>
+<div class="line"><span class="lineno">   80</span>        <span class="comment">// Generate a new proposal according to some mutation strategy.</span></div>
+<div class="line"><span class="lineno">   81</span>        <span class="comment">// This is arbitrary and can be swapped.</span></div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordtype">double</span> x_dash = normal(generator) + x_t;</div>
+<div class="line"><span class="lineno">   83</span>        <span class="keywordtype">double</span> acceptance_probability = std::min(pdf(x_dash) / pdf(x_t), 1.0);</div>
+<div class="line"><span class="lineno">   84</span>        <span class="keywordtype">double</span> u = uniform(generator);</div>
+<div class="line"><span class="lineno">   85</span> </div>
+<div class="line"><span class="lineno">   86</span>        <span class="comment">// Accept &quot;new state&quot; according to the acceptance_probability</span></div>
+<div class="line"><span class="lineno">   87</span>        <span class="keywordflow">if</span> (u &lt; acceptance_probability) {</div>
+<div class="line"><span class="lineno">   88</span>            x_t = x_dash;</div>
+<div class="line"><span class="lineno">   89</span>        }</div>
+<div class="line"><span class="lineno">   90</span> </div>
+<div class="line"><span class="lineno">   91</span>        <span class="keywordflow">if</span> (t &gt;= discard) {</div>
+<div class="line"><span class="lineno">   92</span>            samples.push_back(x_t);</div>
+<div class="line"><span class="lineno">   93</span>        }</div>
+<div class="line"><span class="lineno">   94</span>    }</div>
+<div class="line"><span class="lineno">   95</span> </div>
+<div class="line"><span class="lineno">   96</span>    <span class="keywordflow">return</span> samples;</div>
+<div class="line"><span class="lineno">   97</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -338,19 +339,19 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The approximation of the integral according to 1/N \sum_{i}^N f(x_i) / p(x_i) </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00112">112</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  114</span>                                                                 {</div>
-<div class="line"><span class="lineno">  115</span>    <span class="keywordtype">double</span> integral = 0.0;</div>
-<div class="line"><span class="lineno">  116</span>    std::vector&lt;double&gt; samples =</div>
-<div class="line"><span class="lineno">  117</span>        <a class="code hl_function" href="#a71249ee535f16f8ed2e9cc8f0199a2cf">generate_samples</a>(start_point, pdf, num_samples);</div>
-<div class="line"><span class="lineno">  118</span> </div>
-<div class="line"><span class="lineno">  119</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> sample : samples) {</div>
-<div class="line"><span class="lineno">  120</span>        integral += function(sample) / pdf(sample);</div>
-<div class="line"><span class="lineno">  121</span>    }</div>
-<div class="line"><span class="lineno">  122</span> </div>
-<div class="line"><span class="lineno">  123</span>    <span class="keywordflow">return</span> integral / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(samples.size());</div>
-<div class="line"><span class="lineno">  124</span>}</div>
-<div class="ttc" id="aintegral__approximation2_8cpp_html_a71249ee535f16f8ed2e9cc8f0199a2cf"><div class="ttname"><a href="#a71249ee535f16f8ed2e9cc8f0199a2cf">math::monte_carlo::generate_samples</a></div><div class="ttdeci">std::vector&lt; double &gt; generate_samples(const double &amp;start_point, const Function &amp;pdf, const uint32_t &amp;num_samples, const uint32_t &amp;discard=100000)</div><div class="ttdoc">short-hand for std::functions used in this implementation</div><div class="ttdef"><b>Definition</b> <a href="../../db/d40/integral__approximation2_8cpp_source.html#l00064">integral_approximation2.cpp:64</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00113">113</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  115</span>                                                                 {</div>
+<div class="line"><span class="lineno">  116</span>    <span class="keywordtype">double</span> integral = 0.0;</div>
+<div class="line"><span class="lineno">  117</span>    std::vector&lt;double&gt; samples =</div>
+<div class="line"><span class="lineno">  118</span>        <a class="code hl_function" href="#a71249ee535f16f8ed2e9cc8f0199a2cf">generate_samples</a>(start_point, pdf, num_samples);</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">for</span> (<span class="keywordtype">double</span> sample : samples) {</div>
+<div class="line"><span class="lineno">  121</span>        integral += function(sample) / pdf(sample);</div>
+<div class="line"><span class="lineno">  122</span>    }</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>    <span class="keywordflow">return</span> integral / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(samples.size());</div>
+<div class="line"><span class="lineno">  125</span>}</div>
+<div class="ttc" id="aintegral__approximation2_8cpp_html_a71249ee535f16f8ed2e9cc8f0199a2cf"><div class="ttname"><a href="#a71249ee535f16f8ed2e9cc8f0199a2cf">math::monte_carlo::generate_samples</a></div><div class="ttdeci">std::vector&lt; double &gt; generate_samples(const double &amp;start_point, const Function &amp;pdf, const uint32_t &amp;num_samples, const uint32_t &amp;discard=100000)</div><div class="ttdoc">short-hand for std::functions used in this implementation</div><div class="ttdef"><b>Definition</b> <a href="../../db/d40/integral__approximation2_8cpp_source.html#l00065">integral_approximation2.cpp:65</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -372,11 +373,11 @@ Functions</h2></td></tr>
 <p>Main function. </p>
 <dl class="section return"><dt>Returns</dt><dd>0 on exit </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00215">215</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  215</span>           {</div>
-<div class="line"><span class="lineno">  216</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>();  <span class="comment">// run self-test implementations</span></div>
-<div class="line"><span class="lineno">  217</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  218</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00225">225</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  225</span>           {</div>
+<div class="line"><span class="lineno">  226</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>();  <span class="comment">// run self-test implementations</span></div>
+<div class="line"><span class="lineno">  227</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  228</span>}</div>
 <div class="ttc" id="acaesar__cipher_8cpp_html_ae1a3968e7947464bee7714f6d43b7002"><div class="ttname"><a href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a></div><div class="ttdeci">void test()</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d2c/caesar__cipher_8cpp_source.html#l00100">caesar_cipher.cpp:100</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -407,86 +408,95 @@ Functions</h2></td></tr>
 <p>Self-test implementations. </p>
 <dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00133">133</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  133</span>                   {</div>
-<div class="line"><span class="lineno">  134</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Disclaimer: Because this is a randomized algorithm,&quot;</span></div>
-<div class="line"><span class="lineno">  135</span>              &lt;&lt; std::endl;</div>
-<div class="line"><span class="lineno">  136</span>    std::cout</div>
-<div class="line"><span class="lineno">  137</span>        &lt;&lt; <span class="stringliteral">&quot;it may happen that singular samples deviate from the true result.&quot;</span></div>
-<div class="line"><span class="lineno">  138</span>        &lt;&lt; std::endl</div>
-<div class="line"><span class="lineno">  139</span>        &lt;&lt; std::endl;</div>
-<div class="line"><span class="lineno">  140</span>    ;</div>
-<div class="line"><span class="lineno">  141</span> </div>
-<div class="line"><span class="lineno">  142</span>    math::monte_carlo::Function <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a>;</div>
-<div class="line"><span class="lineno">  143</span>    math::monte_carlo::Function pdf;</div>
-<div class="line"><span class="lineno">  144</span>    <span class="keywordtype">double</span> integral = 0;</div>
-<div class="line"><span class="lineno">  145</span>    <span class="keywordtype">double</span> lower_bound = 0, upper_bound = 0;</div>
-<div class="line"><span class="lineno">  146</span> </div>
-<div class="line"><span class="lineno">  147</span>    <span class="comment">/* \int_{-2}^{2} -x^2 + 4 dx */</span></div>
-<div class="line"><span class="lineno">  148</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [&amp;](<span class="keywordtype">double</span>&amp; x) { <span class="keywordflow">return</span> -x * x + 4.0; };</div>
-<div class="line"><span class="lineno">  149</span> </div>
-<div class="line"><span class="lineno">  150</span>    lower_bound = -2.0;</div>
-<div class="line"><span class="lineno">  151</span>    upper_bound = 2.0;</div>
-<div class="line"><span class="lineno">  152</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
-<div class="line"><span class="lineno">  153</span>        <span class="keywordflow">if</span> (x &gt;= lower_bound &amp;&amp; x &lt;= -1.0) {</div>
-<div class="line"><span class="lineno">  154</span>            <span class="keywordflow">return</span> 0.1;</div>
-<div class="line"><span class="lineno">  155</span>        }</div>
-<div class="line"><span class="lineno">  156</span>        <span class="keywordflow">if</span> (x &lt;= upper_bound &amp;&amp; x &gt;= 1.0) {</div>
-<div class="line"><span class="lineno">  157</span>            <span class="keywordflow">return</span> 0.1;</div>
-<div class="line"><span class="lineno">  158</span>        }</div>
-<div class="line"><span class="lineno">  159</span>        <span class="keywordflow">if</span> (x &gt; -1.0 &amp;&amp; x &lt; 1.0) {</div>
-<div class="line"><span class="lineno">  160</span>            <span class="keywordflow">return</span> 0.4;</div>
-<div class="line"><span class="lineno">  161</span>        }</div>
-<div class="line"><span class="lineno">  162</span>        <span class="keywordflow">return</span> 0.0;</div>
-<div class="line"><span class="lineno">  163</span>    };</div>
-<div class="line"><span class="lineno">  164</span> </div>
-<div class="line"><span class="lineno">  165</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(</div>
-<div class="line"><span class="lineno">  166</span>        (upper_bound - lower_bound) / 2.0, f, pdf);</div>
-<div class="line"><span class="lineno">  167</span> </div>
-<div class="line"><span class="lineno">  168</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 10.666666: &quot;</span> &lt;&lt; integral</div>
-<div class="line"><span class="lineno">  169</span>              &lt;&lt; std::endl;</div>
-<div class="line"><span class="lineno">  170</span> </div>
-<div class="line"><span class="lineno">  171</span>    <span class="comment">/* \int_{0}^{1} e^x dx */</span></div>
-<div class="line"><span class="lineno">  172</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [&amp;](<span class="keywordtype">double</span>&amp; x) { <span class="keywordflow">return</span> std::exp(x); };</div>
-<div class="line"><span class="lineno">  173</span> </div>
-<div class="line"><span class="lineno">  174</span>    lower_bound = 0.0;</div>
-<div class="line"><span class="lineno">  175</span>    upper_bound = 1.0;</div>
-<div class="line"><span class="lineno">  176</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
-<div class="line"><span class="lineno">  177</span>        <span class="keywordflow">if</span> (x &gt;= lower_bound &amp;&amp; x &lt;= 0.2) {</div>
-<div class="line"><span class="lineno">  178</span>            <span class="keywordflow">return</span> 0.1;</div>
-<div class="line"><span class="lineno">  179</span>        }</div>
-<div class="line"><span class="lineno">  180</span>        <span class="keywordflow">if</span> (x &gt; 0.2 &amp;&amp; x &lt;= 0.4) {</div>
-<div class="line"><span class="lineno">  181</span>            <span class="keywordflow">return</span> 0.4;</div>
-<div class="line"><span class="lineno">  182</span>        }</div>
-<div class="line"><span class="lineno">  183</span>        <span class="keywordflow">if</span> (x &gt; 0.4 &amp;&amp; x &lt; upper_bound) {</div>
-<div class="line"><span class="lineno">  184</span>            <span class="keywordflow">return</span> 1.5;</div>
-<div class="line"><span class="lineno">  185</span>        }</div>
-<div class="line"><span class="lineno">  186</span>        <span class="keywordflow">return</span> 0.0;</div>
-<div class="line"><span class="lineno">  187</span>    };</div>
-<div class="line"><span class="lineno">  188</span> </div>
-<div class="line"><span class="lineno">  189</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(</div>
-<div class="line"><span class="lineno">  190</span>        (upper_bound - lower_bound) / 2.0, f, pdf);</div>
-<div class="line"><span class="lineno">  191</span> </div>
-<div class="line"><span class="lineno">  192</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 1.7182818: &quot;</span> &lt;&lt; integral</div>
-<div class="line"><span class="lineno">  193</span>              &lt;&lt; std::endl;</div>
-<div class="line"><span class="lineno">  194</span> </div>
-<div class="line"><span class="lineno">  195</span>    <span class="comment">/* \int_{-\infty}^{\infty} sinc(x) dx, sinc(x) = sin(pi * x) / (pi * x)</span></div>
-<div class="line"><span class="lineno">  196</span><span class="comment">       This is a difficult integral because of its infinite domain.</span></div>
-<div class="line"><span class="lineno">  197</span><span class="comment">       Therefore, it may deviate largely from the expected result.</span></div>
-<div class="line"><span class="lineno">  198</span><span class="comment">    */</span></div>
-<div class="line"><span class="lineno">  199</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [&amp;](<span class="keywordtype">double</span>&amp; x) { <span class="keywordflow">return</span> std::sin(M_PI * x) / (M_PI * x); };</div>
-<div class="line"><span class="lineno">  200</span> </div>
-<div class="line"><span class="lineno">  201</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
-<div class="line"><span class="lineno">  202</span>        <span class="keywordflow">return</span> 1.0 / std::sqrt(2.0 * M_PI) * std::exp(-x * x / 2.0);</div>
-<div class="line"><span class="lineno">  203</span>    };</div>
-<div class="line"><span class="lineno">  204</span> </div>
-<div class="line"><span class="lineno">  205</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(0.0, f, pdf, 10000000);</div>
-<div class="line"><span class="lineno">  206</span> </div>
-<div class="line"><span class="lineno">  207</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 1.0: &quot;</span> &lt;&lt; integral</div>
-<div class="line"><span class="lineno">  208</span>              &lt;&lt; std::endl;</div>
-<div class="line"><span class="lineno">  209</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html#l00134">134</a> of file <a class="el" href="../../db/d40/integral__approximation2_8cpp_source.html">integral_approximation2.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  134</span>                   {</div>
+<div class="line"><span class="lineno">  135</span>    <span class="comment">// With f = 3p every sample contributes exactly 3, regardless of the seed.</span></div>
+<div class="line"><span class="lineno">  136</span>    <span class="keyword">const</span> math::monte_carlo::Function uniform_pdf = [](<span class="keywordtype">double</span>&amp; x) {</div>
+<div class="line"><span class="lineno">  137</span>        <span class="keywordflow">return</span> x &gt;= 0.0 &amp;&amp; x &lt;= 1.0 ? 1.0 : 0.0;</div>
+<div class="line"><span class="lineno">  138</span>    };</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keyword">const</span> math::monte_carlo::Function constant = [](<span class="keywordtype">double</span>&amp;) { <span class="keywordflow">return</span> 3.0; };</div>
+<div class="line"><span class="lineno">  140</span>    assert(<a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(0.5, constant, uniform_pdf,</div>
+<div class="line"><span class="lineno">  141</span>                                                   32) == 3.0);</div>
+<div class="line"><span class="lineno">  142</span> </div>
+<div class="line"><span class="lineno">  143</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Disclaimer: Because this is a randomized algorithm,&quot;</span> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  144</span>    std::cout</div>
+<div class="line"><span class="lineno">  145</span>        &lt;&lt; <span class="stringliteral">&quot;it may happen that singular samples deviate from the true result.&quot;</span></div>
+<div class="line"><span class="lineno">  146</span>        &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
+<div class="line"><span class="lineno">  147</span>        &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>    math::monte_carlo::Function <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a>;</div>
+<div class="line"><span class="lineno">  150</span>    math::monte_carlo::Function pdf;</div>
+<div class="line"><span class="lineno">  151</span>    <span class="keywordtype">double</span> integral = 0;</div>
+<div class="line"><span class="lineno">  152</span>    <span class="keywordtype">double</span> lower_bound = 0, upper_bound = 0;</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>    <span class="comment">/* \int_{-2}^{2} -x^2 + 4 dx */</span></div>
+<div class="line"><span class="lineno">  155</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [&amp;](<span class="keywordtype">double</span>&amp; x) { <span class="keywordflow">return</span> -x * x + 4.0; };</div>
+<div class="line"><span class="lineno">  156</span> </div>
+<div class="line"><span class="lineno">  157</span>    lower_bound = -2.0;</div>
+<div class="line"><span class="lineno">  158</span>    upper_bound = 2.0;</div>
+<div class="line"><span class="lineno">  159</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
+<div class="line"><span class="lineno">  160</span>        <span class="keywordflow">if</span> (x &gt;= lower_bound &amp;&amp; x &lt;= -1.0) {</div>
+<div class="line"><span class="lineno">  161</span>            <span class="keywordflow">return</span> 0.1;</div>
+<div class="line"><span class="lineno">  162</span>        }</div>
+<div class="line"><span class="lineno">  163</span>        <span class="keywordflow">if</span> (x &lt;= upper_bound &amp;&amp; x &gt;= 1.0) {</div>
+<div class="line"><span class="lineno">  164</span>            <span class="keywordflow">return</span> 0.1;</div>
+<div class="line"><span class="lineno">  165</span>        }</div>
+<div class="line"><span class="lineno">  166</span>        <span class="keywordflow">if</span> (x &gt; -1.0 &amp;&amp; x &lt; 1.0) {</div>
+<div class="line"><span class="lineno">  167</span>            <span class="keywordflow">return</span> 0.4;</div>
+<div class="line"><span class="lineno">  168</span>        }</div>
+<div class="line"><span class="lineno">  169</span>        <span class="keywordflow">return</span> 0.0;</div>
+<div class="line"><span class="lineno">  170</span>    };</div>
+<div class="line"><span class="lineno">  171</span> </div>
+<div class="line"><span class="lineno">  172</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(</div>
+<div class="line"><span class="lineno">  173</span>        (upper_bound - lower_bound) / 2.0, f, pdf);</div>
+<div class="line"><span class="lineno">  174</span> </div>
+<div class="line"><span class="lineno">  175</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 10.666666: &quot;</span> &lt;&lt; integral</div>
+<div class="line"><span class="lineno">  176</span>              &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  177</span> </div>
+<div class="line"><span class="lineno">  178</span>    <span class="comment">/* \int_{0}^{1} e^x dx */</span></div>
+<div class="line"><span class="lineno">  179</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [&amp;](<span class="keywordtype">double</span>&amp; x) { <span class="keywordflow">return</span> std::exp(x); };</div>
+<div class="line"><span class="lineno">  180</span> </div>
+<div class="line"><span class="lineno">  181</span>    lower_bound = 0.0;</div>
+<div class="line"><span class="lineno">  182</span>    upper_bound = 1.0;</div>
+<div class="line"><span class="lineno">  183</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
+<div class="line"><span class="lineno">  184</span>        <span class="keywordflow">if</span> (x &gt;= lower_bound &amp;&amp; x &lt;= 0.2) {</div>
+<div class="line"><span class="lineno">  185</span>            <span class="keywordflow">return</span> 0.1;</div>
+<div class="line"><span class="lineno">  186</span>        }</div>
+<div class="line"><span class="lineno">  187</span>        <span class="keywordflow">if</span> (x &gt; 0.2 &amp;&amp; x &lt;= 0.4) {</div>
+<div class="line"><span class="lineno">  188</span>            <span class="keywordflow">return</span> 0.4;</div>
+<div class="line"><span class="lineno">  189</span>        }</div>
+<div class="line"><span class="lineno">  190</span>        <span class="keywordflow">if</span> (x &gt; 0.4 &amp;&amp; x &lt; upper_bound) {</div>
+<div class="line"><span class="lineno">  191</span>            <span class="keywordflow">return</span> 1.5;</div>
+<div class="line"><span class="lineno">  192</span>        }</div>
+<div class="line"><span class="lineno">  193</span>        <span class="keywordflow">return</span> 0.0;</div>
+<div class="line"><span class="lineno">  194</span>    };</div>
+<div class="line"><span class="lineno">  195</span> </div>
+<div class="line"><span class="lineno">  196</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(</div>
+<div class="line"><span class="lineno">  197</span>        (upper_bound - lower_bound) / 2.0, f, pdf);</div>
+<div class="line"><span class="lineno">  198</span> </div>
+<div class="line"><span class="lineno">  199</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 1.7182818: &quot;</span> &lt;&lt; integral</div>
+<div class="line"><span class="lineno">  200</span>              &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  201</span> </div>
+<div class="line"><span class="lineno">  202</span>    <span class="comment">/* \int_{-\infty}^{\infty} sinc(x) dx, sinc(x) = sin(pi * x) / (pi * x)</span></div>
+<div class="line"><span class="lineno">  203</span><span class="comment">       This is a difficult integral because of its infinite domain.</span></div>
+<div class="line"><span class="lineno">  204</span><span class="comment">       Therefore, it may deviate largely from the expected result.</span></div>
+<div class="line"><span class="lineno">  205</span><span class="comment">    */</span></div>
+<div class="line"><span class="lineno">  206</span>    <a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a> = [](<span class="keywordtype">double</span>&amp; x) {</div>
+<div class="line"><span class="lineno">  207</span>        <span class="keywordflow">return</span> x == 0.0 ? 1.0 : std::sin(M_PI * x) / (M_PI * x);</div>
+<div class="line"><span class="lineno">  208</span>    };</div>
+<div class="line"><span class="lineno">  209</span>    <span class="keywordtype">double</span> origin = 0.0;</div>
+<div class="line"><span class="lineno">  210</span>    assert(<a class="code hl_function" href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">f</a>(origin) == 1.0);</div>
+<div class="line"><span class="lineno">  211</span> </div>
+<div class="line"><span class="lineno">  212</span>    pdf = [&amp;](<span class="keywordtype">double</span>&amp; x) {</div>
+<div class="line"><span class="lineno">  213</span>        <span class="keywordflow">return</span> 1.0 / std::sqrt(2.0 * M_PI) * std::exp(-x * x / 2.0);</div>
+<div class="line"><span class="lineno">  214</span>    };</div>
+<div class="line"><span class="lineno">  215</span> </div>
+<div class="line"><span class="lineno">  216</span>    integral = <a class="code hl_function" href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a>(0.0, f, pdf, 10000000);</div>
+<div class="line"><span class="lineno">  217</span> </div>
+<div class="line"><span class="lineno">  218</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;This number should be close to 1.0: &quot;</span> &lt;&lt; integral &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  219</span>}</div>
 <div class="ttc" id="acomposite__simpson__rule_8cpp_html_a4251b4df4748a0b9c43a48f61bdd2397"><div class="ttname"><a href="../../d4/d18/composite__simpson__rule_8cpp.html#a4251b4df4748a0b9c43a48f61bdd2397">numerical_methods::simpson_method::f</a></div><div class="ttdeci">double f(double x)</div><div class="ttdoc">A function f(x) that will be used to test the method.</div><div class="ttdef"><b>Definition</b> <a href="../../d4/d18/composite__simpson__rule_8cpp_source.html#l00113">composite_simpson_rule.cpp:113</a></div></div>
-<div class="ttc" id="aintegral__approximation2_8cpp_html_af7da9ba8932f1f48b9bbc2d80471af51"><div class="ttname"><a href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a></div><div class="ttdeci">double integral_monte_carlo(const double &amp;start_point, const Function &amp;function, const Function &amp;pdf, const uint32_t &amp;num_samples=1000000)</div><div class="ttdoc">Compute an approximation of an integral using Monte Carlo integration.</div><div class="ttdef"><b>Definition</b> <a href="../../db/d40/integral__approximation2_8cpp_source.html#l00112">integral_approximation2.cpp:112</a></div></div>
+<div class="ttc" id="aintegral__approximation2_8cpp_html_af7da9ba8932f1f48b9bbc2d80471af51"><div class="ttname"><a href="#af7da9ba8932f1f48b9bbc2d80471af51">math::monte_carlo::integral_monte_carlo</a></div><div class="ttdeci">double integral_monte_carlo(const double &amp;start_point, const Function &amp;function, const Function &amp;pdf, const uint32_t &amp;num_samples=1000000)</div><div class="ttdoc">Compute an approximation of an integral using Monte Carlo integration.</div><div class="ttdef"><b>Definition</b> <a href="../../db/d40/integral__approximation2_8cpp_source.html#l00113">integral_approximation2.cpp:113</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
