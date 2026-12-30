@@ -40,6 +40,7 @@ uint64_t binomialCoeffSum(uint64_t n) {
 
 }  // namespace math::sum_of_binomial_coefficient
 
+/// @cond test
 /**
  * @brief Self-test implementations for `binomialCoeffSum`.
  */
@@ -86,3 +87,4 @@ int main() {
     test();  // execute the tests
     return 0;
 }
+/// @endcond
