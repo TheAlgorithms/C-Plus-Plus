@@ -22,13 +22,14 @@
  */
 
 #define _USE_MATH_DEFINES  /// for M_PI on windows
-#include <cmath>           /// for math functions
-#include <cstdint>         /// for fixed size data types
-#include <ctime>           /// for time to initialize rng
-#include <functional>      /// for function pointers
-#include <iostream>        /// for std::cout
-#include <random>          /// for random number generation
-#include <vector>          /// for std::vector
+#include <cassert>
+#include <cmath>       /// for math functions
+#include <cstdint>     /// for fixed size data types
+#include <ctime>       /// for time to initialize rng
+#include <functional>  /// for function pointers
+#include <iostream>    /// for std::cout
+#include <random>      /// for random number generation
+#include <vector>      /// for std::vector
 
 /**
  * @namespace math
@@ -83,7 +84,7 @@ std::vector<double> generate_samples(const double& start_point,
         double u = uniform(generator);
 
         // Accept "new state" according to the acceptance_probability
-        if (u <= acceptance_probability) {
+        if (u < acceptance_probability) {
             x_t = x_dash;
         }
 
@@ -131,13 +132,19 @@ double integral_monte_carlo(const double& start_point, const Function& function,
  * @returns void
  */
 static void test() {
-    std::cout << "Disclaimer: Because this is a randomized algorithm,"
-              << std::endl;
+    // With f = 3p every sample contributes exactly 3, regardless of the seed.
+    const math::monte_carlo::Function uniform_pdf = [](double& x) {
+        return x >= 0.0 && x <= 1.0 ? 1.0 : 0.0;
+    };
+    const math::monte_carlo::Function constant = [](double&) { return 3.0; };
+    assert(math::monte_carlo::integral_monte_carlo(0.5, constant, uniform_pdf,
+                                                   32) == 3.0);
+
+    std::cout << "Disclaimer: Because this is a randomized algorithm," << '\n';
     std::cout
         << "it may happen that singular samples deviate from the true result."
-        << std::endl
-        << std::endl;
-    ;
+        << '\n'
+        << '\n';
 
     math::monte_carlo::Function f;
     math::monte_carlo::Function pdf;
@@ -166,7 +173,7 @@ static void test() {
         (upper_bound - lower_bound) / 2.0, f, pdf);
 
     std::cout << "This number should be close to 10.666666: " << integral
-              << std::endl;
+              << '\n';
 
     /* \int_{0}^{1} e^x dx */
     f = [&](double& x) { return std::exp(x); };
@@ -190,13 +197,17 @@ static void test() {
         (upper_bound - lower_bound) / 2.0, f, pdf);
 
     std::cout << "This number should be close to 1.7182818: " << integral
-              << std::endl;
+              << '\n';
 
     /* \int_{-\infty}^{\infty} sinc(x) dx, sinc(x) = sin(pi * x) / (pi * x)
        This is a difficult integral because of its infinite domain.
        Therefore, it may deviate largely from the expected result.
     */
-    f = [&](double& x) { return std::sin(M_PI * x) / (M_PI * x); };
+    f = [](double& x) {
+        return x == 0.0 ? 1.0 : std::sin(M_PI * x) / (M_PI * x);
+    };
+    double origin = 0.0;
+    assert(f(origin) == 1.0);
 
     pdf = [&](double& x) {
         return 1.0 / std::sqrt(2.0 * M_PI) * std::exp(-x * x / 2.0);
@@ -204,8 +215,7 @@ static void test() {
 
     integral = math::monte_carlo::integral_monte_carlo(0.0, f, pdf, 10000000);
 
-    std::cout << "This number should be close to 1.0: " << integral
-              << std::endl;
+    std::cout << "This number should be close to 1.0: " << integral << '\n';
 }
 
 /**
