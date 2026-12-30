@@ -6,6 +6,7 @@
  */
 #include <cassert>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #ifdef _MSC_VER
@@ -28,9 +29,9 @@ namespace string_search {
  * \param[in] n length of substring to hash
  * \returns hash integer
  */
-uint64_t create_hash(const std::string& s, int n) {
+uint64_t create_hash(const std::string& s, std::size_t n) {
     uint64_t result = 0;
-    for (int i = 0; i < n; ++i) {
+    for (std::size_t i = 0; i < n; ++i) {
         result = (result * BASE + static_cast<unsigned char>(s[i])) % PRIME;
     }
     return result;
@@ -45,8 +46,9 @@ uint64_t create_hash(const std::string& s, int n) {
  * \param[in] high_power BASE raised to (length of substring - 1), modulo PRIME
  * \returns new hash integer
  */
-uint64_t recalculate_hash(const std::string& s, int old_index, int new_index,
-                          uint64_t old_hash, uint64_t high_power) {
+uint64_t recalculate_hash(const std::string& s, std::size_t old_index,
+                          std::size_t new_index, uint64_t old_hash,
+                          uint64_t high_power) {
     uint64_t new_hash =
         (old_hash -
          static_cast<unsigned char>(s[old_index]) * high_power % PRIME +
@@ -66,7 +68,8 @@ uint64_t recalculate_hash(const std::string& s, int old_index, int new_index,
  * @note can this be replaced by std::string::compare?
  */
 bool check_if_equal(const std::string& str1, const std::string& str2,
-                    int start1, int end1, int start2, int end2) {
+                    std::size_t start1, std::size_t end1, std::size_t start2,
+                    std::size_t end2) {
     if (end1 - start1 != end2 - start2) {
         return false;
     }
@@ -102,7 +105,7 @@ int rabin_karp(const std::string& str, const std::string& pat) {
         if (pat_hash == str_hash &&
             check_if_equal(str, pat, i, i + pat.size() - 1, 0,
                            pat.size() - 1)) {
-            return i;
+            return static_cast<int>(i);
         }
         if (i < str.size() - pat.size()) {
             str_hash =
