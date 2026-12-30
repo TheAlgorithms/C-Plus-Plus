@@ -138,6 +138,7 @@ uint64_t fibo(uint64_t n, uint64_t mod) {
 
 }  // namespace math::fibonacci_matrix_exponentiation
 
+/// @cond test
 /**
  * @brief Self-test implementations
  */
@@ -201,3 +202,4 @@ int main() {
     test();  // run self-test implementations
     return 0;
 }
+/// @endcond
