@@ -41,7 +41,7 @@ namespace mincoins_topdown {
  * @param coins vector of coins
  * @param t deontes the number of coins
  * @param dp initilised to 0
- * @returns minimum number of coins
+ * @returns minimum number of coins, or INT_MAX if the amount is unreachable
  */
 template <typename T>
 int64_t mincoins(const T &n, const std::vector<T> &coins, const int16_t &t,
@@ -57,7 +57,10 @@ int64_t mincoins(const T &n, const std::vector<T> &coins, const int16_t &t,
         if (n - coins[i] >= 0) {  // if after subtracting the current
                                   // denomination is it greater than 0 or not
             int sub = mincoins(n - coins[i], coins, t, dp);
-            ans = std::min(ans, sub + 1);
+            // An unreachable subproblem cannot contribute a valid solution.
+            if (sub != INT_MAX) {
+                ans = std::min(ans, sub + 1);
+            }
         }
     }
     dp[n] = ans;
@@ -82,6 +85,22 @@ static void test() {
     assert(dynamic_programming::mincoins_topdown::mincoins(n1, arr1, t1, dp1) ==
            3);
     std::cout << "Passed\n";
+
+    // A feasible amount can have an unreachable recursive subproblem.
+    const int64_t n2 = 3;
+    const std::vector<int64_t> arr2{2, 3};
+    assert(dynamic_programming::mincoins_topdown::mincoins(
+               n2, arr2, 2, std::vector<int64_t>(n2 + 1)) == 1);
+
+    // No combination of these denominations can reach an odd amount.
+    const int64_t n3 = 7;
+    const std::vector<int64_t> arr3{2, 4};
+    assert(dynamic_programming::mincoins_topdown::mincoins(
+               n3, arr3, 2, std::vector<int64_t>(n3 + 1)) == INT_MAX);
+
+    // The zero-amount base case does not require any coins.
+    assert(dynamic_programming::mincoins_topdown::mincoins(
+               int64_t{0}, arr3, 2, std::vector<int64_t>(1)) == 0);
 }
 
 /**
