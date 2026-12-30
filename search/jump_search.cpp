@@ -7,22 +7,25 @@
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <vector>
 
 /** jump search implementation
  */
-int jumpSearch(int arr[], int x, int n) {
+int jumpSearch(const std::vector<int>& arr, int x) {
+    int n = static_cast<int>(arr.size());
+
     // Returns early if array is empty
     if (n <= 0) return -1;
 
     // Finding block size to be jumped
-    int step = std::sqrt(n);
+    int step = static_cast<int>(std::sqrt(n));
 
     // Finding the block where element is
     // present (if it is present)
     int prev = 0;
     while (arr[std::min(step, n) - 1] < x) {
         prev = step;
-        step += std::sqrt(n);
+        step += static_cast<int>(std::sqrt(n));
         if (prev >= n)
             return -1;
     }
@@ -46,17 +49,18 @@ int jumpSearch(int arr[], int x, int n) {
 
 // Driver program to test function
 int main() {
-    int arr[] = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610};
-    int x = 55;
-    int n = sizeof(arr) / sizeof(arr[0]);
+    const std::vector<int> arr = {0,  1,  1,  2,  3,   5,   8,   13,
+                                  21, 34, 55, 89, 144, 233, 377, 610};
+    const int x = 55;
 
     // Find the index of 'x' using Jump Search
-    int index = jumpSearch(arr, x, n);
+    const int index = jumpSearch(arr, x);
 
     // Print the index where 'x' is located
     std::cout << "\nNumber " << x << " is at index " << index;
+    assert(index == 10);
 
-    // Empty array, prints nothing if works
-    assert(jumpSearch(arr, x, 0) == -1);
+    // Empty array should return -1
+    assert(jumpSearch({}, x) == -1);
     return 0;
 }
