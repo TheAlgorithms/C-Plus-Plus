@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import os
 import subprocess
 import sys
@@ -31,7 +32,6 @@ with open("git_diff.txt") as in_file:
             "clang-tidy",
             "--fix",
             "-p=build",
-            "--extra-arg=-std=c++11",
             *cpp_files,
             "--",
         ],
