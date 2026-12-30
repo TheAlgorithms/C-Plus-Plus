@@ -21,6 +21,10 @@ class cll {
  public:
     cll(); /* Construct without parameter */
     ~cll();
+    cll(const cll&) = delete;
+    cll& operator=(const cll&) = delete;
+    cll(cll&&) = delete;
+    cll& operator=(cll&&) = delete;
     void display(); /* Show the list */
 
     /* Useful methods for list */
@@ -35,7 +39,7 @@ class cll {
        The iterator is advanced to the next node. */
     void operator++();
 
- protected:
+ private:
     node* head;
     int total; /* Total element in a list */
 };
