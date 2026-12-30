@@ -140,12 +140,11 @@ static void test() {
     assert(math::monte_carlo::integral_monte_carlo(0.5, constant, uniform_pdf,
                                                    32) == 3.0);
 
-    std::cout << "Disclaimer: Because this is a randomized algorithm,"
-              << std::endl;
+    std::cout << "Disclaimer: Because this is a randomized algorithm," << '\n';
     std::cout
         << "it may happen that singular samples deviate from the true result."
-        << std::endl
-        << std::endl;
+        << '\n'
+        << '\n';
 
     math::monte_carlo::Function f;
     math::monte_carlo::Function pdf;
@@ -174,7 +173,7 @@ static void test() {
         (upper_bound - lower_bound) / 2.0, f, pdf);
 
     std::cout << "This number should be close to 10.666666: " << integral
-              << std::endl;
+              << '\n';
 
     /* \int_{0}^{1} e^x dx */
     f = [&](double& x) { return std::exp(x); };
@@ -198,7 +197,7 @@ static void test() {
         (upper_bound - lower_bound) / 2.0, f, pdf);
 
     std::cout << "This number should be close to 1.7182818: " << integral
-              << std::endl;
+              << '\n';
 
     /* \int_{-\infty}^{\infty} sinc(x) dx, sinc(x) = sin(pi * x) / (pi * x)
        This is a difficult integral because of its infinite domain.
@@ -216,8 +215,7 @@ static void test() {
 
     integral = math::monte_carlo::integral_monte_carlo(0.0, f, pdf, 10000000);
 
-    std::cout << "This number should be close to 1.0: " << integral
-              << std::endl;
+    std::cout << "This number should be close to 1.0: " << integral << '\n';
 }
 
 /**
