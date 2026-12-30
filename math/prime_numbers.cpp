@@ -6,7 +6,6 @@
  */
 #include <cassert>
 #include <cstddef>
-#include <iostream>
 #include <vector>
 
 namespace math {
@@ -48,17 +47,8 @@ static void test() {
     assert(math::primes(25) == expected);
 }
 
-/** @brief Print the primes up to a nonnegative input. */
+/** @brief Run the linear sieve tests. */
 int main() {
     test();
-    std::cout << "Calculate primes up to:\n>> ";
-    int n = 0;
-    if (!(std::cin >> n) || n < 0) {
-        return 1;
-    }
-    std::vector<int> ans = math::primes(n);
-    for (int p : ans) {
-        std::cout << p << ' ';
-    }
-    std::cout << '\n';
+    return 0;
 }
