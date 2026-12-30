@@ -3,10 +3,13 @@
  * @brief Prime factorization of positive integers
  */
 #include <cassert>
-#include <iostream>
 #include <utility>
 #include <vector>
 
+/**
+ * @namespace math
+ * @brief Mathematical algorithms
+ */
 namespace math {
 using Factors = std::vector<std::pair<int, int>>;
 
@@ -48,6 +51,7 @@ Factors prime_factorization(int num) {
 }
 }  // namespace math
 
+/// @cond test
 /** @brief Check the unit, primes, repeated factors and mixed products. */
 static void test() {
     using math::Factors;
@@ -59,17 +63,9 @@ static void test() {
     assert((prime_factorization(2147483647) == Factors{{2147483647, 1}}));
 }
 
-/** @brief Print each prime factor and its exponent. */
+/** @brief Run the self-tests. */
 int main() {
     test();
-    int num = 0;
-    std::cout << "\t\tComputes the prime factorization\n\n";
-    std::cout << "Type in a number: ";
-    if (!(std::cin >> num) || num < 1) {
-        return 1;
-    }
-    for (const auto &factor : math::prime_factorization(num)) {
-        std::cout << factor.first << " " << factor.second << '\n';
-    }
     return 0;
 }
+/// @endcond
