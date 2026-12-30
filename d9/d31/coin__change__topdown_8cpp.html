@@ -197,11 +197,11 @@ Functions</h2></td></tr>
 <p>Main function. </p>
 <dl class="section return"><dt>Returns</dt><dd>0 on exit </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00091">91</a> of file <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html">coin_change_topdown.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   91</span>           {</div>
-<div class="line"><span class="lineno">   92</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>();  <span class="comment">// execute the test</span></div>
-<div class="line"><span class="lineno">   93</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">   94</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00110">110</a> of file <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html">coin_change_topdown.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  110</span>           {</div>
+<div class="line"><span class="lineno">  111</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>();  <span class="comment">// execute the test</span></div>
+<div class="line"><span class="lineno">  112</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  113</span>}</div>
 <div class="ttc" id="acaesar__cipher_8cpp_html_ae1a3968e7947464bee7714f6d43b7002"><div class="ttname"><a href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a></div><div class="ttdeci">void test()</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d2c/caesar__cipher_8cpp_source.html#l00100">caesar_cipher.cpp:100</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -248,7 +248,7 @@ template&lt;typename T&gt; </div>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>minimum number of coins </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>minimum number of coins, or INT_MAX if the amount is unreachable </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00047">47</a> of file <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html">coin_change_topdown.cpp</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">   48</span>                                  {</div>
@@ -263,12 +263,15 @@ template&lt;typename T&gt; </div>
 <div class="line"><span class="lineno">   57</span>        <span class="keywordflow">if</span> (n - coins[i] &gt;= 0) {  <span class="comment">// if after subtracting the current</span></div>
 <div class="line"><span class="lineno">   58</span>                                  <span class="comment">// denomination is it greater than 0 or not</span></div>
 <div class="line"><span class="lineno">   59</span>            <span class="keywordtype">int</span> sub = mincoins(n - coins[i], coins, t, <a class="code hl_namespace" href="../../df/d88/namespacedp.html">dp</a>);</div>
-<div class="line"><span class="lineno">   60</span>            ans = std::min(ans, sub + 1);</div>
-<div class="line"><span class="lineno">   61</span>        }</div>
-<div class="line"><span class="lineno">   62</span>    }</div>
-<div class="line"><span class="lineno">   63</span>    dp[n] = ans;</div>
-<div class="line"><span class="lineno">   64</span>    <span class="keywordflow">return</span> dp[n];  <span class="comment">// returns minimum number of coins</span></div>
-<div class="line"><span class="lineno">   65</span>}</div>
+<div class="line"><span class="lineno">   60</span>            <span class="comment">// An unreachable subproblem cannot contribute a valid solution.</span></div>
+<div class="line"><span class="lineno">   61</span>            <span class="keywordflow">if</span> (sub != INT_MAX) {</div>
+<div class="line"><span class="lineno">   62</span>                ans = std::min(ans, sub + 1);</div>
+<div class="line"><span class="lineno">   63</span>            }</div>
+<div class="line"><span class="lineno">   64</span>        }</div>
+<div class="line"><span class="lineno">   65</span>    }</div>
+<div class="line"><span class="lineno">   66</span>    dp[n] = ans;</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> dp[n];  <span class="comment">// returns minimum number of coins</span></div>
+<div class="line"><span class="lineno">   68</span>}</div>
 <div class="ttc" id="anamespacedp_html"><div class="ttname"><a href="../../df/d88/namespacedp.html">dp</a></div><div class="ttdoc">for std::vector</div><div class="ttdef"><b>Definition</b> <a href="../../de/d8c/partition__problem_8cpp_source.html#l00039">partition_problem.cpp:39</a></div></div>
 </div><!-- fragment -->
 </div>
@@ -299,19 +302,35 @@ template&lt;typename T&gt; </div>
 <p>Test implementations. </p>
 <dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00074">74</a> of file <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html">coin_change_topdown.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   74</span>                   {</div>
-<div class="line"><span class="lineno">   75</span>    <span class="comment">// example 1: number of coins=3 and minimum coins required=3(7,7,1)</span></div>
-<div class="line"><span class="lineno">   76</span>    <span class="keyword">const</span> int64_t n1 = 15;</div>
-<div class="line"><span class="lineno">   77</span>    <span class="keyword">const</span> int8_t t1 = 3, a1 = 0;</div>
-<div class="line"><span class="lineno">   78</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;\nTest 1...&quot;</span>;</div>
-<div class="line"><span class="lineno">   79</span>    std::vector&lt;int64_t&gt; arr1{1, 7, 10};</div>
-<div class="line"><span class="lineno">   80</span>    std::vector&lt;int64_t&gt; dp1(n1 + 1);</div>
-<div class="line"><span class="lineno">   81</span>    <a class="code hl_function" href="../../de/d85/decimal__to__roman__numeral_8cpp.html#a88203bd297e8405160c132faa1187780">fill</a>(dp1.begin(), dp1.end(), a1);</div>
-<div class="line"><span class="lineno">   82</span>    assert(<a class="code hl_function" href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a>(n1, arr1, t1, dp1) ==</div>
-<div class="line"><span class="lineno">   83</span>           3);</div>
-<div class="line"><span class="lineno">   84</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Passed\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   85</span>}</div>
+<p class="definition">Definition at line <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00077">77</a> of file <a class="el" href="../../d9/d31/coin__change__topdown_8cpp_source.html">coin_change_topdown.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   77</span>                   {</div>
+<div class="line"><span class="lineno">   78</span>    <span class="comment">// example 1: number of coins=3 and minimum coins required=3(7,7,1)</span></div>
+<div class="line"><span class="lineno">   79</span>    <span class="keyword">const</span> int64_t n1 = 15;</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keyword">const</span> int8_t t1 = 3, a1 = 0;</div>
+<div class="line"><span class="lineno">   81</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;\nTest 1...&quot;</span>;</div>
+<div class="line"><span class="lineno">   82</span>    std::vector&lt;int64_t&gt; arr1{1, 7, 10};</div>
+<div class="line"><span class="lineno">   83</span>    std::vector&lt;int64_t&gt; dp1(n1 + 1);</div>
+<div class="line"><span class="lineno">   84</span>    <a class="code hl_function" href="../../de/d85/decimal__to__roman__numeral_8cpp.html#a88203bd297e8405160c132faa1187780">fill</a>(dp1.begin(), dp1.end(), a1);</div>
+<div class="line"><span class="lineno">   85</span>    assert(<a class="code hl_function" href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a>(n1, arr1, t1, dp1) ==</div>
+<div class="line"><span class="lineno">   86</span>           3);</div>
+<div class="line"><span class="lineno">   87</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Passed\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   88</span> </div>
+<div class="line"><span class="lineno">   89</span>    <span class="comment">// A feasible amount can have an unreachable recursive subproblem.</span></div>
+<div class="line"><span class="lineno">   90</span>    <span class="keyword">const</span> int64_t n2 = 3;</div>
+<div class="line"><span class="lineno">   91</span>    <span class="keyword">const</span> std::vector&lt;int64_t&gt; arr2{2, 3};</div>
+<div class="line"><span class="lineno">   92</span>    assert(<a class="code hl_function" href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a>(</div>
+<div class="line"><span class="lineno">   93</span>               n2, arr2, 2, std::vector&lt;int64_t&gt;(n2 + 1)) == 1);</div>
+<div class="line"><span class="lineno">   94</span> </div>
+<div class="line"><span class="lineno">   95</span>    <span class="comment">// No combination of these denominations can reach an odd amount.</span></div>
+<div class="line"><span class="lineno">   96</span>    <span class="keyword">const</span> int64_t n3 = 7;</div>
+<div class="line"><span class="lineno">   97</span>    <span class="keyword">const</span> std::vector&lt;int64_t&gt; arr3{2, 4};</div>
+<div class="line"><span class="lineno">   98</span>    assert(<a class="code hl_function" href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a>(</div>
+<div class="line"><span class="lineno">   99</span>               n3, arr3, 2, std::vector&lt;int64_t&gt;(n3 + 1)) == INT_MAX);</div>
+<div class="line"><span class="lineno">  100</span> </div>
+<div class="line"><span class="lineno">  101</span>    <span class="comment">// The zero-amount base case does not require any coins.</span></div>
+<div class="line"><span class="lineno">  102</span>    assert(<a class="code hl_function" href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a>(</div>
+<div class="line"><span class="lineno">  103</span>               int64_t{0}, arr3, 2, std::vector&lt;int64_t&gt;(1)) == 0);</div>
+<div class="line"><span class="lineno">  104</span>}</div>
 <div class="ttc" id="acoin__change__topdown_8cpp_html_ac816a4ae8a29c156b90377041000929a"><div class="ttname"><a href="#ac816a4ae8a29c156b90377041000929a">dynamic_programming::mincoins_topdown::mincoins</a></div><div class="ttdeci">int64_t mincoins(const T &amp;n, const std::vector&lt; T &gt; &amp;coins, const int16_t &amp;t, std::vector&lt; T &gt; dp)</div><div class="ttdoc">This implementation is for finding minimum number of coins .</div><div class="ttdef"><b>Definition</b> <a href="../../d9/d31/coin__change__topdown_8cpp_source.html#l00047">coin_change_topdown.cpp:47</a></div></div>
 <div class="ttc" id="adecimal__to__roman__numeral_8cpp_html_a88203bd297e8405160c132faa1187780"><div class="ttname"><a href="../../de/d85/decimal__to__roman__numeral_8cpp.html#a88203bd297e8405160c132faa1187780">fill</a></div><div class="ttdeci">std::string fill(char c, int n)</div><div class="ttdef"><b>Definition</b> <a href="../../de/d85/decimal__to__roman__numeral_8cpp_source.html#l00015">decimal_to_roman_numeral.cpp:15</a></div></div>
 </div><!-- fragment -->
