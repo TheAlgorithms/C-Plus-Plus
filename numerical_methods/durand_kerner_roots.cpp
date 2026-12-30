@@ -30,10 +30,13 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <complex>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <ctime>
 #include <fstream>
@@ -43,7 +46,7 @@
 #include <omp.h>
 #endif
 
-#define ACCURACY 1e-10 /**< maximum accuracy limit */
+constexpr double ACCURACY = 1e-10; /**< maximum accuracy limit */
 
 /**
  * Evaluate the value of a polynomial with given coefficients
@@ -75,12 +78,13 @@ std::complex<double> poly_function(const std::valarray<double> &coeffs,
  * \returns pointer to converted string
  */
 const char *complex_str(const std::complex<double> &x) {
-#define MAX_BUFF_SIZE 50
-    static char msg[MAX_BUFF_SIZE];
+    constexpr std::size_t MAX_BUFF_SIZE = 50;
+    static std::array<char, MAX_BUFF_SIZE> msg{};
 
-    std::snprintf(msg, MAX_BUFF_SIZE, "% 7.04g%+7.04gj", x.real(), x.imag());
+    std::snprintf(msg.data(), msg.size(), "% 7.04g%+7.04gj", x.real(),
+                  x.imag());
 
-    return msg;
+    return msg.data();
 }
 
 /**
