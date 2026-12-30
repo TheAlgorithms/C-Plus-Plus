@@ -2,89 +2,52 @@
  * @file
  * @brief Compute powers of large numbers
  */
-#include <iostream>
+#include <cassert>
+#include <cstdint>
+#include <string>
 
-/** Maximum number of digits in output
- *  \f$x^n\f$ where \f$1 <= x,\; n <= 10000\f$ and overflow may happen
+namespace math {
+/**
+ * @brief Compute a nonnegative integer power by decimal multiplication.
+ * @param base Nonnegative integer base.
+ * @param exponent Nonnegative exponent.
+ * @return Decimal digits of the result, with the empty product defined as 1.
+ * @details Each pass multiplies the digits from right to left. The carry
+ * fits in 64 bits even when the base is the largest 32-bit integer.
  */
-#define MAX 100000
-
-/** This function multiplies x
- * with the number represented by res[].
- * res_size is size of res[] or
- * number of digits in the number
- * represented by res[]. This function
- * uses simple school mathematics
- * for multiplication.
- * This function may value of res_size
- * and returns the new value of res_size
- * @param x multiplicand
- * @param res large number representation using array
- * @param res_size number of digits in `res`
- */
-int multiply(int x, int res[], int res_size) {
-    // Initialize carry
-    int carry = 0;
-
-    // One by one multiply n with
-    // individual digits of res[]
-    for (int i = 0; i < res_size; i++) {
-        int prod = res[i] * x + carry;
-
-        // Store last digit of
-        // 'prod' in res[]
-        res[i] = prod % 10;
-
-        // Put rest in carry
-        carry = prod / 10;
+std::string power(uint32_t base, uint32_t exponent) {
+    if (base == 0 && exponent != 0) {
+        return "0";
     }
-
-    // Put carry in res and
-    // increase result size
-    while (carry) {
-        res[res_size] = carry % 10;
-        carry = carry / 10;
-        res_size++;
+    std::string digits = "1";
+    for (uint32_t i = 0; i < exponent; ++i) {
+        uint64_t carry = 0;
+        for (auto it = digits.rbegin(); it != digits.rend(); ++it) {
+            const uint64_t product =
+                static_cast<uint64_t>(*it - '0') * base + carry;
+            *it = static_cast<char>('0' + product % 10);
+            carry = product / 10;
+        }
+        if (carry != 0) {
+            digits.insert(0, std::to_string(carry));
+        }
     }
-    return res_size;
+    return digits;
+}
+}  // namespace math
+
+/** @brief Check zero, carries, and a result beyond 64 bits. */
+static void test() {
+    assert(math::power(0, 0) == "1");
+    assert(math::power(0, 3) == "0");
+    assert(math::power(7, 0) == "1");
+    assert(math::power(99, 2) == "9801");
+    assert(math::power(2, 100) == "1267650600228229401496703205376");
+    assert(math::power(1000000000, 2) == "1000000000000000000");
 }
 
-/** This function finds power of a number x and print \f$x^n\f$
- * @param x base
- * @param n exponent
- */
-void power(int x, int n) {
-    // printing value "1" for power = 0
-    if (n == 0) {
-        std::cout << "1";
-        return;
-    }
-
-    int res[MAX];
-    int res_size = 0;
-    int temp = x;
-
-    // Initialize result
-    while (temp != 0) {
-        res[res_size++] = temp % 10;
-        temp = temp / 10;
-    }
-
-    // Multiply x n times
-    // (x^n = x*x*x....n times)
-    for (int i = 2; i <= n; i++) res_size = multiply(x, res, res_size);
-
-    std::cout << x << "^" << n << " = ";
-    for (int i = res_size - 1; i >= 0; i--) std::cout << res[i];
-}
-
-/** Main function */
+/** @brief Run the power tests. */
 int main() {
-    int exponent, base;
-    std::cout << "Enter base ";
-    std::cin >> base;
-    std::cout << "Enter exponent ";
-    std::cin >> exponent;
-    power(base, exponent);
+    test();
     return 0;
 }
