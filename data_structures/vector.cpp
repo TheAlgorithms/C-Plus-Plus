@@ -92,10 +92,15 @@
 #include <string>            // For std::string
 #include <utility>           // For std::move
 
-constexpr std::size_t DEFAULT_CAPACITY = 1;  ///< Initial capacity of the vector
-constexpr std::size_t DEFAULT_FACTOR =
-    2;  ///< The growth factor of the vector, i.e the size of the vector is
-        ///< doubled every reallocation if value is 2.
+/**
+ * @brief Initial capacity of the vector.
+ */
+constexpr std::size_t DEFAULT_CAPACITY = 1;
+/**
+ * @brief The growth factor of the vector.
+ * @details The size of the vector is doubled every reallocation if value is 2.
+ */
+constexpr std::size_t DEFAULT_FACTOR = 2;
 
 /**
  * @namespace data_structures
@@ -143,7 +148,7 @@ class Vector {
 
  public:
     /**
-     * @brief Creates an empty vector with @code DEFAULT_CAPACITY
+     * @brief Creates an empty vector with #DEFAULT_CAPACITY
      */
     Vector()
         : internal_array(std::make_unique<T[]>(DEFAULT_CAPACITY)),
@@ -290,7 +295,7 @@ class Vector {
     }
 
     /**
-     * @brief remove all elements from the vector
+     * @brief Remove all elements from the vector
      */
     void clear() {
         for (std::size_t ind = 0; ind < size; ind++) {
@@ -310,25 +315,27 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return reference to the value from internal_array
      */
-    T& operator[](const std::size_t ind) { return internal_array[ind]; }
-
-    /**
-     * @brief Access element by index
-     * @param ind is index for internal_array
-     * @return value from internal_array
-     */
-    const T& operator[](const std::size_t ind) const {
+    [[nodiscard]] T& operator[](const std::size_t ind) {
         return internal_array[ind];
     }
 
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return const reference to the value from internal_array
      */
-    T& at(std::size_t ind) {
+    [[nodiscard]] const T& operator[](const std::size_t ind) const {
+        return internal_array[ind];
+    }
+
+    /**
+     * @brief Access element by index
+     * @param ind is index for internal_array
+     * @return reference to the value from internal_array
+     */
+    [[nodiscard]] T& at(const std::size_t ind) {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -339,9 +346,9 @@ class Vector {
     /**
      * @brief Access element by index
      * @param ind is index for internal_array
-     * @return value from internal_array
+     * @return const reference to the value from internal_array
      */
-    [[nodiscard]] const T& at(std::size_t ind) const {
+    [[nodiscard]] const T& at(const std::size_t ind) const {
         if (ind >= size) {
             throw std::out_of_range("Index out of range");
         }
@@ -360,6 +367,66 @@ class Vector {
      * @return capacity is capacity in the internal_array
      */
     [[nodiscard]] std::size_t get_capacity() const noexcept { return capacity; }
+
+    /**
+     * @brief Reference to the first element
+     * @return reference to the first element of the Vector
+     */
+    [[nodiscard]] T& front() {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+
+        return internal_array[0];
+    }
+
+    /**
+     * @brief Const reference to the first element
+     * @return const reference to the first element of the Vector
+     */
+    [[nodiscard]] const T& front() const {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+
+        return internal_array[0];
+    }
+
+    /**
+     * @brief Pointer to internal_array
+     * @return pointer to the internal array of the Vector
+     */
+    [[nodiscard]] T* data() noexcept { return internal_array.get(); }
+
+    /**
+     * @brief Pointer to internal_array
+     * @return pointer to the const internal array of the Vector
+     */
+    [[nodiscard]] const T* data() const noexcept {
+        return internal_array.get();
+    }
+
+    /**
+     * @brief Reference to the last element
+     * @return reference to the last element of the Vector
+     */
+    [[nodiscard]] T& back() {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+        return internal_array[size - 1];
+    }
+
+    /**
+     * @brief const reference to the last element
+     * @return const reference to the last element of the Vector
+     */
+    [[nodiscard]] const T& back() const {
+        if (size == 0) {
+            throw std::out_of_range("Vector is empty!");
+        }
+        return internal_array[size - 1];
+    }
 };
 }  // namespace data_structures
 
@@ -435,6 +502,56 @@ static void test_int() {
     for (int ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
+
+    assert(v7.front() == 300);
+
+    v7.clear();
+
+    try {
+        v7.front();
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
+
+    v7.push_back(1'000'000);
+    assert(v7.front() == 1'000'000);
+
+    assert(v7.data() != nullptr);
+
+    v7.clear();
+
+    assert(v7.data() != nullptr);
+
+    v6 = std::move(v7);
+
+    assert(v7.data() == nullptr);
+
+    v7.push_back(-111);
+
+    assert(v7.data() != nullptr);
+
+    const data_structures::Vector<int> v8{1, 3, 5, 7};
+
+    assert(v8.front() == 1);
+    assert(v8.back() == 7);
+    assert(v8.data() != nullptr);
+
+    data_structures::Vector<int> v9;
+    assert(v9.data() != nullptr);
+    try {
+        v9.front();
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
+
+    try {
+        v9.back();
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << ex.what() << '\n';
+    }
 }
 
 /**
@@ -481,6 +598,11 @@ static void test_string() {
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
+
+    assert(v7.back() == "go");
+    v7.back() = "1111111111111111111";
+    assert(v7.back() != "go");
+    assert(v7.back() == "1111111111111111111");
 }
 
 /**
