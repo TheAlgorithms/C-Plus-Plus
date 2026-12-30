@@ -9,7 +9,6 @@
  */
 #include <cassert>
 #include <cstdint>
-#include <iostream>
 
 namespace math {
 /**
@@ -101,20 +100,5 @@ static void test() {
 /// Main function
 int main() {
     test();
-    int64_t first = 0, second = 0;
-    std::cout << "Enter two nonnegative 32-bit integers: ";
-    if (!(std::cin >> first >> second) || first < 0 || second < 0 ||
-        first > UINT32_MAX || second > UINT32_MAX) {
-        std::cerr << "Each input must be between 0 and 4294967295.\n";
-        return 1;
-    }
-    const auto a = static_cast<uint32_t>(first);
-    const auto b = static_cast<uint32_t>(second);
-    uint32_t gcd = 0;
-    int64_t x = 0, y = 0;
-    math::extendedEuclid(a, b, &gcd, &x, &y);
-    std::cout << gcd << " " << x << " " << y << '\n';
-    math::extendedEuclid_1(a, b, &gcd, &x, &y);
-    std::cout << gcd << " " << x << " " << y << '\n';
     return 0;
 }
