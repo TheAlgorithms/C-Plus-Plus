@@ -4,7 +4,6 @@
  */
 #include <cassert>
 #include <cstdint>
-#include <iostream>
 #include <string>
 
 namespace math {
@@ -47,21 +46,8 @@ static void test() {
     assert(math::power(1000000000, 2) == "1000000000000000000");
 }
 
-/** @brief Read the base and exponent and print their power. */
+/** @brief Run the power tests. */
 int main() {
     test();
-    int exponent = 0, base = 0;
-    std::cout << "Enter base ";
-    if (!(std::cin >> base) || base < 0) {
-        return 1;
-    }
-    std::cout << "Enter exponent ";
-    if (!(std::cin >> exponent) || exponent < 0) {
-        return 1;
-    }
-    if (exponent != 0) {
-        std::cout << base << "^" << exponent << " = ";
-    }
-    std::cout << math::power(base, exponent);
     return 0;
 }
