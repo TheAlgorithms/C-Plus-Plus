@@ -13,7 +13,6 @@
 #include <cinttypes>
 #include <ctime>
 #include <iostream>
-#include <string>
 #include <string_view>
 
 #include "./large_number.h"
@@ -69,22 +68,8 @@ static void test() {
     assert(fib(100) == large_number("354224848179261915075"));
 }
 
-/** @brief Print a Fibonacci number and verify the 5000th term. */
-int main(int argc, char *argv[]) {
-    test();
-    std::string input;
-    if (argc == 1) {
-        std::cout << "Enter a nonnegative Fibonacci index: ";
-        std::cin >> input;
-    } else if (argc == 2) {
-        input = argv[1];
-    }
-    uint64_t N = 0;
-    if (!math::parse_input(input, N)) {
-        std::cerr << "Expected one nonnegative integer.\n";
-        return 1;
-    }
-
+/** @brief Print the requested Fibonacci number and computation time. */
+static void print_fibonacci(uint64_t N) {
     clock_t start_time = std::clock();
     large_number result = math::fib(N);
     clock_t end_time = std::clock();
@@ -96,8 +81,21 @@ int main(int argc, char *argv[]) {
               << "Number of digits: " << result.num_digits() << '\n'
               << "Time taken: " << std::scientific << time_taken << " s"
               << '\n';
+}
 
-    N = 5000;
+/** @brief Run the tests and optionally print the requested Fibonacci number. */
+int main(int argc, char *argv[]) {
+    test();
+    if (argc > 1) {
+        uint64_t index = 0;
+        if (argc != 2 || !math::parse_input(argv[1], index)) {
+            std::cerr << "Expected one nonnegative integer.\n";
+            return 1;
+        }
+        print_fibonacci(index);
+    }
+
+    constexpr uint64_t N = 5000;
     if (math::fib(N) ==
         large_number(
             "387896845438832563370191630832590531208212771464624510616059721489"
