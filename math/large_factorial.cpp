@@ -10,7 +10,6 @@
 #include <charconv>
 #include <ctime>
 #include <iostream>
-#include <string>
 #include <string_view>
 
 #include "./large_number.h"
@@ -62,19 +61,15 @@ static void test() {
     assert(factorial(100) == expected);
 }
 
-/** @brief Compute and time a factorial supplied on the command line or stdin.
- */
+/** @brief Run tests, then compute and time a factorial if given an argument. */
 int main(int argc, char *argv[]) {
     test();
-    std::string input;
     if (argc == 1) {
-        std::cout << "Enter a nonnegative factorial argument: ";
-        std::cin >> input;
-    } else if (argc == 2) {
-        input = argv[1];
+        return 0;
     }
+
     unsigned int number = 0;
-    if (!math::parse_input(input, number)) {
+    if (argc != 2 || !math::parse_input(argv[1], number)) {
         std::cerr << "Expected one nonnegative integer.\n";
         return 1;
     }
