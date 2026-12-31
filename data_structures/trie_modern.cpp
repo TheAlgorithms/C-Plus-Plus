@@ -5,11 +5,11 @@
  * \brief A basic implementation of trie class to store only lower-case strings.
  */
 #include <array>      // for std::array
-#include <cassert>    // for assert
-#include <iostream>   // for io operations
-#include <memory>     // for std::shared_ptr<>
-#include <stdexcept>  // for std::runtime_error
-#include <string>     // for std::string class
+#include <cassert>   // for assert
+#include <stdexcept> // for std::runtime_error
+#include <iostream>  // for io operations
+#include <memory>    // for std::shared_ptr<>
+#include <string>    // for std::string class
 
 /**
  * A basic implementation of trie class to store only lower-case strings.
@@ -41,7 +41,7 @@ class Trie {
      * @return `true` if a child is found
      * @return `false` if a child is not found
      */
-    inline static bool hasChildren(const std::shared_ptr<TrieNode>& node) {
+    inline static bool hasChildren(std::shared_ptr<TrieNode> node) {
         for (size_t i = 0; i < ALPHABETS; i++) {
             if (node->character[i]) {
                 return true;
