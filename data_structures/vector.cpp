@@ -107,6 +107,88 @@ constexpr std::size_t DEFAULT_FACTOR = 2;
  * @brief Algorithms and Data Structures
  */
 namespace data_structures {
+
+/**
+* @namespace detail
+* @brief Internal implementation details
+*/
+namespace detail {
+
+/**
+ * @class Iterator
+ * @brief Implementation class of Iterator for Vector
+ * @tparam T The type of elements pointed to by the iterator
+ */
+template <typename T>
+class Iterator {
+private:
+    T* ptr_by_the_element = nullptr;  ///< Pointer to the current element in the vector
+public:
+    /**
+     * @brief Default constructor
+     */
+    Iterator() = default;
+
+    /**
+     * @brief Constructor
+     * @param ptr_by_the_element Pointer to the current element in the vector
+     */
+    explicit Iterator(T* ptr_by_the_element) : ptr_by_the_element(ptr_by_the_element) {}
+
+    /**
+     * @brief Prefix increment operator
+     * @return Reference to the incremented iterator
+     */
+    Iterator& operator++() noexcept {
+        ++ptr_by_the_element;
+        return *this;
+    }
+
+    /**
+     * @brief Postfix increment operator (dummy int parameter distinguishes it from prefix)
+     * @return Copy to the iterator
+     */
+    Iterator operator++(int) noexcept {
+        Iterator copy_object = *this;
+        ptr_by_the_element++;  // You can use and postfix, p.s it doesn’t matter
+
+        return copy_object;
+    }
+
+    /**
+     * @brief Prefix decrement operator
+     * @return Reference to the decremented iterator
+     */
+    Iterator& operator--() noexcept {
+        --ptr_by_the_element;
+        return *this;
+    }
+
+    /**
+     * @brief Postfix decrement operator (dummy int parameter distinguishes it from prefix)
+     * @return Copy to the iterator
+     */
+    Iterator operator--(int) noexcept {
+        Iterator copy_object = *this;
+        ptr_by_the_element--;  // You can use and postfix, p.s it doesn’t matter
+
+        return copy_object;
+    }
+
+    /**
+     * @brief Dereference operator
+     * @return Reference to the element in the iterator
+     */
+    [[nodiscard]] T& operator*() const noexcept { return *ptr_by_the_element; }
+
+    /**
+     * @brief -> operator
+     * @return Pointer to the element in the iterator
+     */
+    [[nodiscard]] T* operator->() const noexcept { return ptr_by_the_element; }
+};
+}  // namespace detail
+
 /**
  * @class Vector
  * @brief Dynamic array implementation similar to std::vector
@@ -436,7 +518,7 @@ class Vector {
  * @brief Self-test implementations
  * @returns void
  */
-static void test_int() {
+static void test_vector_int() {
     data_structures::Vector<int> v1(1'000'000);
 
     assert(v1.get_capacity() == 1'000'000);
@@ -557,7 +639,7 @@ static void test_int() {
 /**
  * @brief Self-test implementations
  */
-static void test_string() {
+static void test_vector_string() {
     data_structures::Vector<std::string> v3{};
     std::string str = "hello";
     v3.push_back(str);
@@ -608,7 +690,7 @@ static void test_string() {
 /**
  * @brief Self-test implementations
  */
-static void test_point() {
+static void test_vector_point() {
     struct Point {
         double x = 0.0, y = 0.0, z = 0.0;
 
@@ -696,10 +778,78 @@ static void test_point() {
 /**
  * @brief Self-test implementations
  */
+static void test_iterator_int() {
+    int a1[] = { 1, 2, 3, 4, 5 };
+
+    data_structures::detail::Iterator<int> it1(a1);
+
+    for (size_t ind = 0; ind < sizeof(a1) / sizeof(a1[0]); ind++) {
+        int value = a1[ind];
+
+        *it1++ = value * 100;
+
+        assert(a1[ind] == value * 100);
+    }
+}
+
+/**
+ * @brief Self-test implementations
+ */
+static void test_iterator_string() {
+    data_structures::Vector<std::string> v1{ "22", "33", "44", "55", "66" };
+
+    data_structures::Vector<std::string> v2 = v1;
+
+    data_structures::detail::Iterator<std::string> it1(v1.data() + v1.get_size() - 1);
+
+    for (int ind = static_cast<int>(v1.get_size()) - 1; 0 <= ind; ind--) {
+        *it1-- = v2[v2.get_size() - ind - 1];
+    }
+
+    for (size_t ind = 0; ind < v2.get_size(); ind++) {
+        assert(v1[ind] == v2[v2.get_size() - ind - 1]);
+    }
+}
+
+/**
+ * @brief Self-test implementations
+ */
+static void test_iterator_point() {
+    struct Point {
+        double x = 0.0, y = 0.0, z = 0.0;
+
+        Point() = default;
+        Point(double x, double y, double z) : x(x), y(y), z(z) {}
+    };
+
+    // NOLINTNEXTLINE(*-avoid-c-arrays)
+    Point a1[] = { Point(1, 2, 3), Point(10, 20, 30), Point(-1, -1, -1) };
+
+    data_structures::detail::Iterator<Point> it1(a1);
+
+    assert(it1->x == 1.0 && it1->y == 2.0 && it1->z == 3.0);
+
+    it1->x = 5.5;
+    assert(a1[0].x == 5.5);
+
+    ++it1;
+    assert(it1->x == 10.0 && it1->y == 20.0 && it1->z == 30.0);
+
+    --it1;
+    assert(it1->x == 5.5);
+}
+
+/**
+ * @brief Self-test implementations
+ */
 static void tests() {
-    test_int();
-    test_string();
-    test_point();
+    test_vector_int();
+    test_vector_string();
+    test_vector_point();
+
+    test_iterator_int();
+    test_iterator_string();
+    test_iterator_point();
 
     std::cout << "All tests have successfully passed!\n";
 }
