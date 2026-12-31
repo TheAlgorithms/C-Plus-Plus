@@ -1,62 +1,114 @@
-#include <iostream>
-using namespace std;
+/**
+ * @file counting_sort.cpp
+ * @brief Implementation of counting sort algorithm.
+ */
 
-int Max(int Arr[], int N) {
-    int max = Arr[0];
-    for (int i = 1; i < N; i++)
-        if (Arr[i] > max)
-            max = Arr[i];
-    return max;
-}
+#include <algorithm>
+#include <cassert>
+#include <climits>
+#include <cstdint>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 
-int Min(int Arr[], int N) {
-    int min = Arr[0];
-    for (int i = 1; i < N; i++)
-        if (Arr[i] < min)
-            min = Arr[i];
-    return min;
-}
+/**
+ * @namespace sorting
+ * @brief Sorting algorithms
+ */
+namespace sorting {
 
-void Print(int Arr[], int N) {
-    for (int i = 0; i < N; i++) cout << Arr[i] << ", ";
-}
+namespace {
 
-int *Counting_Sort(int Arr[], int N) {
-    int max = Max(Arr, N);
-    int min = Min(Arr, N);
-    int *Sorted_Arr = new int[N];
+/// Maximum allowed value range for counting sort.
+constexpr std::int64_t kMaxRange = 100000000LL;
 
-    int *Count = new int[max - min + 1];
-    for (int i = 0; i < max - min + 1; ++i) {
-        Count[i] = 0;
+/**
+ * @brief Sorts a vector of integers using counting sort.
+ * @param arr Input vector to sort.
+ * @return A new vector containing the sorted elements.
+ * @throws std::length_error If the value range is too large.
+ */
+std::vector<int> counting_sort_impl(const std::vector<int> &arr) {
+    if (arr.empty()) {
+        return {};
     }
 
-    for (int i = 0; i < N; i++) Count[Arr[i] - min]++;
+    const auto [min_it, max_it] =
+        std::minmax_element(arr.begin(), arr.end());
+    const int min = *min_it;
+    const int max = *max_it;
 
-    for (int i = 1; i < (max - min + 1); i++) Count[i] += Count[i - 1];
-
-    for (int i = N - 1; i >= 0; i--) {
-        Sorted_Arr[Count[Arr[i] - min] - 1] = Arr[i];
-        Count[Arr[i] - min]--;
+    const std::int64_t range =
+        static_cast<std::int64_t>(max) - static_cast<std::int64_t>(min) + 1;
+    if (range > kMaxRange) {
+        throw std::length_error("counting_sort value range is too large");
     }
 
-    delete[] Count;
-    return Sorted_Arr;
+    std::vector<int> sorted_arr(arr.size());
+    std::vector<std::size_t> count(static_cast<std::size_t>(range), 0);
+
+    for (int value : arr) {
+        ++count[static_cast<std::size_t>(
+            static_cast<std::int64_t>(value) - min)];
+    }
+
+    for (std::size_t i = 1; i < count.size(); ++i) {
+        count[i] += count[i - 1];
+    }
+
+    for (std::size_t i = arr.size(); i-- > 0;) {
+        const std::size_t index = static_cast<std::size_t>(
+            static_cast<std::int64_t>(arr[i]) - min);
+        sorted_arr[count[index] - 1] = arr[i];
+        --count[index];
+    }
+
+    return sorted_arr;
+}
+
+}  // namespace
+
+/**
+ * @brief Sorts a vector of integers using counting sort.
+ * @param arr Input vector to sort.
+ * @return A new vector containing the sorted elements.
+ * @throws std::length_error If the value range is too large.
+ */
+std::vector<int> counting_sort(const std::vector<int> &arr) {
+    return counting_sort_impl(arr);
+}
+
+}  // namespace sorting
+
+/// @cond test
+static void test() {
+    std::vector<int> arr = {47, 65, 20, 66, 25, 53, 64, 69, 72, 22,
+                            74, 25, 53, 15, 42, 36, 4,  69, 86, 19};
+    const std::vector<int> expected = {4,  15, 19, 20, 22, 25, 25, 36, 42, 47,
+                                       53, 53, 64, 65, 66, 69, 69, 72, 74, 86};
+    assert(sorting::counting_sort(arr) == expected);
+
+    assert(sorting::counting_sort({}).empty());
+
+    const std::vector<int> neg = {-5, -1, -9};
+    assert((sorting::counting_sort(neg) == std::vector<int>{-9, -5, -1}));
+
+    const std::vector<int> large = {INT_MAX, INT_MAX - 5, INT_MAX - 2};
+    assert((sorting::counting_sort(large) ==
+            std::vector<int>{INT_MAX - 5, INT_MAX - 2, INT_MAX}));
+
+    // Full-range input must fail cleanly rather than allocate impossibly.
+    bool threw = false;
+    try {
+        sorting::counting_sort({INT_MAX, INT_MIN});
+    } catch (const std::length_error &) {
+        threw = true;
+    }
+    assert(threw);
 }
 
 int main() {
-    int Arr[] = {47, 65, 20, 66, 25, 53, 64, 69, 72, 22,
-                 74, 25, 53, 15, 42, 36, 4,  69, 86, 19},
-        N = 20;
-    int *Sorted_Arr;
-
-    cout << "\n\tOrignal Array = ";
-    Print(Arr, N);
-    Sorted_Arr = Counting_Sort(Arr, N);
-    cout << "\n\t Sorted Array = ";
-    Print(Sorted_Arr, N);
-    delete[] Sorted_Arr;
-    cout << endl;
-
+    test();
     return 0;
 }
+/// @endcond
