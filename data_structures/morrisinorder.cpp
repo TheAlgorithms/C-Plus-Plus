@@ -1,9 +1,11 @@
 #include <iostream>
 #include <queue>
 
-/**************************
-    @author shrutisheoran
-**************************/
+/**
+ * @file morrisinorder.cpp
+ * @brief Morris in-order traversal of a binary tree.
+ * @author shrutisheoran
+ */
 
 using namespace std;
 
