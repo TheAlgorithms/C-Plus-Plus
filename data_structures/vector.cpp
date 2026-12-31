@@ -782,6 +782,7 @@ static void test_vector_point() {
  * @brief Self-test implementations
  */
 static void test_iterator_int() {
+    // NOLINTNEXTLINE(*-avoid-c-arrays)
     int a1[] = { 1, 2, 3, 4, 5 };
 
     data_structures::detail::Iterator<int> it1(a1);
@@ -805,7 +806,7 @@ static void test_iterator_string() {
 
     data_structures::detail::Iterator<std::string> it1(v1.data() + v1.get_size() - 1);
 
-    for (int ind = v1.get_size() - 1; 0 <= ind; ind--) {
+    for (int ind = static_cast<int>(v1.get_size()) - 1; 0 <= ind; ind--) {
         *it1-- = v2[v2.get_size() - ind - 1];
     }
 
@@ -825,6 +826,7 @@ static void test_iterator_point() {
         Point(double x, double y, double z) : x(x), y(y), z(z) {}
     };
 
+    // NOLINTNEXTLINE(*-avoid-c-arrays)
     Point a1[] = { Point(1, 2, 3), Point(10, 20, 30), Point(-1, -1, -1) };
 
     data_structures::detail::Iterator<Point> it1(a1);
