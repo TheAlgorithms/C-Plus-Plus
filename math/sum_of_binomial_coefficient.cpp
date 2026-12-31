@@ -1,60 +1,82 @@
 /**
  * @file
- * @brief Algorithm to find sum of binomial coefficients of a given positive
- * integer.
- * @details Given a positive integer n, the task is to find the sum of binomial
- * coefficient i.e nC0 + nC1 + nC2 + ... + nCn-1 + nCn By induction, we can
- * prove that the sum is equal to 2^n
- * @see more on
- * https://en.wikipedia.org/wiki/Binomial_coefficient#Sums_of_the_binomial_coefficients
+ * @brief Algorithm to find the sum of [binomial
+ * coefficients](https://en.wikipedia.org/wiki/Binomial_coefficient#Sums_of_the_binomial_coefficients)
+ * of a given non-negative integer.
+ * @details
+ * Given a non-negative integer \f$n\f$, the task is to find the sum of binomial
+ * coefficients: \f$\binom{n}{0} + \binom{n}{1} + \dots + \binom{n}{n}\f$.
+ * By the binomial theorem (or induction), this sum equals \f$2^n\f$.
+ * Uses an unsigned 64-bit shift (`uint64_t{1} << n`) and throws
+ * `std::overflow_error` when \f$n \ge 64\f$ since \f$2^n\f$ cannot fit in
+ * `uint64_t`.
  * @author [muskan0719](https://github.com/muskan0719)
  */
-#include <cassert>   /// for assert
-#include <cstdint>
-#include <iostream>  /// for std::cin and std::cout
+
+#include <cassert>    /// for assert
+#include <cstdint>    /// for uint64_t
+#include <iostream>   /// for std::cout
+#include <stdexcept>  /// for std::overflow_error
 
 /**
- * @namespace math
- * @brief Mathematical algorithms
+ * @namespace math::sum_of_binomial_coefficient
+ * @brief Functions for computing sums of binomial coefficients
  */
-namespace math {
+namespace math::sum_of_binomial_coefficient {
 
 /**
- * Function to calculate sum of binomial coefficients
- * @param n number
- * @return Sum of binomial coefficients of number
+ * @brief Calculates the sum of binomial coefficients for a given `n`.
+ * @param n non-negative integer exponent (must be less than 64)
+ * @throws std::overflow_error if `n >= 64` (result exceeds `uint64_t` range)
+ * @returns sum of binomial coefficients (`2^n`)
  */
 uint64_t binomialCoeffSum(uint64_t n) {
-    // Calculating 2^n
-    return (1 << n);
+    if (n >= 64) {
+        throw std::overflow_error(
+            "Result exceeds 64-bit unsigned integer range for n >= 64");
+    }
+    return (uint64_t{1} << n);
 }
-}  // namespace math
 
+}  // namespace math::sum_of_binomial_coefficient
+
+/// @cond test
 /**
- * Function for testing binomialCoeffSum function.
- * test cases and assert statement.
- * @returns `void`
+ * @brief Self-test implementations for `binomialCoeffSum`.
  */
 static void test() {
-    int test_case_1 = math::binomialCoeffSum(2);
-    assert(test_case_1 == 4);
-    std::cout << "Test_case_1 Passed!" << std::endl;
+    using math::sum_of_binomial_coefficient::binomialCoeffSum;
 
-    int test_case_2 = math::binomialCoeffSum(3);
-    assert(test_case_2 == 8);
-    std::cout << "Test_case_2 Passed!" << std::endl;
+    // Base cases
+    assert(binomialCoeffSum(0) == 1ULL);
+    assert(binomialCoeffSum(1) == 2ULL);
 
-    int test_case_3 = math::binomialCoeffSum(4);
-    assert(test_case_3 == 16);
-    std::cout << "Test_case_3 Passed!" << std::endl;
+    // Original test cases
+    assert(binomialCoeffSum(2) == 4ULL);
+    assert(binomialCoeffSum(3) == 8ULL);
+    assert(binomialCoeffSum(4) == 16ULL);
+    assert(binomialCoeffSum(5) == 32ULL);
+    assert(binomialCoeffSum(7) == 128ULL);
 
-    int test_case_4 = math::binomialCoeffSum(5);
-    assert(test_case_4 == 32);
-    std::cout << "Test_case_4 Passed!" << std::endl;
+    // Boundary values that previously triggered 32-bit signed shift UB
+    assert(binomialCoeffSum(30) == (uint64_t{1} << 30));
+    assert(binomialCoeffSum(31) == (uint64_t{1} << 31));
+    assert(binomialCoeffSum(32) == (uint64_t{1} << 32));
+    assert(binomialCoeffSum(62) == (uint64_t{1} << 62));
+    assert(binomialCoeffSum(63) == (uint64_t{1} << 63));
 
-    int test_case_5 = math::binomialCoeffSum(7);
-    assert(test_case_5 == 128);
-    std::cout << "Test_case_5 Passed!" << std::endl;
+    // Overflow guard for n >= 64
+    for (uint64_t n : {uint64_t{64}, uint64_t{65}, uint64_t{100}}) {
+        bool threw = false;
+        try {
+            (void)binomialCoeffSum(n);
+        } catch (const std::overflow_error&) {
+            threw = true;
+        }
+        assert(threw);
+    }
+
+    std::cout << "All tests have successfully passed!\n";
 }
 
 /**
@@ -65,3 +87,4 @@ int main() {
     test();  // execute the tests
     return 0;
 }
+/// @endcond
