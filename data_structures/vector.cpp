@@ -779,6 +779,7 @@ static void test_vector_point() {
  * @brief Self-test implementations
  */
 static void test_iterator_int() {
+    // NOLINTNEXTLINE(*-avoid-c-arrays)
     int a1[] = { 1, 2, 3, 4, 5 };
 
     data_structures::detail::Iterator<int> it1(a1);
