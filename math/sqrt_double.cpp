@@ -10,6 +10,7 @@
 #include <cassert>   /// For assert
 #include <cmath>     /// For std::abs, std::sqrt
 #include <iostream>  /// For IO operations
+#include <stdexcept> /// For std::domain_error
 
 /**
  * @namespace math
@@ -20,9 +21,13 @@ namespace math {
  * @brief Bisection method implemented for the function \f$x^2-a=0\f$
  * whose roots are \f$\pm\sqrt{a}\f$ and only the positive root is returned.
  * @param a number to find the square root of
- * @returns positive square root of `a`, or `-1` if `a < 0`
+ * @returns positive square root of `a`
+ * @throws std::domain_error if `a < 0` (square root of negative number is undefined)
  */
 double Sqrt(double a) {
+    if (a < 0) {
+        throw std::domain_error("Sqrt: input must be non-negative");
+    }
     if (a > 0 && a < 1) {
         return 1 / Sqrt(1 / a);
     }
@@ -44,7 +49,7 @@ double Sqrt(double a) {
             l = mid;
         }
     }
-    return -1;
+    return r;
 }
 }  // namespace math
 

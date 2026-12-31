@@ -4,6 +4,7 @@
  */
 #include <climits>
 #include <iostream>
+#include <stdexcept>
 #include <utility>
 
 /** A class for Min Heap */
@@ -40,7 +41,12 @@ class MinHeap {
     void decreaseKey(int i, int new_val);
 
     /** Returns the minimum key (key at root) from min heap */
-    int getMin() { return harr[0]; }
+    int getMin() {
+        if (heap_size <= 0) {
+            throw std::out_of_range("getMin: heap is empty");
+        }
+        return harr[0];
+    }
 
     /** Deletes a key stored at index i */
     void deleteKey(int i);
