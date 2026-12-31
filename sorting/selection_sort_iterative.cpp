@@ -1,8 +1,7 @@
-/******************************************************************************
+/**
  * @file
- * @brief Implementation of the [Selection
- * sort](https://en.wikipedia.org/wiki/Selection_sort) implementation using
- * swapping
+ * @brief Iterative [selection
+ * sort](https://en.wikipedia.org/wiki/Selection_sort) using swaps.
  * @details
  * The selection sort algorithm divides the input vector into two parts: a
  * sorted subvector of items which is built up from left to right at the front
@@ -26,24 +25,24 @@
  *
  * @author [Lajat Manekar](https://github.com/Lazeeez)
  * @author Unknown author
- *******************************************************************************/
+ */
 #include <algorithm>  /// for std::is_sorted
 #include <cassert>    /// for std::assert
 #include <cstdint>
-#include <iostream>   /// for IO operations
-#include <vector>     /// for std::vector
+#include <iostream>  /// for IO operations
+#include <vector>    /// for std::vector
 
-/******************************************************************************
+/**
  * @namespace sorting
  * @brief Sorting algorithms
- *******************************************************************************/
+ */
 namespace sorting {
-/******************************************************************************
+/**
  * @brief The main function which implements Selection sort
  * @param arr vector to be sorted
  * @param len length of vector to be sorted
- * @returns @param array resultant sorted vector
- *******************************************************************************/
+ * @returns A copy of arr with its first len elements sorted.
+ */
 
 std::vector<uint64_t> selectionSort(const std::vector<uint64_t> &arr,
                                     uint64_t len) {
@@ -69,10 +68,10 @@ std::vector<uint64_t> selectionSort(const std::vector<uint64_t> &arr,
 }
 }  // namespace sorting
 
-/*******************************************************************************
+/**
  * @brief Self-test implementations
  * @returns void
- *******************************************************************************/
+ */
 static void test() {
     // testcase #1
     // [1, 0, 0, 1, 1, 0, 2, 1] returns [0, 0, 0, 1, 1, 1, 1, 2]
@@ -82,7 +81,7 @@ static void test() {
     std::vector<uint64_t> result_test1;
     result_test1 = sorting::selectionSort(vector1, vector1size);
     assert(std::is_sorted(result_test1.begin(), result_test1.end()));
-    std::cout << "Passed" << std::endl;
+    std::cout << "Passed" << '\n';
 
     // testcase #2
     // [19, 22, 540, 241, 156, 140, 12, 1] returns [1, 12, 19, 22, 140, 156,
@@ -93,7 +92,7 @@ static void test() {
     std::vector<uint64_t> result_test2;
     result_test2 = sorting::selectionSort(vector2, vector2size);
     assert(std::is_sorted(result_test2.begin(), result_test2.end()));
-    std::cout << "Passed" << std::endl;
+    std::cout << "Passed" << '\n';
 
     // testcase #3
     // [11, 20, 30, 41, 15, 60, 82, 15] returns [11, 15, 15, 20, 30, 41, 60, 82]
@@ -103,24 +102,20 @@ static void test() {
     std::vector<uint64_t> result_test3;
     result_test3 = sorting::selectionSort(vector3, vector3size);
     assert(std::is_sorted(result_test3.begin(), result_test3.end()));
-    std::cout << "Passed" << std::endl;
+    std::cout << "Passed" << '\n';
 
-    // testcase #4
-    // [1, 9, 11, 546, 26, 65, 212, 14, -11] returns [-11, 1, 9, 11, 14, 26, 65,
-    // 212, 546]
-    std::vector<uint64_t> vector4 = {1, 9, 11, 546, 26, 65, 212, 14};
-    uint64_t vector4size = vector2.size();
+    // The smallest element starts at the end of this longer input.
+    const std::vector<uint64_t> vector4 = {1, 9, 11, 546, 26, 65, 212, 14, 0};
+    const std::vector<uint64_t> expected = {0, 1, 9, 11, 14, 26, 65, 212, 546};
     std::cout << "4th test... ";
-    std::vector<uint64_t> result_test4;
-    result_test4 = sorting::selectionSort(vector4, vector4size);
-    assert(std::is_sorted(result_test4.begin(), result_test4.end()));
-    std::cout << "Passed" << std::endl;
+    assert(sorting::selectionSort(vector4, vector4.size()) == expected);
+    std::cout << "Passed" << '\n';
 }
 
-/*******************************************************************************
+/**
  * @brief Main function
  * @returns 0 on exit
- *******************************************************************************/
+ */
 int main() {
     test();  // run self-test implementations
     return 0;
