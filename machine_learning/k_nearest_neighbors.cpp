@@ -9,11 +9,10 @@
  * the K-nearest neighbors.
  */
 
-#include <algorithm>      /// for std::transform and std::sort
+#include <algorithm>      /// for std::sort
 #include <cassert>        /// for assert
-#include <cmath>          /// for std::pow and std::sqrt
+#include <cmath>          /// for std::hypot and std::abs
 #include <iostream>       /// for std::cout
-#include <numeric>        /// for std::accumulate
 #include <unordered_map>  /// for std::unordered_map
 #include <vector>         /// for std::vector
 
@@ -41,11 +40,14 @@ namespace k_nearest_neighbors {
  */
 template <typename T>
 double euclidean_distance(const std::vector<T>& a, const std::vector<T>& b) {
-    std::vector<double> aux;
-    std::transform(a.begin(), a.end(), b.begin(), std::back_inserter(aux),
-                   [](T x1, T x2) { return std::pow((x1 - x2), 2); });
-    aux.shrink_to_fit();
-    return std::sqrt(std::accumulate(aux.begin(), aux.end(), 0.0));
+    // Squaring a component can overflow or underflow even when its
+    // Euclidean distance is representable.
+    double distance = 0.0;
+    for (size_t i = 0; i < a.size(); ++i) {
+        const double delta = static_cast<double>(a[i]) - static_cast<double>(b[i]);
+        distance = std::hypot(distance, delta);
+    }
+    return distance;
 }
 
 /**
@@ -138,7 +140,19 @@ class Knn {
  * @returns void
  */
 static void test() {
-    std::cout << "------- Test 1 -------" << std::endl;
+    for (double scale : {1e200, 1e-200}) {
+        std::vector<double> origin = {0.0, 0.0};
+        std::vector<std::vector<double>> points = {{6 * scale, 8 * scale},
+                                                   {3 * scale, 4 * scale}};
+        std::vector<int> labels = {1, 2};
+        const auto distance = machine_learning::k_nearest_neighbors::
+            euclidean_distance(points[1], origin);
+        assert(std::abs(distance / scale - 5.0) < 1e-12);
+        machine_learning::k_nearest_neighbors::Knn model(points, labels);
+        assert(model.predict(origin, 1) == 2);
+    }
+
+    std::cout << "------- Test 1 -------" << '\n';
     std::vector<std::vector<double>> X1 = {{0.0, 0.0}, {0.25, 0.25},
                                            {0.0, 0.5}, {0.5, 0.5},
                                            {1.0, 0.5}, {1.0, 1.0}};
@@ -152,8 +166,8 @@ static void test() {
     assert(model1.predict(sample2, 2) == 1);
     assert(model1.predict(sample3, 2) == 1);
     assert(model1.predict(sample4, 2) == 2);
-    std::cout << "... Passed" << std::endl;
-    std::cout << "------- Test 2 -------" << std::endl;
+    std::cout << "... Passed" << '\n';
+    std::cout << "------- Test 2 -------" << '\n';
     std::vector<std::vector<double>> X2 = {
         {0.0, 0.0, 0.0}, {0.25, 0.25, 0.0}, {0.0, 0.5, 0.0}, {0.5, 0.5, 0.0},
         {1.0, 0.5, 0.0}, {1.0, 1.0, 0.0},   {1.0, 1.0, 1.0}, {1.5, 1.5, 1.0}};
@@ -167,8 +181,8 @@ static void test() {
     assert(model2.predict(sample6, 2) == 1);
     assert(model2.predict(sample7, 2) == 1);
     assert(model2.predict(sample8, 2) == 3);
-    std::cout << "... Passed" << std::endl;
-    std::cout << "------- Test 3 -------" << std::endl;
+    std::cout << "... Passed" << '\n';
+    std::cout << "------- Test 3 -------" << '\n';
     std::vector<std::vector<double>> X3 = {{0.0}, {1.0}, {2.0}, {3.0},
                                            {4.0}, {5.0}, {6.0}, {7.0}};
     std::vector<int> Y3 = {1, 1, 1, 1, 2, 2, 2, 2};
@@ -181,7 +195,7 @@ static void test() {
     assert(model3.predict(sample10, 3) == 1);
     assert(model3.predict(sample11, 3) == 2);
     assert(model3.predict(sample12, 3) == 2);
-    std::cout << "... Passed" << std::endl;
+    std::cout << "... Passed" << '\n';
 }
 
 /**
