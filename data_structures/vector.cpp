@@ -122,7 +122,8 @@ namespace detail {
 template <typename T>
 class Iterator {
  private:
-    T* ptr_by_the_element = nullptr; ///< Pointer to the current element in the vector
+    T* ptr_by_the_element =
+        nullptr;  ///< Pointer to the current element in the vector
  public:
     /**
      * @brief Default constructor
@@ -133,7 +134,8 @@ class Iterator {
      * @brief Constructor
      * @param ptr_by_the_element Pointer to the current element in the vector
      */
-    explicit Iterator(T* ptr_by_the_element) : ptr_by_the_element(ptr_by_the_element) {}
+    explicit Iterator(T* ptr_by_the_element)
+        : ptr_by_the_element(ptr_by_the_element) {}
 
     /**
      * @brief Prefix increment operator
@@ -145,12 +147,13 @@ class Iterator {
     }
 
     /**
-     * @brief Postfix increment operator (dummy int parameter distinguishes it from prefix)
+     * @brief Postfix increment operator (dummy int parameter distinguishes it
+     * from prefix)
      * @return Copy to the iterator
      */
     Iterator operator++(int) noexcept {
         Iterator copy_object = *this;
-        ptr_by_the_element++; // You can use and postfix, p.s it doesn’t matter
+        ptr_by_the_element++;  // You can use and postfix, p.s it doesn’t matter
 
         return copy_object;
     }
@@ -165,7 +168,8 @@ class Iterator {
     }
 
     /**
-     * @brief Postfix decrement operator (dummy int parameter distinguishes it from prefix)
+     * @brief Postfix decrement operator (dummy int parameter distinguishes it
+     * from prefix)
      * @return Copy to the iterator
      */
     Iterator operator--(int) noexcept {
@@ -179,19 +183,15 @@ class Iterator {
      * @brief Dereference operator
      * @return Reference to the element in the iterator
      */
-    [[nodiscard]] T& operator*() const noexcept {
-        return *ptr_by_the_element;
-    }
+    [[nodiscard]] T& operator*() const noexcept { return *ptr_by_the_element; }
 
     /**
      * @brief -> operator
      * @return Pointer to the element in the iterator
      */
-    [[nodiscard]] T* operator->() const noexcept {
-        return ptr_by_the_element;
-    }
+    [[nodiscard]] T* operator->() const noexcept { return ptr_by_the_element; }
 };
-}
+}  // namespace detail
 
 /**
  * @class Vector
@@ -783,16 +783,16 @@ static void test_vector_point() {
  */
 static void test_iterator_int() {
     // NOLINTNEXTLINE(*-avoid-c-arrays)
-    int a1[] = { 1, 2, 3, 4, 5 };
+    int a1[] = {1, 2, 3, 4, 5};
 
     data_structures::detail::Iterator<int> it1(a1);
 
-    for(size_t ind = 0; ind < sizeof(a1) / sizeof(a1[0]); ind++) {
-        int value = a1[ind];
+    for (int ind : a1) {
+        int value = ind;
 
         *it1++ = value * 100;
 
-        assert(a1[ind] == value * 100);
+        assert(ind == value * 100);
     }
 }
 
@@ -804,13 +804,14 @@ static void test_iterator_string() {
 
     data_structures::Vector<std::string> v2 = v1;
 
-    data_structures::detail::Iterator<std::string> it1(v1.data() + v1.get_size() - 1);
+    data_structures::detail::Iterator<std::string> it1(v1.data() +
+                                                       v1.get_size() - 1);
 
     for (int ind = static_cast<int>(v1.get_size()) - 1; 0 <= ind; ind--) {
         *it1-- = v2[v2.get_size() - ind - 1];
     }
 
-    for(size_t ind = 0; ind < v2.get_size(); ind++) {
+    for (size_t ind = 0; ind < v2.get_size(); ind++) {
         assert(v1[ind] == v2[v2.get_size() - ind - 1]);
     }
 }
@@ -827,7 +828,7 @@ static void test_iterator_point() {
     };
 
     // NOLINTNEXTLINE(*-avoid-c-arrays)
-    Point a1[] = { Point(1, 2, 3), Point(10, 20, 30), Point(-1, -1, -1) };
+    Point a1[] = {Point(1, 2, 3), Point(10, 20, 30), Point(-1, -1, -1)};
 
     data_structures::detail::Iterator<Point> it1(a1);
 
