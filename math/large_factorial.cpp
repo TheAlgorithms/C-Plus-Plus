@@ -1,117 +1,90 @@
 /**
  * @file
- * @brief Compute factorial of any arbitratily large number/
+ * @brief Compute [factorials](https://en.wikipedia.org/wiki/Factorial) with
+ * arbitrary-precision integers.
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see factorial.cpp
  */
-#include <cstring>
+#include <cassert>
+#include <charconv>
 #include <ctime>
 #include <iostream>
+#include <string_view>
 
 #include "./large_number.h"
 
-/** Test implementation for 10! Result must be 3628800.
- * @returns True if test pass else False
- */
-bool test1() {
-    std::cout << "---- Check 1\t";
-    unsigned int i, number = 10;
-    large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
-
-    const char *known_reslt = "3628800";
-
-    /* check 1 */
-    if (strlen(known_reslt) != result.num_digits()) {
-        std::cerr << "Result lengths dont match! " << strlen(known_reslt)
-                  << " != " << result.num_digits() << std::endl;
+namespace math {
+/** @brief Accept only a complete nonnegative decimal integer in range. */
+static bool parse_input(std::string_view text, unsigned int &value) {
+    if (text.empty()) {
         return false;
     }
-
-    const size_t N = result.num_digits();
-    for (i = 0; i < N; i++) {
-        if (known_reslt[i] != result.digit_char(i)) {
-            std::cerr << i << "^th digit mismatch! " << known_reslt[i]
-                      << " != " << result.digit_char(i) << std::endl;
-            return false;
-        }
-    }
-
-    std::cout << "Passed!" << std::endl;
-    return true;
-}
-
-/** Test implementation for 100! The result is the 156 digit number:
- * ```
- * 9332621544394415268169923885626670049071596826438162146859296389521759
- * 9993229915608941463976156518286253697920827223758251185210916864000000
- * 000000000000000000
- * ```
- * @returns True if test pass else False
- */
-bool test2() {
-    std::cout << "---- Check 2\t";
-    unsigned int i, number = 100;
-    large_number result;
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
-
-    const char *known_reslt =
-        "9332621544394415268169923885626670049071596826438162146859296389521759"
-        "9993229915608941463976156518286253697920827223758251185210916864000000"
-        "000000000000000000";
-
-    /* check 1 */
-    if (strlen(known_reslt) != result.num_digits()) {
-        std::cerr << "Result lengths dont match! " << strlen(known_reslt)
-                  << " != " << result.num_digits() << std::endl;
-        return false;
-    }
-
-    const size_t N = result.num_digits();
-    for (i = 0; i < N; i++) {
-        if (known_reslt[i] != result.digit_char(i)) {
-            std::cerr << i << "^th digit mismatch! " << known_reslt[i]
-                      << " != " << result.digit_char(i) << std::endl;
-            return false;
-        }
-    }
-
-    std::cout << "Passed!" << std::endl;
-    return true;
+    const auto *end = text.data() + text.size();
+    const auto result = std::from_chars(text.data(), end, value);
+    return result.ec == std::errc{} && result.ptr == end;
 }
 
 /**
- * Main program
- **/
-int main(int argc, char *argv[]) {
-    int number, i;
+ * @brief Multiply consecutive factors using decimal digits.
+ * @param n Nonnegative factorial argument.
+ * @return The product from 1 through n, with 0! defined as 1.
+ */
+large_number factorial(unsigned int n) {
+    large_number result(1);
+    for (unsigned int i = 1; i < n; ++i) {
+        result *= i + 1;
+    }
+    return result;
+}
 
-    if (argc == 2) {
-        number = atoi(argv[1]);
-    } else {
-        std::cout << "Enter the value of n(n starts from 0 ): ";
-        std::cin >> number;
+}  // namespace math
+
+/** @brief Check both base cases and a result with 158 decimal digits. */
+static void test() {
+    using math::factorial;
+    unsigned int value = 0;
+    assert(math::parse_input("0", value) && value == 0);
+    assert(math::parse_input("12", value) && value == 12);
+    assert(!math::parse_input("", value));
+    assert(!math::parse_input("abc", value));
+    assert(!math::parse_input("5bad", value));
+    assert(!math::parse_input("-1", value));
+    assert(!math::parse_input("18446744073709551616", value));
+    assert(factorial(0) == large_number(1));
+    assert(factorial(1) == large_number(1));
+    assert(factorial(10) == large_number(3628800));
+    const large_number expected(
+        "9332621544394415268169923885626670049071596826438162146859296389521759"
+        "9993229915608941463976156518286253697920827223758251185210916864000000"
+        "000000000000000000");
+    assert(factorial(100) == expected);
+}
+
+/** @brief Run tests, then compute and time a factorial if given an argument. */
+int main(int argc, char *argv[]) {
+    test();
+    if (argc == 1) {
+        return 0;
     }
 
-    large_number result;
+    unsigned int number = 0;
+    if (argc != 2 || !math::parse_input(argv[1], number)) {
+        std::cerr << "Expected one nonnegative integer.\n";
+        return 1;
+    }
 
     std::clock_t start_time = std::clock();
-    for (i = 2; i <= number; i++) /* Multiply every number from 2 thru N */
-        result *= i;
+    large_number result = math::factorial(number);
     std::clock_t end_time = std::clock();
     double time_taken =
         static_cast<double>(end_time - start_time) / CLOCKS_PER_SEC;
 
-    std::cout << number << "! = " << result << std::endl
-              << "Number of digits: " << result.num_digits() << std::endl
+    std::cout << number << "! = " << result << '\n'
+              << "Number of digits: " << result.num_digits() << '\n'
               << "Time taken: " << std::scientific << time_taken << " s"
-              << std::endl;
+              << '\n';
 
-    test1();
-    test2();
     result.test();
 
     return 0;
