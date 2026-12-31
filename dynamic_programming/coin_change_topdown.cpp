@@ -27,13 +27,13 @@
  * @namespace dynamic_programming
  * @brief Dynamic Programming algorithm
  */
-namespace dynamic_programming {
+
 /**
  * @namespace mincoins_topdown
  * @brief Functions for [minimum coin
  * exchange](https://leetcode.com/problems/coin-change/) problem
  */
-namespace mincoins_topdown {
+namespace dynamic_programming::mincoins_topdown {
 /**
  * @brief This implementation is for finding minimum number of coins .
  * @param T template-type to use any kind of value
@@ -67,8 +67,7 @@ int64_t mincoins(const T &n, const std::vector<T> &coins, const int16_t &t,
     return dp[n];  // returns minimum number of coins
 }
 
-}  // namespace mincoins_topdown
-}  // namespace dynamic_programming
+}  // namespace dynamic_programming::mincoins_topdown
 
 /**
  * @brief Test implementations
