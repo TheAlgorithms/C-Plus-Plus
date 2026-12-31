@@ -1,27 +1,33 @@
 /**
  * @file
- * @brief Get list of prime numbers
+ * @brief List primes with a [linear
+ * sieve](https://cp-algorithms.com/algebra/prime-sieve-linear.html).
  * @see primes_up_to_billion.cpp sieve_of_eratosthenes.cpp
  */
-#include <iostream>
+#include <cassert>
+#include <cstddef>
 #include <vector>
 
-/** Generate an increasingly large number of primes
- * and store in a list
+namespace math {
+/**
+ * @brief Generate primes with a linear sieve.
+ * @details Stop at the first prime dividing i so each composite is marked
+ * exactly once, by its smallest prime factor. Time and space are O(max).
+ * @param max Inclusive upper bound, representable as an int.
+ * @return All primes up to max in increasing order.
  */
-std::vector<int> primes(size_t max) {
+std::vector<int> primes(std::size_t max) {
     std::vector<int> res;
     std::vector<bool> is_not_prime(max + 1, false);
-    for (size_t i = 2; i <= max; i++) {
+    for (std::size_t i = 2; i <= max; i++) {
         if (!is_not_prime[i]) {
-            res.emplace_back(i);
+            res.push_back(static_cast<int>(i));
         }
         for (int p : res) {
-            size_t k = i * p;
-            if (k > max) {
+            if (i > max / p) {
                 break;
             }
-            is_not_prime[k] = true;
+            is_not_prime[i * p] = true;
             if (i % p == 0) {
                 break;
             }
@@ -29,13 +35,20 @@ std::vector<int> primes(size_t max) {
     }
     return res;
 }
+}  // namespace math
 
-/** main function */
+/** @brief Check inclusive bounds, prime squares and composite numbers. */
+static void test() {
+    assert(math::primes(0).empty());
+    assert(math::primes(1).empty());
+    assert(math::primes(2) == std::vector<int>{2});
+    const std::vector<int> expected = {2, 3, 5, 7, 11, 13, 17, 19, 23};
+    assert(math::primes(23) == expected);
+    assert(math::primes(25) == expected);
+}
+
+/** @brief Run the linear sieve tests. */
 int main() {
-    std::cout << "Calculate primes up to:\n>> ";
-    int n = 0;
-    std::cin >> n;
-    std::vector<int> ans = primes(n);
-    for (int p : ans) std::cout << p << ' ';
-    std::cout << std::endl;
+    test();
+    return 0;
 }
