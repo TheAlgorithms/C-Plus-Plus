@@ -75,7 +75,7 @@ int median_of_medians(const std::vector<int>& A,  const int& idx) {
 		pivot = m[(sz- 1) / 2];
 	}
 	else{
-		pivot = median_of_medians(m, idx);
+		pivot = median_of_medians(m, (sz - 1) / 2);	// the pivot is the median of the medians
 	}
 	std::vector<int> low;
 	std::vector<int> high;
@@ -119,6 +119,16 @@ void test(){
 	int k = 3;
 	assert(C[3] == search::median_search::median_of_medians(C, k)); 	// C[3] = 4, is the fourth smallest element.
 	std::cout << "test case:3 passed\n";
+	
+	// More than 25 elements, so the pivot is found by recursing on the medians.
+	std::vector<int> D;
+	for(int x = 40; x > 0; x--){
+		D.push_back(x);
+	}
+	for(int idx = 0; idx < 40; idx++){
+		assert(search::median_search::median_of_medians(D, idx) == idx + 1);	// D holds 1 to 40, so the element at index idx is idx + 1.
+	}
+	std::cout << "test case:4 passed\n";
 	std::cout << "--All tests passed--\n";
 }
 
