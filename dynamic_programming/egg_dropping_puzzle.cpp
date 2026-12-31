@@ -95,6 +95,7 @@ std::uint64_t eggDrop(std::uint64_t n, std::uint64_t k) {
 }  // namespace egg_dropping_puzzle
 }  // namespace dynamic_programming
 
+/// @cond test
 /**
  * @brief Self-test implementations
  * @returns void
@@ -145,3 +146,4 @@ int main() {
     test();  // run self-test implementations
     return 0;
 }
+/// @endcond
