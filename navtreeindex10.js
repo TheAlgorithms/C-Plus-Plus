@@ -66,6 +66,7 @@ var NAVTREEINDEX10 =
 "dc/d93/classmachine__learning_1_1neural__network_1_1layers_1_1_dense_layer.html#ae077132526d2863e46aa77cb0f7d6aa2":[9,0,10,2,0,0,5],
 "dc/d93/classmachine__learning_1_1neural__network_1_1layers_1_1_dense_layer.html#af136ec31dbd35b1be2eb9a057677c704":[9,0,10,2,0,0,1],
 "dc/d93/trie__modern_8cpp.html":[10,0,4,37],
+"dc/d93/trie__modern_8cpp.html#aa8dca7b867074164d5f45b0f3851269d":[10,0,4,37,3],
 "dc/d93/trie__modern_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,4,37,2],
 "dc/d93/trie__modern_8cpp_source.html":[10,0,4,37],
 "dc/d9c/babylonian__method_8cpp.html":[10,0,15,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX10 =
 "dd/d47/namespacemath.html#a6c72f756a7bf1b9043c357e3fe7814ca":[8,0,71,19],
 "dd/d47/namespacemath.html#a6d64083d33c1c74e6b968901bc354db9":[8,0,71,0],
 "dd/d47/namespacemath.html#a6e2dff75c5de70455b90c799d6ad6967":[8,0,71,25],
-"dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a":[8,0,71,16],
-"dd/d47/namespacemath.html#a8998ca7b1886d1d7d00aef3b457a9b1b":[8,0,71,11]
+"dd/d47/namespacemath.html#a7e78996673df791014cfe540b183456a":[8,0,71,16]
 };

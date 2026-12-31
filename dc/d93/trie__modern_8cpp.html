@@ -140,13 +140,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('dc/d93/trie__m
 
 <p>A basic implementation of trie class to store only lower-case strings.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cassert&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for trie_modern.cpp:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d0/db5/trie__modern_8cpp__incl.svg" width="252" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="../../d0/db5/trie__modern_8cpp__incl.svg" width="518" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="../../dc/d93/trie__modern_8cpp_source.html">Go to the source code of this file.</a></p>
@@ -158,6 +161,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:aa8dca7b867074164d5f45b0f3851269d" id="r_aa8dca7b867074164d5f45b0f3851269d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa8dca7b867074164d5f45b0f3851269d">test</a> ()</td></tr>
+<tr class="memdesc:aa8dca7b867074164d5f45b0f3851269d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check deletion of shared prefixes and reuse of an empty trie.  <br /></td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -182,19 +187,71 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Main function </p>
 
-<p class="definition">Definition at line <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html#l00160">160</a> of file <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html">trie_modern.cpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  160</span>           {</div>
-<div class="line"><span class="lineno">  161</span>    <a class="code hl_class" href="../../dd/d2f/class_trie.html">Trie</a> trie;</div>
-<div class="line"><span class="lineno">  162</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;hel&quot;</span>);</div>
-<div class="line"><span class="lineno">  163</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;hello&quot;</span>);</div>
-<div class="line"><span class="lineno">  164</span>    trie.removeWord(<span class="stringliteral">&quot;hel&quot;</span>);</div>
-<div class="line"><span class="lineno">  165</span>    std::cout &lt;&lt; trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;hello&quot;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
-<div class="line"><span class="lineno">  166</span> </div>
-<div class="line"><span class="lineno">  167</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  168</span>}</div>
-<div class="ttc" id="aclass_trie_html"><div class="ttname"><a href="../../dd/d2f/class_trie.html">Trie</a></div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00016">trie_modern.cpp:16</a></div></div>
-<div class="ttc" id="aclass_trie_html_a411e77126930a0942dd7b65e96b15206"><div class="ttname"><a href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">Trie::search</a></div><div class="ttdeci">bool search(const std::string &amp;word)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00132">trie_modern.cpp:132</a></div></div>
-<div class="ttc" id="aclass_trie_html_afd8b79959009b554e98ea7128b2886f2"><div class="ttname"><a href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">Trie::insert</a></div><div class="ttdeci">void insert(const std::string &amp;word)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00109">trie_modern.cpp:109</a></div></div>
+<p class="definition">Definition at line <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html#l00167">167</a> of file <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html">trie_modern.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  167</span>           {</div>
+<div class="line"><span class="lineno">  168</span>    <a class="code hl_function" href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>();</div>
+<div class="line"><span class="lineno">  169</span>    <a class="code hl_class" href="../../dd/d2f/class_trie.html">Trie</a> trie;</div>
+<div class="line"><span class="lineno">  170</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;hel&quot;</span>);</div>
+<div class="line"><span class="lineno">  171</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;hello&quot;</span>);</div>
+<div class="line"><span class="lineno">  172</span>    trie.removeWord(<span class="stringliteral">&quot;hel&quot;</span>);</div>
+<div class="line"><span class="lineno">  173</span>    std::cout &lt;&lt; trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;hello&quot;</span>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  174</span> </div>
+<div class="line"><span class="lineno">  175</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  176</span>}</div>
+<div class="ttc" id="acaesar__cipher_8cpp_html_ae1a3968e7947464bee7714f6d43b7002"><div class="ttname"><a href="../../d6/d2c/caesar__cipher_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a></div><div class="ttdeci">void test()</div><div class="ttdef"><b>Definition</b> <a href="../../d6/d2c/caesar__cipher_8cpp_source.html#l00100">caesar_cipher.cpp:100</a></div></div>
+<div class="ttc" id="aclass_trie_html"><div class="ttname"><a href="../../dd/d2f/class_trie.html">Trie</a></div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00019">trie_modern.cpp:19</a></div></div>
+<div class="ttc" id="aclass_trie_html_a411e77126930a0942dd7b65e96b15206"><div class="ttname"><a href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">Trie::search</a></div><div class="ttdeci">bool search(const std::string &amp;word)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00116">trie_modern.cpp:116</a></div></div>
+<div class="ttc" id="aclass_trie_html_afd8b79959009b554e98ea7128b2886f2"><div class="ttname"><a href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">Trie::insert</a></div><div class="ttdeci">void insert(const std::string &amp;word)</div><div class="ttdef"><b>Definition</b> <a href="../../dc/d93/trie__modern_8cpp_source.html#l00093">trie_modern.cpp:93</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aa8dca7b867074164d5f45b0f3851269d" name="aa8dca7b867074164d5f45b0f3851269d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8dca7b867074164d5f45b0f3851269d">&#9670;&#160;</a></span>test()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void test </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Check deletion of shared prefixes and reuse of an empty trie. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html#l00142">142</a> of file <a class="el" href="../../dc/d93/trie__modern_8cpp_source.html">trie_modern.cpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  142</span>                   {</div>
+<div class="line"><span class="lineno">  143</span>    <a class="code hl_class" href="../../dd/d2f/class_trie.html">Trie</a> trie;</div>
+<div class="line"><span class="lineno">  144</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;apple&quot;</span>);</div>
+<div class="line"><span class="lineno">  145</span>    <span class="keywordtype">bool</span> threw = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  146</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  147</span>        trie.removeWord(<span class="stringliteral">&quot;app&quot;</span>);</div>
+<div class="line"><span class="lineno">  148</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::runtime_error&amp;) {</div>
+<div class="line"><span class="lineno">  149</span>        threw = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">  150</span>    }</div>
+<div class="line"><span class="lineno">  151</span>    assert(threw);</div>
+<div class="line"><span class="lineno">  152</span>    assert(trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;apple&quot;</span>));</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;app&quot;</span>);</div>
+<div class="line"><span class="lineno">  155</span>    trie.removeWord(<span class="stringliteral">&quot;apple&quot;</span>);</div>
+<div class="line"><span class="lineno">  156</span>    assert(trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;app&quot;</span>));</div>
+<div class="line"><span class="lineno">  157</span>    assert(!trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;apple&quot;</span>));</div>
+<div class="line"><span class="lineno">  158</span>    trie.removeWord(<span class="stringliteral">&quot;app&quot;</span>);</div>
+<div class="line"><span class="lineno">  159</span>    assert(!trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;app&quot;</span>));</div>
+<div class="line"><span class="lineno">  160</span>    trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#afd8b79959009b554e98ea7128b2886f2">insert</a>(<span class="stringliteral">&quot;new&quot;</span>);</div>
+<div class="line"><span class="lineno">  161</span>    assert(trie.<a class="code hl_function" href="../../dd/d2f/class_trie.html#a411e77126930a0942dd7b65e96b15206">search</a>(<span class="stringliteral">&quot;new&quot;</span>));</div>
+<div class="line"><span class="lineno">  162</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>

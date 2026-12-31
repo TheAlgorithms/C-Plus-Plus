@@ -146,9 +146,9 @@ var NAVTREEINDEX =
 "da/d02/classmachine__learning_1_1aystar__search_1_1_ay_star_search.html#a47b9bc9815a2e7123ac1dc13e5377301",
 "db/d3c/tower__of__hanoi_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4",
 "dc/d53/classtests_1_1_circular_linked_list.html#a3b7bbb0918c261bc216aef9e6dd39aa4",
-"dd/d47/namespacemath.html#a8a48be4d7f14e34c5c92925bc1cbf3bb",
-"de/d9d/classdata__structures_1_1linked__list_1_1link.html#af94c06f3220e5406245680f58b8e7081",
-"df/dce/namespacegraph.html"
+"dd/d47/namespacemath.html#a8998ca7b1886d1d7d00aef3b457a9b1b",
+"de/d9d/classdata__structures_1_1linked__list_1_1link.html#af6bbeb9bfde1683ba917071edeedd5c3",
+"df/dcd/_2_users_2runner_2work_2_c-_plus-_plus_2_c-_plus-_plus_2math_2quadratic_equations_complex_numbers_8cpp-example.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

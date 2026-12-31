@@ -1,5 +1,6 @@
 var NAVTREEINDEX12 =
 {
+"de/d9d/classdata__structures_1_1linked__list_1_1link.html#af6bbeb9bfde1683ba917071edeedd5c3":[9,0,2,0,0,1],
 "de/d9d/classdata__structures_1_1linked__list_1_1link.html#af94c06f3220e5406245680f58b8e7081":[9,0,2,0,0,3],
 "de/dab/ncr__modulo__p_8cpp.html":[10,0,14,44],
 "de/dab/ncr__modulo__p_8cpp.html#a483bb8ccf42aaf7375a83e91490eda1e":[10,0,14,44,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX12 =
 "df/dc8/successive__approximation_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4":[10,0,15,22,2],
 "df/dc8/successive__approximation_8cpp.html#ae89c36add7c55298c5195d0a83de1456":[10,0,15,22,1],
 "df/dc8/successive__approximation_8cpp_source.html":[10,0,15,22],
-"df/dcb/namespacestrings.html":[8,0,124],
-"df/dcd/_2_users_2runner_2work_2_c-_plus-_plus_2_c-_plus-_plus_2math_2quadratic_equations_complex_numbers_8cpp-example.html":[11,2]
+"df/dcb/namespacestrings.html":[8,0,124]
 };

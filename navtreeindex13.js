@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"df/dcd/_2_users_2runner_2work_2_c-_plus-_plus_2_c-_plus-_plus_2math_2quadratic_equations_complex_numbers_8cpp-example.html":[11,2],
 "df/dce/namespacegraph.html":[8,0,41],
 "df/dce/namespacegraph.html#a0e30e0dca68cb6e4f671440819b35b6a":[8,0,41,6],
 "df/dce/namespacegraph.html#a3ae80bc4c6a79d041b4f3a6589eb7fb8":[8,0,41,12],

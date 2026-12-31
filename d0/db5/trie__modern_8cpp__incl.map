@@ -1,9 +1,15 @@
 <map id="data_structures/trie_modern.cpp" name="data_structures/trie_modern.cpp">
-<area shape="rect" id="Node000001" title="A basic implementation of trie class to store only lower&#45;case strings." alt="" coords="68,5,201,46"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,77,120"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,46,69,86,65,81,109,47"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="100,94,168,120"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,44,137,80,132,77,133,48"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="193,94,246,120"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="156,44,198,83,193,83,154,49"/>
+<area shape="rect" id="Node000001" title="A basic implementation of trie class to store only lower&#45;case strings." alt="" coords="190,5,324,46"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,94,56,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,49,71,94,69,89,200,44"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="80,94,144,120"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,46,148,89,146,84,218,47"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="169,94,247,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="247,45,225,83,222,79,243,48"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="271,94,342,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="271,44,293,81,288,80,268,49"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="366,94,434,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="293,44,367,86,362,86,292,49"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="458,94,512,120"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="315,44,446,91,441,91,314,49"/>
 </map>

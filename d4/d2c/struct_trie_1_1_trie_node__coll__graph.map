@@ -1,6 +1,8 @@
 <map id="Trie::TrieNode" name="Trie::TrieNode">
-<area shape="rect" id="Node000001" title=" " alt="" coords="24,5,129,31"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,102,148,143"/>
-<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="53,46,51,56,48,66,51,77,63,101,58,102,46,79,43,66,46,54,55,41"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,86,75,33,78,30,79,87"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="84,5,189,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,102,148,143"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="121,47,90,103,86,100,123,42"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="58,214,212,269"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,199,173,189,178,167,178,145,170,100,156,61,143,34,144,29,161,59,175,99,184,144,183,168,178,191,172,203"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,154,124,213,119,213,91,158"/>
 </map>
