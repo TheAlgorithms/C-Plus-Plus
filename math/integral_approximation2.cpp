@@ -35,14 +35,14 @@
  * @namespace math
  * @brief Math algorithms
  */
-namespace math {
+
 /**
  * @namespace monte_carlo
  * @brief Functions for the [Monte Carlo
  * Integration](https://en.wikipedia.org/wiki/Monte_Carlo_integration)
  * implementation
  */
-namespace monte_carlo {
+namespace math::monte_carlo {
 
 using Function = std::function<double(
     double&)>;  /// short-hand for std::functions used in this implementation
@@ -124,8 +124,7 @@ double integral_monte_carlo(const double& start_point, const Function& function,
     return integral / static_cast<double>(samples.size());
 }
 
-}  // namespace monte_carlo
-}  // namespace math
+}  // namespace math::monte_carlo
 
 /**
  * @brief Self-test implementations
