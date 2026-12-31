@@ -2,77 +2,70 @@
  * @file
  * @brief Prime factorization of positive integers
  */
-#include <algorithm>
-#include <cstring>
-#include <iostream>
+#include <cassert>
+#include <utility>
 #include <vector>
 
-/** Declaring variables for maintaing prime numbers and to check whether a
- * number is prime or not
+/**
+ * @namespace math
+ * @brief Mathematical algorithms
  */
-bool isprime[1000006];
+namespace math {
+using Factors = std::vector<std::pair<int, int>>;
 
-/** list of prime numbers */
-std::vector<int> prime_numbers;
-
-/** list of prime factor-pairs */
-std::vector<std::pair<int, int>> factors;
-
-/** Calculating prime number upto a given range
+/**
+ * @brief Find the prime divisors of a positive integer using a sieve.
+ * @param num Number to factor.
+ * @return Pairs of prime factors and exponents in ascending prime order.
+ * @details Every composite has a prime divisor at most its square root.
+ * Sieve only that range and divide out each prime completely. Any remaining
+ * factor greater than one must itself be prime.
  */
-void SieveOfEratosthenes(int N) {
-    // initializes the array isprime
-    memset(isprime, true, sizeof isprime);
-
-    for (int i = 2; i <= N; i++) {
-        if (isprime[i]) {
-            for (int j = 2 * i; j <= N; j += i) isprime[j] = false;
+Factors prime_factorization(int num) {
+    int limit = 1;
+    while (limit + 1 <= num / (limit + 1)) {
+        ++limit;
+    }
+    std::vector<bool> composite(limit + 1, false);
+    Factors factors;
+    for (int p = 2; p <= limit && p <= num / p; ++p) {
+        if (composite[p]) {
+            continue;
         }
-    }
-
-    for (int i = 2; i <= N; i++) {
-        if (isprime[i])
-            prime_numbers.push_back(i);
-    }
-}
-
-/** Prime factorization of a number */
-void prime_factorization(int num) {
-    int number = num;
-
-    for (int i = 0; prime_numbers[i] <= num; i++) {
+        for (int multiple = p * p; multiple <= limit; multiple += p) {
+            composite[multiple] = true;
+        }
         int count = 0;
-
-        // termination condition
-        if (number == 1) {
-            break;
+        while (num % p == 0) {
+            num /= p;
+            ++count;
         }
-
-        while (number % prime_numbers[i] == 0) {
-            count++;
-            number = number / prime_numbers[i];
+        if (count > 0) {
+            factors.emplace_back(p, count);
         }
-
-        if (count)
-            factors.push_back(std::make_pair(prime_numbers[i], count));
     }
+    if (num > 1) {
+        factors.emplace_back(num, 1);
+    }
+    return factors;
+}
+}  // namespace math
+
+/// @cond test
+/** @brief Check the unit, primes, repeated factors and mixed products. */
+static void test() {
+    using math::Factors;
+    using math::prime_factorization;
+    assert(prime_factorization(1).empty());
+    assert((prime_factorization(2) == Factors{{2, 1}}));
+    assert((prime_factorization(49) == Factors{{7, 2}}));
+    assert((prime_factorization(360) == Factors{{2, 3}, {3, 2}, {5, 1}}));
+    assert((prime_factorization(2147483647) == Factors{{2147483647, 1}}));
 }
 
-/** Main program */
+/** @brief Run the self-tests. */
 int main() {
-    int num;
-    std::cout << "\t\tComputes the prime factorization\n\n";
-    std::cout << "Type in a number: ";
-    std::cin >> num;
-
-    SieveOfEratosthenes(num);
-
-    prime_factorization(num);
-
-    // Prime factors with their powers in the given number in new line
-    for (auto it : factors) {
-        std::cout << it.first << " " << it.second << std::endl;
-    }
-
+    test();
     return 0;
 }
+/// @endcond
