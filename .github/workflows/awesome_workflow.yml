@@ -95,7 +95,7 @@ jobs:
 
       - name: build
         run: |
-          cmake -B build -S . -DBENABLE_TESTING=ON
+          cmake -B build -S . -DENABLE_TESTING=ON
           cmake --build build --parallel 4
 
       # The timeout below is to catch the files with user input in their main function.
