@@ -8,6 +8,12 @@
  * Test the algorithm online:
  * https://gist.github.com/kvedala/27f1b0b6502af935f6917673ec43bcd7
  *
+ * For example, this command
+ * ```sh
+ * ./durand_kerner_roots 1 0 -4
+ * ```
+ * will find roots of the polynomial \f$1\cdot x^2 + 0\cdot x^1 + (-4)=0\f$
+ *
  * Try the highly unstable Wilkinson's polynomial:
  * ```
  * ./numerical_methods/durand_kerner_roots 1 -210 20615 -1256850 53327946
@@ -33,17 +39,20 @@
 #include <cassert>
 #include <cmath>
 #include <complex>
+#include <cstddef>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
 #include <ctime>
 #include <fstream>
 #include <iostream>
+#include <string>
 #include <valarray>
 #ifdef _OPENMP
 #include <omp.h>
 #endif
 
-#define ACCURACY 1e-10 /**< maximum accuracy limit */
+constexpr double ACCURACY = 1e-10; /**< maximum accuracy limit */
 
 /**
  * Evaluate the value of a polynomial with given coefficients
@@ -70,16 +79,18 @@ std::complex<double> poly_function(const std::valarray<double> &coeffs,
 }
 
 /**
- * create a textual form of complex number
- * \param[in] x point at which to evaluate the polynomial
- * \returns pointer to converted string
+ * Format a complex number for display and logging.
+ * \param[in] x complex number to format
+ * \returns formatted complex number
  */
-const char *complex_str(const std::complex<double> &x) {
-#define MAX_BUFF_SIZE 50
-    static char msg[MAX_BUFF_SIZE];
+std::string complex_str(const std::complex<double> &x) {
+    constexpr std::size_t MAX_BUFF_SIZE = 50;
+    std::string msg(MAX_BUFF_SIZE, '\0');
 
-    std::snprintf(msg, MAX_BUFF_SIZE, "% 7.04g%+7.04gj", x.real(), x.imag());
+    std::snprintf(msg.data(), msg.size(), "% 7.04g%+7.04gj", x.real(),
+                  x.imag());
 
+    msg.resize(msg.find('\0'));
     return msg;
 }
 
@@ -201,6 +212,8 @@ std::pair<uint32_t, double> durand_kerner_algo(
     return std::pair<uint32_t, long double>(iter, tol_condition);
 }
 
+/// @cond test
+
 /**
  * Self test the algorithm by checking the roots for \f$x^2+4=0\f$ to which the
  * roots are \f$0 \pm 2i\f$
@@ -272,15 +285,11 @@ void test2() {
               << "\n";
 }
 
-/***
- * Main function.
- * The comandline input arguments are taken as coeffiecients of a
- *polynomial. For example, this command
- * ```sh
- * ./durand_kerner_roots 1 0 -4
- * ```
- * will find roots of the polynomial \f$1\cdot x^2 + 0\cdot x^1 + (-4)=0\f$
- **/
+/**
+ * @brief Run the self-tests or find the roots of a polynomial.
+ * @param argc Number of command-line arguments including the program name.
+ * @param argv Program name followed by coefficients in descending order.
+ */
 int main(int argc, char **argv) {
     /* initialize random seed: */
     std::srand(std::time(nullptr));
@@ -338,3 +347,4 @@ int main(int argc, char **argv) {
 
     return 0;
 }
+/// @endcond
