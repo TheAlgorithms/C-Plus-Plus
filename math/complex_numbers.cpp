@@ -1,271 +1,376 @@
 /**
- * @author tjgurwara99
  * @file
+ * @brief Implementation of [complex
+ * numbers](https://en.wikipedia.org/wiki/Complex_number) as objects supporting
+ * field operations.
+ * @details
+ * A complex number has the form \f$z = a + bi\f$, where \f$a\f$ is the real
+ * part, \f$b\f$ is the imaginary part, and \f$i^2 = -1\f$. It can also be
+ * constructed from polar coordinates \f$(r, \theta)\f$ using
+ * \f$z = r(\cos\theta + i\sin\theta)\f$.
  *
- * \brief An implementation of Complex Number as Objects
- * \details A basic implementation of Complex Number field as a class with
- * operators overloaded to accommodate (mathematical) field operations.
+ * This implementation supports rectangular and polar construction, modulus,
+ * argument, complex conjugate, equality checks, stream formatting, and the
+ * field operations `+`, `-`, `*`, and `/`. Division uses Smith's scaling
+ * formula to avoid spurious intermediate overflow or underflow, and modulus
+ * uses `std::hypot` for numerical stability.
+ *
+ * Time complexity: \f$O(1)\f$ for all operations.
+ * Space complexity: \f$O(1)\f$.
+ *
+ * @author tjgurwara99
  */
 
-#include <cassert>
-#include <cmath>
-#include <complex>
-#include <ctime>
-#include <iostream>
-#include <stdexcept>
+#include <cassert>    /// for assert
+#include <cmath>      /// for std::abs, atan2, cos, hypot, sin
+#include <complex>    /// for std::abs, arg, complex, conj, polar
+#include <iostream>   /// for std::cout
+#include <ostream>    /// for std::ostream
+#include <sstream>    /// for std::ostringstream
+#include <stdexcept>  /// for std::invalid_argument
 
 /**
- * \brief Class Complex to represent complex numbers as a field.
+ * @namespace math::complex_numbers
+ * @brief Complex number representation and arithmetic operations
+ */
+namespace math::complex_numbers {
+
+/**
+ * @brief Class representing a complex number \f$z = a + bi\f$ over `double`.
  */
 class Complex {
-    // The real value of the complex number
-    double re;
-    // The imaginary value of the complex number
-    double im;
+    double re_{0.0};  ///< The real part of the complex number
+    double im_{0.0};  ///< The imaginary part of the complex number
 
  public:
     /**
-     * \brief Complex Constructor which initialises our complex number.
-     * \details
-     * Complex Constructor which initialises the complex number which takes
-     * three arguments.
-     * @param x If the third parameter is 'true' then this x is the absolute
-     * value of the complex number, if the third parameter is 'false' then this
-     * x is the real value of the complex number (optional).
-     * @param y If the third parameter is 'true' then this y is the argument of
-     * the complex number, if the third parameter is 'false' then this y is the
-     * imaginary value of the complex number (optional).
-     * @param is_polar 'false' by default. If we want to initialise our complex
-     * number using polar form then set this to true, otherwise set it to false
-     * to use initialiser which initialises real and imaginary values using the
-     * first two parameters (optional).
+     * @brief Constructs a complex number from rectangular or polar form.
+     * @param x Real part if `is_polar` is `false`; modulus \f$r\f$ if `true`.
+     * @param y Imaginary part if `is_polar` is `false`; argument \f$\theta\f$
+     * (in radians) if `true`.
+     * @param is_polar Selects polar initialization when `true`, rectangular
+     * initialization when `false` (default).
      */
-    explicit Complex(double x = 0.f, double y = 0.f, bool is_polar = false) {
-        if (!is_polar) {
-            re = x;
-            im = y;
-            return;
-        }
-
-        re = x * std::cos(y);
-        im = x * std::sin(y);
-    }
+    explicit Complex(double x = 0.0, double y = 0.0, bool is_polar = false)
+        : re_(is_polar ? x * std::cos(y) : x),
+          im_(is_polar ? x * std::sin(y) : y) {}
 
     /**
-     * \brief Copy Constructor
-     * @param other The other number to equate our number to.
+     * @brief Defaulted copy constructor.
      */
-    Complex(const Complex &other) : re(other.real()), im(other.imag()) {}
+    Complex(const Complex&) = default;
 
     /**
-     * \brief Member function to get real value of our complex number.
-     * Member function (getter) to access the class' re value.
+     * @brief Defaulted move constructor.
      */
-    double real() const { return this->re; }
+    Complex(Complex&&) = default;
 
     /**
-     * \brief Member function to get imaginary value of our complex number.
-     * Member function (getter) to access the class' im value.
+     * @brief Defaulted copy assignment operator.
+     * @returns Reference to `*this`.
      */
-    double imag() const { return this->im; }
+    Complex& operator=(const Complex&) = default;
 
     /**
-     * \brief Member function to give the modulus of our complex number.
-     * Member function to which gives the absolute value (modulus) of our
-     * complex number
-     * @return \f$ \sqrt{z \bar{z}} \f$ where \f$ z \f$ is our complex
+     * @brief Defaulted move assignment operator.
+     * @returns Reference to `*this`.
+     */
+    Complex& operator=(Complex&&) = default;
+
+    /**
+     * @brief Defaulted destructor.
+     */
+    ~Complex() = default;
+
+    /**
+     * @brief Returns the real part of the complex number.
+     * @returns Real component \f$\mathrm{Re}(z)\f$.
+     */
+    [[nodiscard]] double real() const { return re_; }
+
+    /**
+     * @brief Returns the imaginary part of the complex number.
+     * @returns Imaginary component \f$\mathrm{Im}(z)\f$.
+     */
+    [[nodiscard]] double imag() const { return im_; }
+
+    /**
+     * @brief Returns the modulus (absolute value) of the complex number.
+     * @returns \f$|z| = \sqrt{a^2 + b^2}\f$ computed via `std::hypot`.
+     */
+    [[nodiscard]] double abs() const { return std::hypot(re_, im_); }
+
+    /**
+     * @brief Returns the principal argument (phase angle) of the complex
      * number.
+     * @returns Argument \f$\arg(z) \in (-\pi, \pi]\f$ in radians.
      */
-    double abs() const {
-        return std::sqrt(this->re * this->re + this->im * this->im);
+    [[nodiscard]] double arg() const { return std::atan2(im_, re_); }
+
+    /**
+     * @brief Adds two complex numbers.
+     * @param other Right-hand operand.
+     * @returns Sum `*this + other`.
+     */
+    Complex operator+(const Complex& other) const {
+        return Complex(re_ + other.re_, im_ + other.im_);
     }
 
     /**
-     * \brief Member function to give the argument of our complex number.
-     * @return Argument of our Complex number in radians.
+     * @brief Subtracts another complex number from this one.
+     * @param other Right-hand operand.
+     * @returns Difference `*this - other`.
      */
-    double arg() const { return std::atan2(this->im, this->re); }
-
-    /**
-     * \brief Operator overload of '+' on Complex class.
-     * Operator overload to be able to add two complex numbers.
-     * @param other The other number that is added to the current number.
-     * @return result current number plus other number
-     */
-    Complex operator+(const Complex &other) {
-        Complex result(this->re + other.re, this->im + other.im);
-        return result;
+    Complex operator-(const Complex& other) const {
+        return Complex(re_ - other.re_, im_ - other.im_);
     }
 
     /**
-     * \brief Operator overload of '-' on Complex class.
-     * Operator overload to be able to subtract two complex numbers.
-     * @param other The other number being subtracted from the current number.
-     * @return result current number subtract other number
+     * @brief Multiplies two complex numbers.
+     * @param other Right-hand operand.
+     * @returns Product `*this * other`.
      */
-    Complex operator-(const Complex &other) {
-        Complex result(this->re - other.re, this->im - other.im);
-        return result;
+    Complex operator*(const Complex& other) const {
+        return Complex(re_ * other.re_ - im_ * other.im_,
+                       re_ * other.im_ + im_ * other.re_);
     }
 
     /**
-     * \brief Operator overload of '*' on Complex class.
-     * Operator overload to be able to multiple two complex numbers.
-     * @param other The other number to multiply the current number to.
-     * @return result current number times other number.
+     * @brief Returns the complex conjugate \f$\bar{z} = a - bi\f$.
+     * @note Overloads bitwise NOT (`~`) to represent conjugation, which is not
+     * a bitwise operation.
+     * @returns Conjugate of `*this`.
      */
-    Complex operator*(const Complex &other) {
-        Complex result(this->re * other.re - this->im * other.im,
-                       this->re * other.im + this->im * other.re);
-        return result;
-    }
+    Complex operator~() const { return Complex(re_, -im_); }
 
     /**
-     * \brief Operator overload of '~' on Complex class.
-     * Operator overload of the BITWISE NOT which gives us the conjugate of our
-     * complex number. NOTE: This is overloading the BITWISE operator but its
-     * not a BITWISE operation in this definition.
-     * @return result The conjugate of our complex number.
+     * @brief Divides this complex number by another using Smith's scaling
+     * formula.
+     * @param other Divisor complex number.
+     * @returns Quotient `*this / other`.
+     * @throws std::invalid_argument if `other` is \f$0 + 0i\f$.
      */
-    Complex operator~() const {
-        Complex result(this->re, -(this->im));
-        return result;
-    }
-
-    /**
-     * \brief Operator overload of '/' on Complex class.
-     * Operator overload to be able to divide two complex numbers. This function
-     * would throw an exception if the other number is zero.
-     * @param other The other number we divide our number by.
-     * @return result Current number divided by other number.
-     */
-    Complex operator/(const Complex &other) {
-        Complex result = *this * ~other;
-        double denominator =
-            other.real() * other.real() + other.imag() * other.imag();
-        if (denominator != 0) {
-            result = Complex(result.real() / denominator,
-                             result.imag() / denominator);
-            return result;
-        } else {
-            throw std::invalid_argument("Undefined Value");
+    Complex operator/(const Complex& other) const {
+        if (other.re_ == 0.0 && other.im_ == 0.0) {
+            throw std::invalid_argument("Division by zero is undefined.");
         }
-    }
-
-    /**
-     * \brief Operator overload of '=' on Complex class.
-     * Operator overload to be able to copy RHS instance of Complex to LHS
-     * instance of Complex
-     */
-    const Complex &operator=(const Complex &other) {
-        this->re = other.real();
-        this->im = other.imag();
-        return *this;
+        if (std::abs(other.re_) >= std::abs(other.im_)) {
+            const double ratio = other.im_ / other.re_;
+            const double denominator = other.re_ + other.im_ * ratio;
+            return Complex((re_ + im_ * ratio) / denominator,
+                           (im_ - re_ * ratio) / denominator);
+        }
+        const double ratio = other.re_ / other.im_;
+        const double denominator = other.im_ + other.re_ * ratio;
+        return Complex((re_ * ratio + im_) / denominator,
+                       (im_ * ratio - re_) / denominator);
     }
 };
 
 /**
- * \brief Operator overload of '==' on Complex class.
- * Logical Equal overload for our Complex class.
- * @param a Left hand side of our expression
- * @param b Right hand side of our expression
- * @return 'True' If real and imaginary parts of a and b are same
- * @return 'False' Otherwise.
+ * @brief Compares two complex numbers for exact equality.
+ * @param a Left-hand operand.
+ * @param b Right-hand operand.
+ * @returns `true` if both real and imaginary parts are equal; `false`
+ * otherwise.
  */
-bool operator==(const Complex &a, const Complex &b) {
+bool operator==(const Complex& a, const Complex& b) {
     return a.real() == b.real() && a.imag() == b.imag();
 }
 
 /**
- * \brief Operator overload of '<<' of ostream for Complex class.
- * Overloaded insersion operator to accommodate the printing of our complex
- * number in their standard form.
- * @param os The console stream
- * @param num The complex number.
+ * @brief Compares two complex numbers for inequality.
+ * @param a Left-hand operand.
+ * @param b Right-hand operand.
+ * @returns `true` if either the real or imaginary parts differ; `false`
+ * otherwise.
  */
-std::ostream &operator<<(std::ostream &os, const Complex &num) {
-    os << "(" << num.real();
-    if (num.imag() < 0) {
-        os << " - " << -num.imag();
+bool operator!=(const Complex& a, const Complex& b) { return !(a == b); }
+
+/**
+ * @brief Formats a complex number in standard form `(a + bi)` or `(a - bi)`.
+ * @param os Output stream.
+ * @param num Complex number to format.
+ * @returns Reference to `os`.
+ */
+std::ostream& operator<<(std::ostream& os, const Complex& num) {
+    const double real_part = (num.real() == 0.0) ? 0.0 : num.real();
+    const double imag_part = (num.imag() == 0.0) ? 0.0 : num.imag();
+    os << '(' << real_part;
+    if (imag_part < 0.0) {
+        os << " - " << -imag_part;
     } else {
-        os << " + " << num.imag();
+        os << " + " << imag_part;
     }
     os << "i)";
     return os;
 }
 
-/**
- * \brief Function to get random numbers to generate our complex numbers for
- * test
- */
-double get_rand() { return (std::rand() % 100 - 50) / 100.f; }
+}  // namespace math::complex_numbers
+
+/// @cond test
 
 /**
- * Tests Function
+ * @brief Checks whether two floating-point values are equal within a
+ * tolerance.
+ * @param a First value.
+ * @param b Second value.
+ * @param eps Maximum absolute difference allowed.
+ * @returns `true` if `|a - b| <= eps`, `false` otherwise.
  */
-void tests() {
-    std::srand(std::time(nullptr));
-    double x1 = get_rand(), y1 = get_rand(), x2 = get_rand(), y2 = get_rand();
-    Complex num1(x1, y1), num2(x2, y2);
-    std::complex<double> cnum1(x1, y1), cnum2(x2, y2);
-    Complex result;
-    std::complex<double> expected;
-    // Test for addition
-    result = num1 + num2;
-    expected = cnum1 + cnum2;
-    assert(((void)"1 + 1i + 1 + 1i is equal to 2 + 2i but the addition doesn't "
-                  "add up \n",
-            (result.real() == expected.real() &&
-             result.imag() == expected.imag())));
-    std::cout << "First test passes." << std::endl;
-    // Test for subtraction
-    result = num1 - num2;
-    expected = cnum1 - cnum2;
-    assert(((void)"1 + 1i - 1 - 1i is equal to 0 but the program says "
-                  "otherwise. \n",
-            (result.real() == expected.real() &&
-             result.imag() == expected.imag())));
-    std::cout << "Second test passes." << std::endl;
-    // Test for multiplication
-    result = num1 * num2;
-    expected = cnum1 * cnum2;
-    assert(((void)"(1 + 1i) * (1 + 1i) is equal to 2i but the program says "
-                  "otherwise. \n",
-            (result.real() == expected.real() &&
-             result.imag() == expected.imag())));
-    std::cout << "Third test passes." << std::endl;
-    // Test for division
-    result = num1 / num2;
-    expected = cnum1 / cnum2;
-    assert(((void)"(1 + 1i) / (1 + 1i) is equal to 1 but the program says "
-                  "otherwise.\n",
-            (result.real() == expected.real() &&
-             result.imag() == expected.imag())));
-    std::cout << "Fourth test passes." << std::endl;
-    // Test for conjugates
-    result = ~num1;
-    expected = std::conj(cnum1);
-    assert(((void)"(1 + 1i) has a conjugate which is equal to (1 - 1i) but the "
-                  "program says otherwise.\n",
-            (result.real() == expected.real() &&
-             result.imag() == expected.imag())));
-    std::cout << "Fifth test passes.\n";
-    // Test for Argument of our complex number
-    assert(((void)"(1 + 1i) has argument PI / 4 but the program differs from "
-                  "the std::complex result.\n",
-            (num1.arg() == std::arg(cnum1))));
-    std::cout << "Sixth test passes.\n";
-    // Test for absolute value of our complex number
-    assert(((void)"(1 + 1i) has absolute value sqrt(2) but the program differs "
-                  "from the std::complex result. \n",
-            (num1.abs() == std::abs(cnum1))));
-    std::cout << "Seventh test passes.\n";
+static bool approx_equal(double a, double b, double eps = 1e-9) {
+    return std::abs(a - b) <= eps;
 }
 
 /**
- * Main function
+ * @brief Checks whether a `Complex` value matches a `std::complex<double>`
+ * within a tolerance.
+ * @param actual Value computed by `math::complex_numbers::Complex`.
+ * @param expected Reference value computed by `std::complex<double>`.
+ * @param eps Maximum absolute difference allowed per component.
+ * @returns `true` if both real and imaginary parts match within `eps`, `false`
+ * otherwise.
+ */
+static bool approx_equal(const math::complex_numbers::Complex& actual,
+                         const std::complex<double>& expected,
+                         double eps = 1e-9) {
+    return approx_equal(actual.real(), expected.real(), eps) &&
+           approx_equal(actual.imag(), expected.imag(), eps);
+}
+
+/**
+ * @brief Self-test implementations using deterministic values.
+ * @returns void
+ */
+static void test() {
+    using math::complex_numbers::Complex;
+
+    constexpr double kPi = 3.14159265358979323846;
+
+    // Default construction and zero checks
+    const Complex zero;
+    assert((zero.real() == 0.0) == true);
+    assert((zero.imag() == 0.0) == true);
+    assert((zero.abs() == 0.0) == true);
+    assert((zero.arg() == 0.0) == true);
+
+    // Rectangular arithmetic against std::complex<double> (const correctness)
+    const Complex num1(3.0, 4.0);
+    const Complex num2(1.0, -2.0);
+    const std::complex<double> cnum1(3.0, 4.0);
+    const std::complex<double> cnum2(1.0, -2.0);
+
+    assert(approx_equal(num1 + num2, cnum1 + cnum2) == true);
+    assert(approx_equal(num1 - num2, cnum1 - cnum2) == true);
+    assert(approx_equal(num1 * num2, cnum1 * cnum2) == true);
+    assert(approx_equal(num1 / num2, cnum1 / cnum2) == true);
+    assert(approx_equal(num2 / num1, cnum2 / cnum1) == true);
+    // Division covering |other.re_| >= |other.im_| (strictly greater & equal)
+    const Complex div_re_dom(4.0, 3.0);
+    const Complex div_re_dom_denom(2.0, -1.0);
+    assert(approx_equal(div_re_dom / div_re_dom_denom,
+                        std::complex<double>(4.0, 3.0) /
+                            std::complex<double>(2.0, -1.0)) == true);
+    assert(approx_equal(num1 / Complex(2.0, 2.0),
+                        cnum1 / std::complex<double>(2.0, 2.0)) == true);
+
+    // Conjugate properties
+    assert(approx_equal(~num1, std::conj(cnum1)) == true);
+    assert((~~num1 == num1) == true);
+    const Complex norm_sq = num1 * ~num1;
+    assert(approx_equal(norm_sq.real(), num1.abs() * num1.abs()) == true);
+    assert(approx_equal(norm_sq.imag(), 0.0) == true);
+
+    // Modulus and argument across all quadrants and axes
+    assert(approx_equal(num1.abs(), std::abs(cnum1)) == true);
+    assert(approx_equal(num1.abs(), 5.0) == true);
+    assert(approx_equal(num1.arg(), std::arg(cnum1)) == true);
+    assert(approx_equal(Complex(-1.0, 1.0).arg(),
+                        std::arg(std::complex<double>(-1.0, 1.0))) == true);
+    assert(approx_equal(Complex(-1.0, -1.0).arg(),
+                        std::arg(std::complex<double>(-1.0, -1.0))) == true);
+    assert(approx_equal(Complex(1.0, -1.0).arg(),
+                        std::arg(std::complex<double>(1.0, -1.0))) == true);
+    assert(approx_equal(Complex(0.0, 5.0).arg(), kPi / 2.0) == true);
+    assert(approx_equal(Complex(-5.0, 0.0).arg(), kPi) == true);
+
+    // Polar construction
+    const Complex polar_num(2.0, kPi / 3.0, true);
+    const std::complex<double> expected_polar = std::polar(2.0, kPi / 3.0);
+    assert(approx_equal(polar_num, expected_polar) == true);
+
+    // Copy construction, assignment, equality, and inequality
+    const Complex copy_num(num1);
+    assert((copy_num == num1) == true);
+    assert((copy_num != num1) == false);
+    assert((num1 == num2) == false);
+    assert((num1 != num2) == true);
+
+    Complex assigned;
+    assigned = num2;
+    assert((assigned == num2) == true);
+
+    // Numerical stability for extreme magnitudes
+    const Complex large(3e200, 4e200);
+    assert(approx_equal(large.abs(), 5e200, 1e190) == true);
+    const Complex large_quotient =
+        Complex(1e200, 2e200) / Complex(1e200, 2e200);
+    assert(approx_equal(large_quotient, std::complex<double>(1.0, 0.0)) ==
+           true);
+    const Complex tiny_quotient =
+        Complex(1e-200, 2e-200) / Complex(1e-200, 2e-200);
+    assert(approx_equal(tiny_quotient, std::complex<double>(1.0, 0.0)) == true);
+    const Complex large_re_quotient =
+        Complex(2e200, 1e200) / Complex(2e200, 1e200);
+    assert(approx_equal(large_re_quotient, std::complex<double>(1.0, 0.0)) ==
+           true);
+    const Complex tiny_re_quotient =
+        Complex(2e-200, 1e-200) / Complex(2e-200, 1e-200);
+    assert(approx_equal(tiny_re_quotient, std::complex<double>(1.0, 0.0)) ==
+           true);
+
+    // Division by zero throws std::invalid_argument
+    bool threw_zero = false;
+    try {
+        const Complex unused = num1 / Complex(0.0, 0.0);
+        (void)unused;
+    } catch (const std::invalid_argument&) {
+        threw_zero = true;
+    }
+    assert(threw_zero == true);
+
+    bool threw_neg_zero = false;
+    try {
+        const Complex unused = num1 / Complex(0.0, -0.0);
+        (void)unused;
+    } catch (const std::invalid_argument&) {
+        threw_neg_zero = true;
+    }
+    assert(threw_neg_zero == true);
+
+    // Stream formatting (including -0.0 normalization)
+    std::ostringstream oss_pos;
+    oss_pos << Complex(3.0, 4.0);
+    assert((oss_pos.str() == "(3 + 4i)") == true);
+
+    std::ostringstream oss_neg;
+    oss_neg << Complex(3.0, -4.0);
+    assert((oss_neg.str() == "(3 - 4i)") == true);
+
+    std::ostringstream oss_zero;
+    oss_zero << Complex(-0.0, -0.0);
+    assert((oss_zero.str() == "(0 + 0i)") == true);
+
+    std::cout << "All tests have successfully passed!\n";
+}
+
+/**
+ * @brief Main function.
+ * @returns 0 on exit.
  */
 int main() {
-    tests();
+    test();
     return 0;
 }
+
+/// @endcond
