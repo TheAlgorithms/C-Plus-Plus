@@ -59,20 +59,20 @@ static void test() {
     constexpr int kIntMax = std::numeric_limits<int>::max();
 
     // Non-positive values and signed integer boundaries
-    assert(!math::power_of_two::power_of_two(0));
-    assert(!math::power_of_two::power_of_two(-1));
-    assert(!math::power_of_two::power_of_two(-2));
-    assert(!math::power_of_two::power_of_two(-32));
-    assert(!math::power_of_two::power_of_two(kIntMin));
-    assert(!math::power_of_two::power_of_two(kIntMin + 1));
-    assert(!math::power_of_two::power_of_two(kIntMax));
+    assert(math::power_of_two::power_of_two(0) == false);
+    assert(math::power_of_two::power_of_two(-1) == false);
+    assert(math::power_of_two::power_of_two(-2) == false);
+    assert(math::power_of_two::power_of_two(-32) == false);
+    assert(math::power_of_two::power_of_two(kIntMin) == false);
+    assert(math::power_of_two::power_of_two(kIntMin + 1) == false);
+    assert(math::power_of_two::power_of_two(kIntMax) == false);
 
     // All positive powers of two representable in `int`
     for (int p = 1;; p *= 2) {
-        assert(math::power_of_two::power_of_two(p));
+        assert(math::power_of_two::power_of_two(p) == true);
         if (p >= 4) {
-            assert(!math::power_of_two::power_of_two(p - 1));
-            assert(!math::power_of_two::power_of_two(p + 1));
+            assert(math::power_of_two::power_of_two(p - 1) == false);
+            assert(math::power_of_two::power_of_two(p + 1) == false);
         }
         if (p > kIntMax / 2) {
             break;
@@ -80,11 +80,11 @@ static void test() {
     }
 
     // Selected positive non-powers of two (including original test cases)
-    assert(!math::power_of_two::power_of_two(3));
-    assert(!math::power_of_two::power_of_two(5));
-    assert(!math::power_of_two::power_of_two(6));
-    assert(!math::power_of_two::power_of_two(23));
-    assert(!math::power_of_two::power_of_two(232));
+    assert(math::power_of_two::power_of_two(3) == false);
+    assert(math::power_of_two::power_of_two(5) == false);
+    assert(math::power_of_two::power_of_two(6) == false);
+    assert(math::power_of_two::power_of_two(23) == false);
+    assert(math::power_of_two::power_of_two(232) == false);
 
     std::cout << "All test cases have successfully passed!\n";
 }
