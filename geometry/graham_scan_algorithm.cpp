@@ -1,8 +1,8 @@
-/******************************************************************************
+/**
  * @file
- * @brief Implementation of the [Convex
- * Hull](https://en.wikipedia.org/wiki/Convex_hull) implementation using [Graham
- * Scan](https://en.wikipedia.org/wiki/Graham_scan)
+ * @brief Implementation of the
+ * [Convex Hull](https://en.wikipedia.org/wiki/Convex_hull) algorithm using
+ * [Graham Scan](https://en.wikipedia.org/wiki/Graham_scan)
  * @details
  * In geometry, the convex hull or convex envelope or convex closure of a shape
  * is the smallest convex set that contains it. The convex hull may be defined
@@ -19,7 +19,7 @@
  *
  * Sort points
  * We first find the bottom-most point. The idea is to pre-process
- * points be sorting them with respect to the bottom-most point. Once the points
+ * points by sorting them with respect to the bottom-most point. Once the points
  * are sorted, they form a simple closed path.
  * The sorting criteria is to use the orientation to compare angles without
  * actually computing them (See the compare() function below) because
@@ -36,18 +36,17 @@
  * discard c, otherwise we keep it.
  *
  * @author [Lajat Manekar](https://github.com/Lazeeez)
- *
- *******************************************************************************/
-#include <cassert>   /// for std::assert
+ */
+#include <cassert>   /// for assert
 #include <iostream>  /// for IO Operations
 #include <vector>    /// for std::vector
 
 #include "./graham_scan_functions.hpp"  /// for all the functions used
 
-/*******************************************************************************
+/// @cond test
+/**
  * @brief Self-test implementations
- * @returns void
- *******************************************************************************/
+ */
 static void test() {
     std::vector<geometry::grahamscan::Point> points = {
         {0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}};
@@ -63,14 +62,15 @@ static void test() {
         assert(derived_result[i].x == expected_result[i].x);
         assert(derived_result[i].y == expected_result[i].y);
     }
-    std::cout << "passed!" << std::endl;
+    std::cout << "passed!\n";
 }
 
-/*******************************************************************************
+/**
  * @brief Main function
  * @returns 0 on exit
- *******************************************************************************/
+ */
 int main() {
     test();  // run self-test implementations
     return 0;
 }
+/// @endcond
