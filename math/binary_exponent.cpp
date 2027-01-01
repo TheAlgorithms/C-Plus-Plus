@@ -163,7 +163,7 @@ std::int64_t binary_exponent_iterative(std::int64_t base,
  * @returns true if invoking `fn` throws `E`, false otherwise
  */
 template <typename E, typename Callable>
-static bool throws_exception(Callable&& fn) {
+static bool throws_exception(const Callable& fn) {
     try {
         (void)fn();
     } catch (const E&) {
@@ -227,12 +227,12 @@ static void test() {
                []() { return be::binary_exponent_recursive(2, -1); }) == true);
     assert(throws_exception<std::invalid_argument>(
                []() { return be::binary_exponent_iterative(2, -1); }) == true);
-    assert(throws_exception<std::invalid_argument>(
-               []() { return be::binary_exponent_recursive(5, kMin); }) ==
-           true);
-    assert(throws_exception<std::invalid_argument>(
-               []() { return be::binary_exponent_iterative(5, kMin); }) ==
-           true);
+    assert(throws_exception<std::invalid_argument>([]() {
+               return be::binary_exponent_recursive(5, kMin);
+           }) == true);
+    assert(throws_exception<std::invalid_argument>([]() {
+               return be::binary_exponent_iterative(5, kMin);
+           }) == true);
 
     // Overflowing products must throw std::overflow_error.
     assert(throws_exception<std::overflow_error>(
@@ -240,17 +240,15 @@ static void test() {
     assert(throws_exception<std::overflow_error>(
                []() { return be::binary_exponent_iterative(2, 63); }) == true);
     assert(throws_exception<std::overflow_error>(
-               []() { return be::binary_exponent_recursive(-2, 64); }) ==
-           true);
+               []() { return be::binary_exponent_recursive(-2, 64); }) == true);
     assert(throws_exception<std::overflow_error>(
-               []() { return be::binary_exponent_iterative(-2, 64); }) ==
-           true);
-    assert(throws_exception<std::overflow_error>(
-               []() { return be::binary_exponent_recursive(kMin, 2); }) ==
-           true);
-    assert(throws_exception<std::overflow_error>(
-               []() { return be::binary_exponent_iterative(kMin, 2); }) ==
-           true);
+               []() { return be::binary_exponent_iterative(-2, 64); }) == true);
+    assert(throws_exception<std::overflow_error>([]() {
+               return be::binary_exponent_recursive(kMin, 2);
+           }) == true);
+    assert(throws_exception<std::overflow_error>([]() {
+               return be::binary_exponent_iterative(kMin, 2);
+           }) == true);
     assert(throws_exception<std::overflow_error>(
                []() { return be::checked_multiply(kMin, -1); }) == true);
     assert(throws_exception<std::overflow_error>(
