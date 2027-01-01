@@ -20,7 +20,7 @@
  *
  * #### Reallocation
  * Reallocation occurs once size becomes equal to capacity
-
+ *
  * consider the following example;
  * ```cpp
  * data_structures::Vector<int> v1 = {1, 2};
@@ -499,8 +499,18 @@ static void test_int() {
 
     assert(v6.get_size() == v7.get_size());
 
-    for (int ind = 0; ind < v6.get_size(); ind++) {
+    for (std::size_t ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
+    }
+
+    const data_structures::Vector<int> empty_vec;
+    assert(empty_vec.empty());
+    try {
+        const auto& out_of_range_ref = empty_vec.at(0);
+        (void)out_of_range_ref;
+        assert(false);
+    } catch (const std::out_of_range& ex) {
+        std::cout << "Caught expected out_of_range: " << ex.what() << "\n";
     }
 
     assert(v7.front() == 300);
@@ -508,7 +518,7 @@ static void test_int() {
     v7.clear();
 
     try {
-        v7.front();
+        (void)v7.front();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -540,14 +550,14 @@ static void test_int() {
     data_structures::Vector<int> v9;
     assert(v9.data() != nullptr);
     try {
-        v9.front();
+        (void)v9.front();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
 
     try {
-        v9.back();
+        (void)v9.back();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -588,12 +598,12 @@ static void test_string() {
 
     assert(v6.get_size() == v7.get_size());
 
-    for (int ind = 0; ind < v6.get_size(); ind++) {
+    for (std::size_t ind = 0; ind < v6.get_size(); ind++) {
         assert(v6[ind] == v7[ind]);
     }
 
     try {
-        v7.at(-1000);
+        (void)v7.at(static_cast<std::size_t>(-1000));
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -657,7 +667,7 @@ static void test_point() {
         assert(v7.at(ind).y == v8.at(ind).y && v8.at(ind).y == v9.at(ind).y &&
                v9.at(ind).y == v10.at(ind).y);
         assert(v7.at(ind).z == v8.at(ind).z && v8.at(ind).z == v9.at(ind).z &&
-               v9.at(ind).z == v10.at(ind).z);
+               v9.at(ind).z == v10[ind].z);
     }
 
     v7.pop_back();
@@ -686,7 +696,7 @@ static void test_point() {
     }
 
     try {
-        v10.at(v10.get_size());
+        (void)v10.at(v10.get_size());
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
