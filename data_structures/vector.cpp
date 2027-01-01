@@ -518,7 +518,7 @@ static void test_int() {
     v7.clear();
 
     try {
-        v7.front();
+        (void)v7.front();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -550,14 +550,14 @@ static void test_int() {
     data_structures::Vector<int> v9;
     assert(v9.data() != nullptr);
     try {
-        v9.front();
+        (void)v9.front();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
     }
 
     try {
-        v9.back();
+        (void)v9.back();
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -603,7 +603,7 @@ static void test_string() {
     }
 
     try {
-        v7.at(-1000);
+        (void)v7.at(static_cast<std::size_t>(-1000));
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
@@ -696,7 +696,7 @@ static void test_point() {
     }
 
     try {
-        v10.at(v10.get_size());
+        (void)v10.at(v10.get_size());
         assert(false);
     } catch (const std::out_of_range& ex) {
         std::cout << ex.what() << '\n';
