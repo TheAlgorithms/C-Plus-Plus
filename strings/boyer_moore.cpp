@@ -42,13 +42,13 @@
  * @author [Stoycho Kyosev](https://github.com/stoychoX)
  */
 
-#include <cassert>   /// for assert
-#include <cstdint>   /// for std::int32_t
-#include <cstring>   /// for strlen
-#include <iostream>  /// for IO operations
-#include <limits>    /// for std::numeric_limits
-#include <string>    /// for std::string
-#include <vector>    /// for std::vector
+#include <cassert>   // for assert
+#include <cstdint>   // for std::int32_t
+#include <cstring>   // for strlen
+#include <iostream>  // for IO operations
+#include <limits>    // for std::numeric_limits
+#include <string>    // for std::string
+#include <vector>    // for std::vector
 
 /// number of symbols in the alphabet we use
 constexpr std::int16_t ALPHABET_SIZE =
@@ -136,7 +136,6 @@ void init_good_suffix(const std::string& str, std::vector<size_t>& arg) {
  *
  * @param str The string being preprocessed
  * @param arg The bad char table
- * @returns void
  */
 void init_bad_char(const std::string& str, std::vector<size_t>& arg) {
     arg.resize(ALPHABET_SIZE, str.length());
@@ -228,6 +227,7 @@ bool is_prefix(const char* str, const char* pat, size_t len) {
 }
 }  // namespace boyer_moore
 }  // namespace strings
+/// @cond TEST
 /**
  * @brief A test case in which we search for every appearance of the word 'and'
  * @param text The text in which we search for appearance of the word 'and'
@@ -301,6 +301,8 @@ static void tests() {
 
     std::cout << "All tests have successfully passed!\n";
 }
+/// @endcond
+
 
 /**
  * @brief Main function
