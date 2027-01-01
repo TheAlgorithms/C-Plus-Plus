@@ -1,11 +1,11 @@
-#include <iostream>
-#include <queue>
-
 /**
  * @file
  * @brief Implementation of Morris Inorder Traversal of a Binary Tree
  * @author shrutisheoran
  */
+
+#include <iostream>
+#include <queue>
 
 struct Btree {
     int data;
