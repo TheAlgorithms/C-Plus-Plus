@@ -4,21 +4,21 @@
  * number](https://en.wikipedia.org/wiki/Fibonacci_sequence) using
  * arbitrary-precision integers.
  *
- * Computing F(50000) (10,450 digits) took 0.800 seconds on an AMD Ryzen 5
- * 7520U (median of 12 runs with GCC 15.2, -O2, on Windows).
+ * Took 1.292 seconds to compute 50,000^th Fibonacci
+ * number that contains 10450 digits!
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see fibonacci.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
-#include <cassert>      /// for assert
-#include <charconv>     /// for std::from_chars
-#include <cinttypes>    /// for uint64_t
-#include <ctime>        /// for std::clock, clock_t and CLOCKS_PER_SEC
-#include <iostream>     /// for std::cout, std::cerr and std::scientific
-#include <string_view>  /// for std::string_view
+#include <cassert>      // for assert
+#include <charconv>     // for std::from_chars
+#include <cinttypes>    // for uint64_t
+#include <ctime>        // for std::clock, clock_t and CLOCKS_PER_SEC
+#include <iostream>     // for std::cout, std::cerr and std::scientific
+#include <string_view>  // for std::string_view
 
-#include "./large_number.h"  /// for large_number
+#include "./large_number.h"  // for large_number
 
 namespace math {
 /** @brief Accept only a complete nonnegative decimal integer in range. */
@@ -34,7 +34,8 @@ static bool parse_input(std::string_view text, uint64_t &value) {
 /**
  * @brief Compute F(n) by keeping the last two terms of the sequence.
  * \f[f(n)=f(n-1)+f(n-2)\f]
- * @param n Zero-based index, with F(0) = 0 and F(1) = 1.
+ * @param n The term to compute in the Fibonacci sequence, with
+ *          F(0) = 0 and F(1) = 1.
  * @return The exact Fibonacci number as a large_number.
  */
 large_number fib(uint64_t n) {
