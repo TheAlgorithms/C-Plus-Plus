@@ -1,62 +1,77 @@
 /**
  * @file
- * @brief Computes N^th Fibonacci number given as
- * input argument. Uses custom build arbitrary integers library
- * to perform additions and other operations.
+ * @brief Compute a [Fibonacci
+ * number](https://en.wikipedia.org/wiki/Fibonacci_sequence) using
+ * arbitrary-precision integers.
  *
- * Took 0.608246 seconds to compute 50,000^th Fibonacci
+ * Took 1.292 seconds to compute 50,000^th Fibonacci
  * number that contains 10450 digits!
  *
  * \author [Krishna Vedala](https://github.com/kvedala)
  * @see fibonacci.cpp, fibonacci_fast.cpp, string_fibonacci.cpp
  */
 
-#include <cinttypes>
-#include <ctime>
-#include <iostream>
+#include <cassert>      // for assert
+#include <charconv>     // for std::from_chars
+#include <cinttypes>    // for uint64_t
+#include <ctime>        // for std::clock, clock_t and CLOCKS_PER_SEC
+#include <iostream>     // for std::cout, std::cerr and std::scientific
+#include <string_view>  // for std::string_view
 
-#include "./large_number.h"
+#include "./large_number.h"  // for large_number
 
-/** Compute fibonacci numbers using the relation
- * \f[f(n)=f(n-1)+f(n-2)\f]
- * and returns the result as a large_number type.
- */
-large_number fib(uint64_t n) {
-    large_number f0(1);
-    large_number f1(1);
-
-    do {
-        large_number f2 = f1;
-        f1 += f0;
-        f0 = f2;
-        n--;
-    } while (n > 2);  // since we start from 2
-
-    return f1;
+namespace math {
+/** @brief Accept only a complete nonnegative decimal integer in range. */
+static bool parse_input(std::string_view text, uint64_t &value) {
+    if (text.empty()) {
+        return false;
+    }
+    const auto *end = text.data() + text.size();
+    const auto result = std::from_chars(text.data(), end, value);
+    return result.ec == std::errc{} && result.ptr == end;
 }
 
-int main(int argc, char *argv[]) {
-    uint64_t N;
-    if (argc == 2) {
-        N = strtoull(argv[1], NULL, 10);
-    } else {
-        std::cout << "Enter N: ";
-        std::cin >> N;
+/**
+ * @brief Compute F(n) by keeping the last two terms of the sequence.
+ * \f[f(n)=f(n-1)+f(n-2)\f]
+ * @param n The term to compute in the Fibonacci sequence, with
+ *          F(0) = 0 and F(1) = 1.
+ * @return The exact Fibonacci number as a large_number.
+ */
+large_number fib(uint64_t n) {
+    if (n == 0) {
+        return large_number(0);
     }
+    large_number previous(0);
+    large_number current(1);
+    for (uint64_t i = 1; i < n; ++i) {
+        const large_number old_current = current;
+        current += previous;
+        previous = old_current;
+    }
+    return current;
+}
 
-    clock_t start_time = std::clock();
-    large_number result = fib(N);
-    clock_t end_time = std::clock();
-    double time_taken = static_cast<double>(end_time - start_time) /
-                        static_cast<double>(CLOCKS_PER_SEC);
+}  // namespace math
 
-    std::cout << std::endl
-              << N << "^th Fibonacci number: " << result << std::endl
-              << "Number of digits: " << result.num_digits() << std::endl
-              << "Time taken: " << std::scientific << time_taken << " s"
-              << std::endl;
+/** @brief Check input parsing, initial terms and large Fibonacci numbers. */
+static bool test() {
+    using math::fib;
+    uint64_t value = 0;
+    assert(math::parse_input("0", value) && value == 0);
+    assert(math::parse_input("12", value) && value == 12);
+    assert(!math::parse_input("", value));
+    assert(!math::parse_input("abc", value));
+    assert(!math::parse_input("5bad", value));
+    assert(!math::parse_input("-1", value));
+    assert(!math::parse_input("18446744073709551616", value));
+    assert(fib(0) == large_number(0));
+    assert(fib(1) == large_number(1));
+    assert(fib(2) == large_number(1));
+    assert(fib(3) == large_number(2));
+    assert(fib(100) == large_number("354224848179261915075"));
 
-    N = 5000;
+    constexpr uint64_t N = 5000;
     if (fib(N) ==
         large_number(
             "387896845438832563370191630832590531208212771464624510616059721489"
@@ -74,12 +89,42 @@ int main(int argc, char *argv[]) {
             "898415520985443248659407979357131684169286803954530954538869811466"
             "508206686289742063932343848846524098874239587380197699382031717420"
             "893226546887936400263079778005875912967138963421425257911687275560"
-            "0360311370547754724604639987588046985178408674382863125"))
-        std::cout << "Test for " << N << "^th Fibonacci number passed!"
-                  << std::endl;
-    else
-        std::cerr << "Test for " << N << "^th Fibonacci number failed!"
-                  << std::endl;
+            "0360311370547754724604639987588046985178408674382863125")) {
+        std::cout << "Test for " << N << "^th Fibonacci number passed!" << '\n';
+        return true;
+    }
+    std::cerr << "Fibonacci test failed at index " << N << '\n';
+    return false;
+}
+
+/** @brief Print the requested Fibonacci number and computation time. */
+static void print_fibonacci(uint64_t N) {
+    clock_t start_time = std::clock();
+    large_number result = math::fib(N);
+    clock_t end_time = std::clock();
+    double time_taken = static_cast<double>(end_time - start_time) /
+                        static_cast<double>(CLOCKS_PER_SEC);
+
+    std::cout << '\n'
+              << N << "^th Fibonacci number: " << result << '\n'
+              << "Number of digits: " << result.num_digits() << '\n'
+              << "Time taken: " << std::scientific << time_taken << " s"
+              << '\n';
+}
+
+/** @brief Run the tests and optionally print the requested Fibonacci number. */
+int main(int argc, char *argv[]) {
+    if (!test()) {
+        return 1;
+    }
+    if (argc > 1) {
+        uint64_t index = 0;
+        if (argc != 2 || !math::parse_input(argv[1], index)) {
+            std::cerr << "Expected one nonnegative integer.\n";
+            return 1;
+        }
+        print_fibonacci(index);
+    }
 
     return 0;
 }
