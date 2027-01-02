@@ -1,4 +1,3 @@
-
 /******************************************************************************
  * @file
  * @brief [Interpolation search
@@ -49,6 +48,9 @@ namespace search {
  *******************************************************************************/
 namespace interpolation_search {
 
+/// Returned when the value is not found
+constexpr uint64_t npos = static_cast<uint64_t>(-1);
+
 /******************************************************************************
  * @brief The main function which implements interpolation search
  * @param arr vector to be searched in
@@ -57,6 +59,10 @@ namespace interpolation_search {
  *******************************************************************************/
 uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
                              uint64_t number) {
+    if (arr.empty()) {
+        return npos;
+    }
+
     uint64_t size = arr.size();
     uint64_t low = 0, high = (size - 1);
 
@@ -67,7 +73,7 @@ uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
             if (arr[low] == number) {
                 return low;
             }
-            return -1;
+            return npos;
         }
         // Probing the position with keeping uniform distribution in mind.
         uint64_t pos =
@@ -87,7 +93,7 @@ uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
             high = pos - 1;  // If x is smaller, x is in the lower part
         }
     }
-    return -1;
+    return npos;
 }
 
 }  // namespace interpolation_search
@@ -109,7 +115,16 @@ static void tests() {
     uint64_t expected_answer = 15;
     uint64_t derived_answer =
         search::interpolation_search::interpolationSearch(arr, number);
-    std::cout << "Testcase: ";
+    std::cout << "Testcase1: ";
+    assert(derived_answer == expected_answer);
+    std::cout << "Passed!\n";
+
+    // Empty vector should return npos
+    const std::vector<uint64_t> empty;
+    expected_answer = search::interpolation_search::npos;
+    derived_answer =
+        search::interpolation_search::interpolationSearch(empty, number);
+    std::cout << "Testcase2: ";
     assert(derived_answer == expected_answer);
     std::cout << "Passed!\n";
 }
