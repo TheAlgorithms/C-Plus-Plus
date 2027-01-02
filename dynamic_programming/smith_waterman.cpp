@@ -36,6 +36,7 @@
 
 #include <algorithm>  /// for std::max
 #include <cassert>    /// for assert
+#include <cstdint>    /// for std::uint8_t
 #include <iostream>   /// for IO operations
 #include <string>     /// for std::string
 #include <utility>    /// for std::pair
@@ -56,7 +57,7 @@ namespace smith_waterman {
  * @enum Direction
  * @brief Direction indicators for traceback in the scoring matrix
  */
-enum Direction {
+enum class Direction : std::uint8_t {
     NONE = 0,      ///< No direction (score is 0)
     DIAGONAL = 1,  ///< Match or mismatch
     UP = 2,        ///< Gap in subject sequence
@@ -65,7 +66,7 @@ enum Direction {
 
 /**
  * @brief Calculate the score for a character pair
- * 
+ *
  * @param a First character
  * @param b Second character
  * @param match_score Score for matching characters (typically positive)
@@ -81,18 +82,18 @@ int score_function(char a, char b, int match_score, int mismatch_score) {
  * @details
  * The Smith-Waterman algorithm uses dynamic programming to find the optimal
  * local alignment. The recurrence relation is:
- * 
+ *
  * H(i,j) = max {
  *     H(i-1,j-1) + s(a_i, b_j),  // diagonal: match/mismatch
  *     H(i-1,j) + gap_score,      // up: gap in subject
  *     H(i,j-1) + gap_score,      // left: gap in query
  *     0                          // start new alignment
  * }
- * 
+ *
  * Additionally stores direction information for efficient traceback.
  * When multiple paths have equal scores, the algorithm prioritizes diagonal
  * moves, then up, then left.
- * 
+ *
  * @param query First sequence
  * @param subject Second sequence
  * @param match_score Score for matching characters (default: 2)
@@ -109,34 +110,35 @@ smith_waterman(const std::string &query, const std::string &subject,
 
     // Initialize scoring matrix with zeros
     std::vector<std::vector<int>> score(m + 1, std::vector<int>(n + 1, 0));
-    
+
     // Initialize direction matrix for traceback
-    std::vector<std::vector<Direction>> direction(m + 1, 
-                                                   std::vector<Direction>(n + 1, NONE));
+    std::vector<std::vector<Direction>> direction(
+        m + 1, std::vector<Direction>(n + 1, Direction::NONE));
 
     // Fill matrices using dynamic programming
     for (size_t i = 1; i <= m; ++i) {
         for (size_t j = 1; j <= n; ++j) {
             // Calculate scores from three possible sources
-            int match_mismatch = score[i - 1][j - 1] + 
-                score_function(query[i - 1], subject[j - 1], 
-                              match_score, mismatch_score);
+            int match_mismatch = score[i - 1][j - 1] +
+                                 score_function(query[i - 1], subject[j - 1],
+                                                match_score, mismatch_score);
             int gap_subject = score[i - 1][j] + gap_score;
             int gap_query = score[i][j - 1] + gap_score;
 
             // Take maximum of all options, including 0 (local alignment)
-            int max_score = std::max({match_mismatch, gap_subject, gap_query, 0});
+            int max_score =
+                std::max({match_mismatch, gap_subject, gap_query, 0});
             score[i][j] = max_score;
 
             // Store direction for traceback
             if (max_score == 0) {
-                direction[i][j] = NONE;
+                direction[i][j] = Direction::NONE;
             } else if (max_score == match_mismatch) {
-                direction[i][j] = DIAGONAL;
+                direction[i][j] = Direction::DIAGONAL;
             } else if (max_score == gap_subject) {
-                direction[i][j] = UP;
+                direction[i][j] = Direction::UP;
             } else {
-                direction[i][j] = LEFT;
+                direction[i][j] = Direction::LEFT;
             }
         }
     }
@@ -149,9 +151,9 @@ smith_waterman(const std::string &query, const std::string &subject,
  * @details
  * Starting from the cell with maximum score, follows the direction matrix
  * backwards until reaching a cell with score 0, reconstructing the alignment.
- * Gaps introduced during the alignment are represented by the dash ('-') character
- * in the returned aligned sequences.
- * 
+ * Gaps introduced during the alignment are represented by the dash ('-')
+ * character in the returned aligned sequences.
+ *
  * @param score The scoring matrix from smith_waterman()
  * @param direction The direction matrix from smith_waterman()
  * @param query First sequence
@@ -159,10 +161,10 @@ smith_waterman(const std::string &query, const std::string &subject,
  * @return std::pair<std::string, std::string> The aligned sequences, where gaps
  * are represented by '-' characters
  */
-std::pair<std::string, std::string>
-traceback(const std::vector<std::vector<int>> &score,
-          const std::vector<std::vector<Direction>> &direction,
-          const std::string &query, const std::string &subject) {
+std::pair<std::string, std::string> traceback(
+    const std::vector<std::vector<int>> &score,
+    const std::vector<std::vector<Direction>> &direction,
+    const std::string &query, const std::string &subject) {
     // Find the cell with maximum score
     int max_value = 0;
     size_t i_max = 0;
@@ -191,22 +193,22 @@ traceback(const std::vector<std::vector<int>> &score,
     size_t j = j_max;
 
     // Follow direction matrix until we hit NONE (score of 0)
-    while (i > 0 && j > 0 && direction[i][j] != NONE) {
+    while (i > 0 && j > 0 && direction[i][j] != Direction::NONE) {
         switch (direction[i][j]) {
-            case DIAGONAL:
+            case Direction::DIAGONAL:
                 // Match or mismatch
                 align1_vec.push_back(query[i - 1]);
                 align2_vec.push_back(subject[j - 1]);
                 --i;
                 --j;
                 break;
-            case UP:
+            case Direction::UP:
                 // Gap in subject
                 align1_vec.push_back(query[i - 1]);
                 align2_vec.push_back('-');
                 --i;
                 break;
-            case LEFT:
+            case Direction::LEFT:
                 // Gap in query
                 align1_vec.push_back('-');
                 align2_vec.push_back(subject[j - 1]);
@@ -220,7 +222,7 @@ traceback(const std::vector<std::vector<int>> &score,
     // Reverse vectors and construct strings
     std::reverse(align1_vec.begin(), align1_vec.end());
     std::reverse(align2_vec.begin(), align2_vec.end());
-    
+
     return {std::string(align1_vec.begin(), align1_vec.end()),
             std::string(align2_vec.begin(), align2_vec.end())};
 }
@@ -311,12 +313,10 @@ int main() {
     std::cout << "Query:   " << query << "\n";
     std::cout << "Subject: " << subject << "\n\n";
 
-    auto [score_matrix, direction_matrix] = 
+    auto [score_matrix, direction_matrix] =
         dynamic_programming::smith_waterman::smith_waterman(query, subject);
-    auto alignment = 
-        dynamic_programming::smith_waterman::traceback(score_matrix, 
-                                                       direction_matrix,
-                                                       query, subject);
+    auto alignment = dynamic_programming::smith_waterman::traceback(
+        score_matrix, direction_matrix, query, subject);
 
     std::cout << "Optimal Local Alignment:\n";
     std::cout << "Query:   " << alignment.first << "\n";
