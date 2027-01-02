@@ -11,13 +11,10 @@
  * @author [Ritika Gupta](https://github.com/RitikaGupta8734)
  */
 
+#include <algorithm>  /// for std::min
 #include <cstdint>
 #include <iostream>  /// for IO operations
-#ifdef _MSC_VER
-#include <string>  /// for string (use this for MS Visual C++)
-#else
-#include <cstring>  /// for string
-#endif
+#include <string>    /// for std::string
 #include <cassert>  /// for assert
 #include <vector>   /// for std::vector
 
@@ -39,6 +36,7 @@ std::vector<uint64_t> Z_function(const std::string &pattern) {
             z[i]++;
         }
         if (i + z[i] - 1 > r) {
+            l = i;
             r = i + z[i] - 1;
         }
     }
@@ -58,7 +56,9 @@ std::vector<uint64_t> find_pat_in_text(const std::string &pattern,
     std::vector<uint64_t> matching_indexes;
 
     for (uint64_t i = 0; i < text_length; i++) {
-        if (z[i + pattern_length + 1] == pattern_length) {
+        // A literal '#' after a match can extend the common prefix
+        // beyond the separator. The first pattern_length bytes suffice.
+        if (z[i + pattern_length + 1] >= pattern_length) {
             matching_indexes.push_back(i);
         }
     }
@@ -70,6 +70,11 @@ std::vector<uint64_t> find_pat_in_text(const std::string &pattern,
  * @returns void
  */
 static void test() {
+    assert((Z_function("ababaa") == std::vector<uint64_t>{0, 0, 3, 0, 1, 1}));
+    assert((find_pat_in_text("ab", "ab#ab") == std::vector<uint64_t>{0, 3}));
+    assert((find_pat_in_text("##", "###") == std::vector<uint64_t>{0, 1}));
+    assert((find_pat_in_text("", "#a") == std::vector<uint64_t>{0, 1}));
+
     // usual case
     std::string text1 = "alskfjaldsabc1abc1abcbksbcdnsdabcabc";
     std::string pattern1 = "abc";
