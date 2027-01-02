@@ -43,7 +43,7 @@ int main() {
         std::cin >> arr[i];
     }
 
-    SlowSort(arr, 0, size);
+    SlowSort(arr, 0, size-1);
 
     std::cout << "Sorted array\n";
 
