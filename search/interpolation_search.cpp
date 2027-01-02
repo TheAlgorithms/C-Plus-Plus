@@ -1,4 +1,3 @@
-
 /******************************************************************************
  * @file
  * @brief [Interpolation search
@@ -49,7 +48,8 @@ namespace search {
  *******************************************************************************/
 namespace interpolation_search {
 
-    constexpr uint64_t npos = static_cast<uint64_t>(-1); // For not found cases
+/// Returned when the value is not found
+constexpr uint64_t npos = static_cast<uint64_t>(-1);
 
 /******************************************************************************
  * @brief The main function which implements interpolation search
@@ -57,7 +57,6 @@ namespace interpolation_search {
  * @param number value to be searched
  * @returns integer index of `number` in vector `arr`
  *******************************************************************************/
-
 uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
                              uint64_t number) {
     if (arr.empty()) {
@@ -94,7 +93,7 @@ uint64_t interpolationSearch(const std::vector<uint64_t> &arr,
             high = pos - 1;  // If x is smaller, x is in the lower part
         }
     }
-    return npos;  // Target not found
+    return npos;
 }
 
 }  // namespace interpolation_search
@@ -119,6 +118,7 @@ static void tests() {
     std::cout << "Testcase1: ";
     assert(derived_answer == expected_answer);
     std::cout << "Passed!\n";
+
     // Empty vector should return npos
     const std::vector<uint64_t> empty;
     expected_answer = search::interpolation_search::npos;
