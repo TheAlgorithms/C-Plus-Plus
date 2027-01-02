@@ -6,27 +6,29 @@
  * @details
  * Problem link: https://leetcode.com/problems/majority-element/description/
  *
- * Intuition:
- * 1) A majority element appears strictly more than floor(n / 2) times in the
+ * ### Intuition
+ * 1) A majority element appears strictly more than \f$ \left\lfloor \frac{n}{2} \right\rfloor \f$ times in the
  *    array.
  * 2) If we pair up each occurrence of the majority element with a different
  *    element and cancel both out, the majority element will always remain at
  *    the end because it outnumbers all other elements combined.
- * 3) Instead of using O(n) extra space with a hash map to count frequencies,
- *    we can track a single running candidate and a vote counter in O(1) space.
+ * 3) Instead of using \f$O(n)\f$ extra space with a hash map to count frequencies,
+ *    we can track a single running candidate and a vote counter in \f$O(1)\f$ space.
  *
- * Approach:
+ * ### Approach
  * 1) Initialize `candidate` and `count = 0`.
  * 2) Traverse through the input array `nums`:
  *    - If `count == 0`, set `candidate` to the current element and `count = 1`.
  *    - Else if the current element equals `candidate`, increment `count`.
  *    - Else, decrement `count` (canceling out a pair of distinct elements).
  * 3) Perform a second verification pass to count the actual occurrences of
- *    `candidate` and confirm it appears more than n / 2 times (returning
+ *    `candidate` and confirm it appears more than
+ *    \f$ \left\lfloor \frac{n}{2} \right\rfloor \f$ times (returning
  *    `std::nullopt` if no majority element exists).
  *
- * Time Complexity: O(N)
- * Space Complexity: O(1)
+ * Time Complexity: \f$O(n)\f$
+ *
+ * Space Complexity: \f$O(1)\f$
  **/
 
 #include <cassert>   // for assert
