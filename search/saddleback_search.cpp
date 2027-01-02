@@ -38,8 +38,11 @@ namespace saddleback {
  */
 std::pair<uint32_t, uint32_t> saddleback(
     std::vector<std::vector<int32_t>> matrix, int32_t element) {
+    if (matrix.empty() || matrix[0].empty()) {
+        return std::make_pair(0, 0);  // If the matrix is empty, return (0, 0)
+    }
     uint32_t left_index = 0;
-    uint32_t right_index = matrix[0].size() - 1;  // Start from top right corner
+    uint32_t right_index = static_cast<uint32_t>(matrix[0].size() - 1);  // Start from top right corner
     while (left_index <
            matrix.size()) {  // Exit once the value of indexes get out of range.
         if (element ==
@@ -103,6 +106,10 @@ static void test() {
     answer1 = search::saddleback::saddleback(matrix, 300);
     test_answer = std::make_pair(3, 3);
     assert(test_answer == answer1);
+    answer1 = search::saddleback::saddleback({}, 4000);
+    assert(not_found == answer1);
+    answer1 = search::saddleback::saddleback({{}, {}}, 4000);
+    assert(not_found == answer1);
 }
 
 /**
