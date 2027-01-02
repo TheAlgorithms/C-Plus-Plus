@@ -1,7 +1,7 @@
 /**
  * @file
  * @brief Implementation of [House Robber
- * Problem](https://labuladong.gitbook.io/algo-en/i.-dynamic-programming/houserobber)
+ * Problem](https://labuladong.online/en/algo/dynamic-programming/house-robber/)
  * algorithm
  * @details
  * Solution of House robber problem uses a dynamic programming concept that
@@ -22,7 +22,7 @@ namespace dynamic_programming {
 /**
  * @namespace house_robber
  * @brief Functions for the [House
- * Robber](https://labuladong.gitbook.io/algo-en/i.-dynamic-programming/houserobber)
+ * Robber](https://labuladong.online/en/algo/dynamic-programming/house-robber/)
  * algorithm
  */
 namespace house_robber {
